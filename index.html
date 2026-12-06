@@ -63,180 +63,7 @@
       display: flex;
     }
 
-    /* ================= 1. REGISTRATION SCREEN ================= */
-    .auth-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 22px;
-      padding: 20px 18px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
-    }
-
-    .auth-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .auth-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #b45309);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    .auth-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .auth-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
-    .form-group {
-      margin-bottom: 9px;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 4px;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #0f131a;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .form-input:focus {
-      border-color: var(--accent);
-    }
-
-    .avatar-picker {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 8px 0 12px;
-      flex-wrap: wrap;
-    }
-
-    .av-opt {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      background: #252c3a;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .av-opt.selected {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.22);
-    }
-
-    .terms-check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 10px;
-      border-radius: 11px;
-      margin-bottom: 12px;
-      font-size: 11.5px;
-      color: #cbd5e1;
-      line-height: 1.4;
-    }
-
-    .terms-check-row input {
-      margin-top: 2px;
-      accent-color: #f59e0b;
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .policy-link {
-      color: #fbbf24;
-      text-decoration: underline;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .auth-err {
-      color: #f87171;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      display: none;
-      text-align: center;
-    }
-
-    .btn-register {
-      width: 100%;
-      padding: 13px;
-      border-radius: 13px;
-      border: none;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #111;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 9px;
-      box-shadow: 0 8px 22px var(--accent-glow);
-    }
-
-    .btn-guest {
-      width: 100%;
-      padding: 11px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* ================= 2. LOBBY HEADER ================= */
+    /* ================= LOBBY HEADER ================= */
     .lobby-header {
       display: flex;
       justify-content: space-between;
@@ -680,7 +507,7 @@
       color: #fbbf24;
     }
 
-    /* ================= 3. GAMEPLAY VIEW ================= */
+    /* ================= GAMEPLAY VIEW ================= */
     .hud-bar {
       display: flex;
       justify-content: space-between;
@@ -836,7 +663,6 @@
       z-index: 2;
     }
 
-    /* CONTINUOUS CONNECTED SNAKE BOARD */
     .board-viewport {
       flex: 1;
       width: 100%;
@@ -927,7 +753,6 @@
       margin: auto 0;
     }
 
-    /* Board Connected Tiles (Exact 2:1 Standard Domino Ratio 52x26) */
     .board-stage .tile {
       position: absolute;
       border-radius: 4px;
@@ -1100,7 +925,7 @@
       opacity: 0.55;
     }
 
-    /* MODALS */
+    /* MODALS & PROFILE FORM */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1120,116 +945,127 @@
       background: #1a202c;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 20px;
-      padding: 22px;
-      max-width: 480px;
+      padding: 20px;
+      max-width: 460px;
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-      max-height: 85vh;
+      max-height: 86vh;
       overflow-y: auto;
     }
 
     .modal-box h2 {
       font-size: 19px;
       color: #fbbf24;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .modal-box .legal-body {
       font-size: 13px;
       color: #cbd5e1;
       line-height: 1.6;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-align: left;
       white-space: pre-line;
     }
 
+    .form-group {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0f131a;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+
+    .avatar-picker {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .av-opt {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: #252c3a;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .av-opt.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .auth-err {
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: none;
+      text-align: center;
+    }
+
     .modal-btn {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #111;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .modal-btn-secondary {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- ================= 1. REGISTRATION / ONBOARDING VIEW ================= -->
-    <div id="authView" class="main-view active">
-      <div class="auth-scroll">
-        <div class="auth-card">
-          <div class="auth-top">
-            <div class="auth-brand">
-              <div class="auth-logo">🁣</div>
-              <strong style="color:#fbbf24; font-size:15px;">DOMINO PRO</strong>
-            </div>
-            <div class="lang-group">
-              <button class="lang-chip active" data-lang="az" onclick="setPref('lang', 'az')">AZ</button>
-              <button class="lang-chip" data-lang="tr" onclick="setPref('lang', 'tr')">TR</button>
-              <button class="lang-chip" data-lang="ru" onclick="setPref('lang', 'ru')">RU</button>
-              <button class="lang-chip" data-lang="en" onclick="setPref('lang', 'en')">EN</button>
-            </div>
-          </div>
-
-          <h2 class="auth-title" id="authHeading">Xoş Gəlmisiniz!</h2>
-          <p class="auth-sub" id="authSub">Statistikanızı və profilinizi yadda saxlamaq üçün qeydiyyatdan keçin və ya qonaq kimi davam edin.</p>
-
-          <div class="avatar-picker" id="authAvatarPicker">
-            <button class="av-opt selected" onclick="pickAuthAvatar('😎', this)">😎</button>
-            <button class="av-opt" onclick="pickAuthAvatar('🧔🏻', this)">🧔🏻</button>
-            <button class="av-opt" onclick="pickAuthAvatar('👑', this)">👑</button>
-            <button class="av-opt" onclick="pickAuthAvatar('🦁', this)">🦁</button>
-            <button class="av-opt" onclick="pickAuthAvatar('⚡', this)">⚡</button>
-            <button class="av-opt" onclick="pickAuthAvatar('🎯', this)">🎯</button>
-          </div>
-
-          <div class="form-group">
-            <label id="lblRegName">İstifadəçi adı *</label>
-            <input type="text" id="regName" class="form-input" maxlength="16" placeholder="Məsələn: Bakılı_Usta" />
-          </div>
-
-          <div class="form-group">
-            <label id="lblRegContact">E-poçt və ya Telefon</label>
-            <input type="text" id="regContact" class="form-input" placeholder="mail@example.com / +994..." />
-          </div>
-
-          <div class="form-group">
-            <label id="lblRegPass">Şifrə *</label>
-            <input type="password" id="regPass" class="form-input" placeholder="••••••••" />
-          </div>
-
-          <div class="terms-check-row">
-            <input type="checkbox" id="acceptTermsChk" checked />
-            <label for="acceptTermsChk">
-              <span id="lblAgreePrefix">Mən</span>
-              <span class="policy-link" onclick="openLegalModal('terms')" id="lnkTermsAuth">İstifadə Şərtləri</span>
-              <span id="lblAgreeAnd">və</span>
-              <span class="policy-link" onclick="openLegalModal('privacy')" id="lnkPrivacyAuth">Məxfilik Siyasəti</span>
-              <span id="lblAgreeSuffix">ilə tanış oldum və qəbul edirəm.</span>
-            </label>
-          </div>
-
-          <div class="auth-err" id="authErrMsg"></div>
-
-          <button class="btn-register" onclick="completeRegistration()" id="btnCompleteReg">Qeydiyyatdan Keç və Oyuna Gir</button>
-          <button class="btn-guest" onclick="continueAsGuest()" id="btnGuestContinue">Qeydiyyatsız Davam Et (Qonaq)</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= 2. LOBBY VIEW ================= -->
-    <div id="lobbyView" class="main-view">
+    <!-- ================= LOBBY VIEW ================= -->
+    <div id="lobbyView" class="main-view active">
       <div class="lobby-header">
-        <div class="profile-pill" onclick="openAuthForUpgrade()">
+        <div class="profile-pill" onclick="openProfileModal()">
           <div class="profile-avatar" id="hdrAvatar">😎</div>
           <div class="profile-meta">
             <strong id="hdrName">Qonaq</strong>
-            <span id="hdrRank">Qonaq • Qeydiyyatdan keç</span>
+            <span id="hdrRank">Profili yarat / dəyiş</span>
           </div>
         </div>
 
@@ -1282,6 +1118,7 @@
         </div>
 
         <div class="legal-footer-links">
+          <span onclick="openProfileModal()" id="ftrProfile">Profil / Qeydiyyat</span>
           <span onclick="openLegalModal('terms')" id="ftrTerms">İstifadə Şərtləri</span>
           <span onclick="openLegalModal('privacy')" id="ftrPrivacy">Məxfilik Siyasəti</span>
           <span onclick="openLegalModal('rules')" id="ftrRules">Oyun Qaydaları</span>
@@ -1367,6 +1204,14 @@
       <div id="tab-settings" class="tab-content">
         <div class="setting-row">
           <div class="setting-info">
+            <strong id="setProfileTitle">Oyunçu Profili / Qeydiyyat</strong>
+            <span id="setProfileDesc">Adı, avatarı və əlaqə məlumatını daxil et</span>
+          </div>
+          <button class="toggle-btn on" style="background:#f59e0b; color:#111;" onclick="openProfileModal()" id="btnOpenProfile">Profil</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
             <strong id="setLangTitle">Dil Seçimi</strong>
             <span id="setLangDesc">İnterfeys və qaydaların dili</span>
           </div>
@@ -1415,10 +1260,10 @@
 
         <div class="setting-row">
           <div class="setting-info">
-            <strong id="setResetTitle">Hesab və Statistikanı Sıfırla</strong>
-            <span id="setResetDesc">Məlumatları silib qeydiyyat ekranına qayıt</span>
+            <strong id="setResetTitle">Statistikanı Sıfırla</strong>
+            <span id="setResetDesc">Oyun və qələbə sayğacını sıfırla</span>
           </div>
-          <button class="toggle-btn" style="background:#7f1d1d; color:#fecaca;" onclick="resetAllAccount()" id="btnResetStats">Sıfırla</button>
+          <button class="toggle-btn" style="background:#7f1d1d; color:#fecaca;" onclick="resetStatsOnly()" id="btnResetStats">Sıfırla</button>
         </div>
       </div>
 
@@ -1443,7 +1288,7 @@
       </div>
     </div>
 
-    <!-- ================= 3. GAMEPLAY VIEW ================= -->
+    <!-- ================= GAMEPLAY VIEW ================= -->
     <div id="gameView" class="main-view">
       <div class="hud-bar">
         <div class="bot-info">
@@ -1504,6 +1349,37 @@
     </div>
   </div>
 
+  <!-- PROFILE / REGISTRATION MODAL -->
+  <div id="profileModal" class="modal-overlay" onclick="closeBackdrop(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="profModalTitle">Oyunçu Profili</h2>
+
+      <div class="avatar-picker" id="profAvatarPicker">
+        <button class="av-opt selected" onclick="pickProfAvatar('😎', this)">😎</button>
+        <button class="av-opt" onclick="pickProfAvatar('🧔🏻', this)">🧔🏻</button>
+        <button class="av-opt" onclick="pickProfAvatar('👑', this)">👑</button>
+        <button class="av-opt" onclick="pickProfAvatar('🦁', this)">🦁</button>
+        <button class="av-opt" onclick="pickProfAvatar('⚡', this)">⚡</button>
+        <button class="av-opt" onclick="pickProfAvatar('🎯', this)">🎯</button>
+      </div>
+
+      <div class="form-group">
+        <label id="lblProfName">İstifadəçi adı *</label>
+        <input type="text" id="profNameInput" class="form-input" maxlength="16" placeholder="Məsələn: Bakılı_Usta" />
+      </div>
+
+      <div class="form-group">
+        <label id="lblProfContact">E-poçt və ya Telefon (istəyə bağlı)</label>
+        <input type="text" id="profContactInput" class="form-input" placeholder="mail@example.com / +994..." />
+      </div>
+
+      <div class="auth-err" id="profErrMsg"></div>
+
+      <button class="modal-btn" onclick="saveProfileModal()" id="btnSaveProfile">Yadda Saxla</button>
+      <button class="modal-btn-secondary" onclick="closeAllModals()" id="btnCancelProfile">Bağla</button>
+    </div>
+  </div>
+
   <!-- LEGAL / RULES MODAL -->
   <div id="legalModal" class="modal-overlay" onclick="closeBackdrop(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
@@ -1525,19 +1401,15 @@
   <script>
     const I18N = {
       az: {
-        authHeading: "Xoş Gəlmisiniz!",
-        authSub: "Statistikanızı və profilinizi yadda saxlamaq üçün qeydiyyatdan keçin və ya qonaq kimi davam edin.",
-        lblRegName: "İstifadəçi adı *",
-        lblRegContact: "E-poçt və ya Telefon",
-        lblRegPass: "Şifrə *",
-        agreePrefix: "Mən", termsLink: "İstifadə Şərtləri", agreeAnd: "və", privacyLink: "Məxfilik Siyasəti", agreeSuffix: "ilə tanış oldum və qəbul edirəm.",
-        btnCompleteReg: "Qeydiyyatdan Keç və Oyuna Gir",
-        btnGuestContinue: "Qeydiyyatsız Davam Et (Qonaq)",
-        errNamePass: "Qeydiyyat üçün istifadəçi adı və ən azı 4 simvollu şifrə daxil edin.",
-        errTerms: "Davam etmək üçün İstifadə Şərtləri və Məxfilik Siyasətini qəbul edin.",
+        profModalTitle: "Oyunçu Profili",
+        lblProfName: "İstifadəçi adı *",
+        lblProfContact: "E-poçt və ya Telefon (istəyə bağlı)",
+        errProfName: "Zəhmət olmasa istifadəçi adı daxil edin.",
+        btnSaveProfile: "Yadda Saxla",
+        btnCancelProfile: "Bağla",
         guestName: "Qonaq",
-        guestRank: "Qonaq • Qeydiyyatdan keç",
-        regRank: "Rəsmi Üzv • Bakı Klub",
+        guestRank: "Profili yarat / dəyiş",
+        regRank: "Klub Oyunçusu",
         curMode: "Rejim:", curTarget: "Hədəf:", change: "Dəyiş",
         homeDiffTitle: "Rəqib (Bot) Çətinlik Səviyyəsi",
         dEasy: "1. Asan", dMed: "2. Orta", dHard: "3. Çətin", dInsane: "4. Çox çətin",
@@ -1547,7 +1419,7 @@
         dInsaneDesc: "Maksimum güc — bütün 28 daşı sayır, 3 gediş irəlini hesablayır və sizi bağlayır!",
         playHero: "▶ OYUNA BAŞLA",
         stPlayed: "Oynanılan", stWins: "Qələbə", stRate: "Uğur faizi",
-        ftrTerms: "İstifadə Şərtləri", ftrPrivacy: "Məxfilik Siyasəti", ftrRules: "Oyun Qaydaları",
+        ftrProfile: "Profil / Qeydiyyat", ftrTerms: "İstifadə Şərtləri", ftrPrivacy: "Məxfilik Siyasəti", ftrRules: "Oyun Qaydaları",
         navHome: "Əsas", navModes: "Rejimlər", navStyle: "Görünüş", navSet: "Parametrlər",
         modeHead: "1. Oyun Növü", targetHead: "2. Hədəf Xalı",
         m101T: "Klassik 101", m101D: "Bazardan daş çəkməli klassik qayda.",
@@ -1556,13 +1428,15 @@
         previewHead: "Canlı Önizləmə", tilesHead: "Daşların Növü", tablesHead: "Masanın Növü",
         tIvory: "Fil Sümüyü", tObsidian: "Qara Obsidiyan", tGold: "Qızılı Turnir", tEmerald: "Zümrüd Klub",
         tbWood: "Çayxana", tbFelt: "Yaşıl Mahud", tbMarble: "Qara Mərmər", tbNavy: "Göy Turnir",
+        setProfileTitle: "Oyunçu Profili / Qeydiyyat", setProfileDesc: "Adı, avatarı və əlaqə məlumatını daxil et",
+        btnOpenProfile: "Profil",
         setLangTitle: "Dil Seçimi", setLangDesc: "İnterfeys və qaydaların dili",
         setSoundTitle: "Səs Effektləri", setSoundDesc: "Daşların masaya dəymə və xal səsləri",
         setHintsTitle: "Gediş İpucları", setHintsDesc: "Oynanıla bilən daşları sarı işıqla göstər",
         setSpeedTitle: "Sürətli Oyun Rejimi", setSpeedDesc: "Rəqibin gediş gözləmə vaxtını qısalt",
         setLegalTitle: "Şərtlər və Siyasət", setLegalDesc: "İstifadə qaydaları və məxfilik sənədləri",
         btnSetTerms: "Şərtlər", btnSetPrivacy: "Siyasət",
-        setResetTitle: "Hesab və Statistikanı Sıfırla", setResetDesc: "Məlumatları silib qeydiyyat ekranına qayıt",
+        setResetTitle: "Statistikanı Sıfırla", setResetDesc: "Oyun və qələbə sayğacını sıfırla",
         btnReset: "Sıfırla", on: "AÇIQ", off: "BAĞLI",
         opponent: "Rəqib", stones: "daş", you: "SİZ",
         leftTag: "SOL", rightTag: "SAĞ",
@@ -1583,26 +1457,22 @@
         nextRound: "Növbəti Raund ▶", newMatch: "Yeni Oyun ↻",
         ptsAdded: "Qazanılan xal: +{pts}",
         termsTitle: "İstifadə Şərtləri (Terms of Service)",
-        termsBody: "1. Ümumi Müddəalar: DOMINO PRO platforması istifadəçilərə əyləncə və zəka idmanı məqsədilə pulsuz onlayn/lokal domino oyunu təqdim edir.\n\n2. Qumar və Pul Mərclərinin Qadağası: Bu tətbiqdə real pul ilə mərc, qumar və ya maddi uduş sistemi yoxdur. Bütün xallar (101, 150, 250, 365) yalnız virtual turnir göstəricisidir.\n\n3. Hesab və Qonaq Rejimi: İstifadəçilər qeydiyyatdan keçərək öz ad və statistikalarını saxlaya bilər və ya qeydiyyatsız (Qonaq) rejimdə oyundan yararlana bilərlər.\n\n4. Ədalətli Oyun: Daşların paylanması təsadüfi riyazi qarışdırma (Fisher-Yates) alqoritmi ilə tam şəffaf şəkildə həyata keçirilir.",
+        termsBody: "1. Ümumi Müddəalar: DOMINO PRO platforması istifadəçilərə əyləncə və zəka idmanı məqsədilə pulsuz onlayn/lokal domino oyunu təqdim edir.\n\n2. Qumar və Pul Mərclərinin Qadağası: Bu tətbiqdə real pul ilə mərc, qumar və ya maddi uduş sistemi yoxdur. Bütün xallar (101, 150, 250, 365) yalnız virtual turnir göstəricisidir.\n\n3. Ədalətli Oyun: Daşların paylanması təsadüfi riyazi qarışdırma (Fisher-Yates) alqoritmi ilə tam şəffaf şəkildə həyata keçirilir.",
         privacyTitle: "Məxfilik Siyasəti (Privacy Policy)",
-        privacyBody: "1. Məlumatların Toplanması: Qeydiyyat zamanı daxil etdiyiniz istifadəçi adı, əlaqə məlumatı, seçilmiş dizayn parametrləri və oyun statistikası yalnız sizin öz cihazınızın yaddaşında (LocalStorage) saxlanılır.\n\n2. Məlumatların Paylaşılmaması: Şəxsi məlumatlarınız üçüncü tərəflərə satılmır, reklam şəbəkələrinə ötürülmür və kənar serverlərdə icazəsiz emal olunmur.\n\n3. İstifadəçi Nəzarəti: Siz istənilən vaxt 'Parametrlər → Hesab və Statistikanı Sıfırla' düyməsinə basaraq bütün fərdi məlumatlarınızı cihazınızdan birdəfəlik silə bilərsiniz.",
+        privacyBody: "1. Məlumatların Toplanması: Daxil etdiyiniz profil adı, seçilmiş dizayn parametrləri və oyun statistikası yalnız sizin öz cihazınızın yaddaşında (LocalStorage) saxlanılır.\n\n2. Məlumatların Paylaşılmaması: Şəxsi məlumatlarınız üçüncü tərəflərə satılmır və kənar serverlərdə emal olunmur.",
         rulesTitle: "Domino Oyun Qaydaları",
         rulesBody: "• Standart Düzülüş: Eyni xallı tərəflər uc-uca birləşir, qoşa daşlar zəncirə eninə (perpendikulyar) qoyulur.\n• Klassik 101: Uyğun daş yoxdursa Bazardan daş çəkilir. Əlini ilk bitirən oyunçu rəqibin əlində qalan daşların xal cəmini qazanır.\n• Telefon (Beşlik): Masanın iki açıq ucundakı xalların cəmi 5-ə bölünərsə (5, 10, 15, 20), həmin xal dərhal hesabınıza yazılır.\n• Blok (Bağlı): Bazar yoxdur. Hər iki tərəf pas keçərsə (Balıq), əlində daha az xal qalan oyunçu fərqi qazanır."
       },
       tr: {
-        authHeading: "Hoş Geldiniz!",
-        authSub: "İstatistiklerinizi ve profilinizi kaydetmek için kayıt olun veya misafir olarak devam edin.",
-        lblRegName: "Kullanıcı adı *",
-        lblRegContact: "E-posta veya Telefon",
-        lblRegPass: "Şifre *",
-        agreePrefix: "Ben", termsLink: "Kullanım Şartları", agreeAnd: "ve", privacyLink: "Gizlilik Politikası", agreeSuffix: "metnini okudum ve kabul ediyorum.",
-        btnCompleteReg: "Kayıt Ol ve Oyuna Gir",
-        btnGuestContinue: "Kayıtsız Devam Et (Misafir)",
-        errNamePass: "Kayıt için kullanıcı adı ve en az 4 karakterli şifre girin.",
-        errTerms: "Devam etmek için Kullanım Şartları ve Gizlilik Politikasını kabul edin.",
+        profModalTitle: "Oyuncu Profili",
+        lblProfName: "Kullanıcı adı *",
+        lblProfContact: "E-posta veya Telefon (isteğe bağlı)",
+        errProfName: "Lütfen bir kullanıcı adı girin.",
+        btnSaveProfile: "Kaydet",
+        btnCancelProfile: "Kapat",
         guestName: "Misafir",
-        guestRank: "Misafir • Kayıt Ol",
-        regRank: "Kayıtlı Üye • Bakü Kulüp",
+        guestRank: "Profil oluştur / düzenle",
+        regRank: "Kulüp Oyuncusu",
         curMode: "Mod:", curTarget: "Hedef:", change: "Değiştir",
         homeDiffTitle: "Rakip (Bot) Zorluk Seviyesi",
         dEasy: "1. Kolay", dMed: "2. Orta", dHard: "3. Zor", dInsane: "4. Çok Zor",
@@ -1612,7 +1482,7 @@
         dInsaneDesc: "Maksimum güç — 28 taşı sayar, 3 hamle ilerisini hesaplar ve oyunu kilitler!",
         playHero: "▶ OYUNA BAŞLA",
         stPlayed: "Oynanan", stWins: "Galibiyet", stRate: "Kazanma %",
-        ftrTerms: "Kullanım Şartları", ftrPrivacy: "Gizlilik Politikası", ftrRules: "Oyun Kuralları",
+        ftrProfile: "Profil / Kayıt", ftrTerms: "Kullanım Şartları", ftrPrivacy: "Gizlilik Politikası", ftrRules: "Oyun Kuralları",
         navHome: "Ana Sayfa", navModes: "Modlar", navStyle: "Görünüm", navSet: "Ayarlar",
         modeHead: "1. Oyun Türü", targetHead: "2. Hedef Puan",
         m101T: "Klasik 101", m101D: "Yerden taş çekmeli klasik kural.",
@@ -1621,13 +1491,15 @@
         previewHead: "Canlı Önizleme", tilesHead: "Taş Türü", tablesHead: "Masa Türü",
         tIvory: "Fildişi", tObsidian: "Siyah Obsidyen", tGold: "Altın Turnuva", tEmerald: "Zümrüt Kulüp",
         tbWood: "Kıraathane", tbFelt: "Yeşil Çuha", tbMarble: "Siyah Mermer", tbNavy: "Mavi Turnuva",
+        setProfileTitle: "Oyuncu Profili / Kayıt", setProfileDesc: "Adı, avatarı ve iletişim bilgisini girin",
+        btnOpenProfile: "Profil",
         setLangTitle: "Dil Seçimi", setLangDesc: "Arayüz ve kuralların dili",
         setSoundTitle: "Ses Efektleri", setSoundDesc: "Taş ve puan sesleri",
         setHintsTitle: "Hamle İpuçları", setHintsDesc: "Oynanabilir taşları sarı ışıkla göster",
         setSpeedTitle: "Hızlı Oyun Modu", setSpeedDesc: "Rakibin bekleme süresini kısalt",
         setLegalTitle: "Şartlar ve Politika", setLegalDesc: "Kullanım koşulları ve gizlilik belgeleri",
         btnSetTerms: "Şartlar", btnSetPrivacy: "Politika",
-        setResetTitle: "Hesap ve İstatistikleri Sıfırla", setResetDesc: "Verileri silip kayıt ekranına dön",
+        setResetTitle: "İstatistikleri Sıfırla", setResetDesc: "Oyun ve galibiyet sayacını sıfırla",
         btnReset: "Sıfırla", on: "AÇIK", off: "KAPALI",
         opponent: "Rakip", stones: "taş", you: "SİZ",
         leftTag: "SOL", rightTag: "SAĞ",
@@ -1647,27 +1519,23 @@
         matchWin: "🏆 TEBRİKLER! Maçı Kazandınız!", matchLose: "Maçı Rakip Kazandı!",
         nextRound: "Sonraki Tur ▶", newMatch: "Yeni Oyun ↻",
         ptsAdded: "Kazanılan puan: +{pts}",
-        termsTitle: "Kullanım Şartları (Terms of Service)",
-        termsBody: "1. Genel Hükümler: DOMINO PRO ücretsiz çevrimiçi/yerel zeka oyunu sunar.\n2. Bahis ve Kumar Yasağı: Uygulamada gerçek para ile bahis veya kumar yoktur. Tüm puanlar sanal turnuva puanıdır.\n3. Hesap ve Misafir Modu: Kayıt olarak profilinizi saklayabilir veya misafir olarak oynayabilirsiniz.",
-        privacyTitle: "Gizlilik Politikası (Privacy Policy)",
-        privacyBody: "1. Veri Saklama: Kayıt bilgileriniz ve oyun istatistikleriniz yalnızca kendi cihazınızda (LocalStorage) tutulur.\n2. Veri Paylaşımı: Kişisel verileriniz üçüncü taraflarla paylaşılmaz.\n3. Veri Silme: Ayarlar menüsünden tüm verilerinizi tek tuşla silebilirsiniz.",
+        termsTitle: "Kullanım Şartları",
+        termsBody: "1. Genel Hükümler: DOMINO PRO ücretsiz zeka oyunu sunar.\n2. Bahis Yoktur: Gerçek para ile bahis veya kumar yoktur. Tüm puanlar sanal turnuva puanıdır.",
+        privacyTitle: "Gizlilik Politikası",
+        privacyBody: "1. Veri Saklama: Profil bilgileriniz ve istatistikleriniz cihazınızda (LocalStorage) tutulur.\n2. Paylaşım Yoktur: Verileriniz üçüncü taraflarla paylaşılmaz.",
         rulesTitle: "Domino Kuralları",
-        rulesBody: "• Standart Dizilim: Aynı sayılı uçlar birbirine dokunur, çift taşlar zincire dik (enine) yerleştirilir.\n• Klasik 101: Uygun taş yoksa yerden çekilir. Elini ilk bitiren rakibin kalan puanlarını alır.\n• Telefon (Beşli): Masanın iki ucundaki sayıların toplamı 5'e bölünürse anında puan yazılır.\n• Blok: Yerden taş çekilmez. İki taraf da pas geçerse elinde az sayı olan kazanır."
+        rulesBody: "• Standart Dizilim: Aynı sayılı uçlar birbirine dokunur, çift taşlar zincire dik yerleştirilir.\n• Klasik 101: Uygun taş yoksa yerden çekilir.\n• Telefon (Beşli): Uçların toplamı 5'e bölünürse anında puan yazılır.\n• Blok: Yerden çekilmez. İki taraf pas geçerse az puanı olan kazanır."
       },
       ru: {
-        authHeading: "Добро пожаловать!",
-        authSub: "Зарегистрируйтесь для сохранения статистики или продолжите как гость.",
-        lblRegName: "Имя игрока *",
-        lblRegContact: "Email или Телефон",
-        lblRegPass: "Пароль *",
-        agreePrefix: "Я принимаю", termsLink: "Условия использования", agreeAnd: "и", privacyLink: "Политику конфиденциальности", agreeSuffix: ".",
-        btnCompleteReg: "Зарегистрироваться и войти",
-        btnGuestContinue: "Продолжить без регистрации (Гость)",
-        errNamePass: "Введите имя и пароль (минимум 4 символа).",
-        errTerms: "Примите Условия использования и Политику конфиденциальности.",
+        profModalTitle: "Профиль игрока",
+        lblProfName: "Имя игрока *",
+        lblProfContact: "Email или Телефон (необязательно)",
+        errProfName: "Введите имя игрока.",
+        btnSaveProfile: "Сохранить",
+        btnCancelProfile: "Закрыть",
         guestName: "Гость",
-        guestRank: "Гость • Регистрация",
-        regRank: "Участник • Бакинский Клуб",
+        guestRank: "Создать / изменить профиль",
+        regRank: "Игрок клуба",
         curMode: "Режим:", curTarget: "Цель:", change: "Изменить",
         homeDiffTitle: "Уровень сложности соперника",
         dEasy: "1. Лёгкий", dMed: "2. Средний", dHard: "3. Сложный", dInsane: "4. Очень сложный",
@@ -1677,7 +1545,7 @@
         dInsaneDesc: "Максимальная сила — считает все 28 костяшек и просчитывает на 3 хода вперёд!",
         playHero: "▶ НАЧАТЬ ИГРУ",
         stPlayed: "Игр", stWins: "Побед", stRate: "Процент",
-        ftrTerms: "Условия использования", ftrPrivacy: "Политика конфиденциальности", ftrRules: "Правила игры",
+        ftrProfile: "Профиль", ftrTerms: "Условия использования", ftrPrivacy: "Политика конфиденциальности", ftrRules: "Правила игры",
         navHome: "Главная", navModes: "Режимы", navStyle: "Вид", navSet: "Настройки",
         modeHead: "1. Режим игры", targetHead: "2. Счёт победы",
         m101T: "Классика 101", m101D: "Классическая игра с базаром.",
@@ -1686,13 +1554,15 @@
         previewHead: "Предпросмотр", tilesHead: "Вид костяшек", tablesHead: "Вид стола",
         tIvory: "Слоновая кость", tObsidian: "Чёрный обсидиан", tGold: "Золотой турнир", tEmerald: "Изумрудный клуб",
         tbWood: "Чайхана", tbFelt: "Зелёное сукно", tbMarble: "Чёрный мрамор", tbNavy: "Синий турнир",
+        setProfileTitle: "Профиль игрока", setProfileDesc: "Укажите имя, аватар и контакт",
+        btnOpenProfile: "Профиль",
         setLangTitle: "Язык", setLangDesc: "Язык интерфейса и правил",
         setSoundTitle: "Звуковые эффекты", setSoundDesc: "Звуки костяшек и начисления очков",
         setHintsTitle: "Подсказки ходов", setHintsDesc: "Подсвечивать доступные костяшки",
         setSpeedTitle: "Быстрый режим", setSpeedDesc: "Ускорить ходы соперника",
         setLegalTitle: "Условия и Политика", setLegalDesc: "Юридические документы платформы",
         btnSetTerms: "Условия", btnSetPrivacy: "Политика",
-        setResetTitle: "Сбросить аккаунт и статистику", setResetDesc: "Удалить данные и вернуться к регистрации",
+        setResetTitle: "Сбросить статистику", setResetDesc: "Обнулить счётчик игр и побед",
         btnReset: "Сброс", on: "ВКЛ", off: "ВЫКЛ",
         opponent: "Соперник", stones: "шт.", you: "ВЫ",
         leftTag: "ЛЕВ", rightTag: "ПРАВ",
@@ -1713,26 +1583,22 @@
         nextRound: "Следующий раунд ▶", newMatch: "Новая игра ↻",
         ptsAdded: "Начислено очков: +{pts}",
         termsTitle: "Условия использования",
-        termsBody: "1. Общие положения: DOMINO PRO предоставляет бесплатную интеллектуальную игру в домино.\n2. Отсутствие азартных игр: В игре нет ставок на реальные деньги, все очки носят исключительно турнирный характер.\n3. Регистрация и Гостевой режим: Вы можете создать профиль или играть без регистрации.",
+        termsBody: "1. Общие положения: DOMINO PRO предоставляет бесплатную игру в домино.\n2. Без ставок: Реальных денежных ставок нет.",
         privacyTitle: "Политика конфиденциальности",
-        privacyBody: "1. Хранение данных: Данные профиля и статистика хранятся локально на вашем устройстве (LocalStorage).\n2. Конфиденциальность: Ваши данные не передаются третьим лицам.\n3. Удаление данных: Вы можете очистить все данные в разделе Настройки.",
+        privacyBody: "1. Данные хранятся локально на вашем устройстве (LocalStorage) и не передаются третьим лицам.",
         rulesTitle: "Правила Домино",
-        rulesBody: "• Стандартная раскладка: Костяшки стыкуются одинаковыми значениями в непрерывную цепь, дубли ставятся поперёк.\n• Классика 101: При отсутствии хода берём с базара.\n• Телефон (Пятёрки): Если сумма краёв делится на 5, очки начисляются сразу.\n• Блок: Базара нет. При блокировке («рыба») побеждает игрок с меньшим числом очков."
+        rulesBody: "• Стандартная раскладка: костяшки стыкуются одинаковыми значениями, дубли ставятся поперёк.\n• Классика 101: при отсутствии хода берём с базара.\n• Телефон (Пятёрки): сумма краёв кратная 5 приносит очки сразу.\n• Блок: базара нет."
       },
       en: {
-        authHeading: "Welcome!",
-        authSub: "Register to save your stats and profile, or continue immediately as a guest.",
-        lblRegName: "Username *",
-        lblRegContact: "Email or Phone",
-        lblRegPass: "Password *",
-        agreePrefix: "I have read and accept the", termsLink: "Terms of Service", agreeAnd: "and", privacyLink: "Privacy Policy", agreeSuffix: ".",
-        btnCompleteReg: "Register & Enter Game",
-        btnGuestContinue: "Continue Without Registration (Guest)",
-        errNamePass: "Please enter a username and a password (min 4 characters).",
-        errTerms: "Please accept the Terms of Service and Privacy Policy to continue.",
+        profModalTitle: "Player Profile",
+        lblProfName: "Username *",
+        lblProfContact: "Email or Phone (optional)",
+        errProfName: "Please enter a username.",
+        btnSaveProfile: "Save",
+        btnCancelProfile: "Close",
         guestName: "Guest",
-        guestRank: "Guest • Register Now",
-        regRank: "Verified Member • Baku Club",
+        guestRank: "Create / edit profile",
+        regRank: "Club Player",
         curMode: "Mode:", curTarget: "Target:", change: "Change",
         homeDiffTitle: "Opponent (Bot) Difficulty",
         dEasy: "1. Easy", dMed: "2. Medium", dHard: "3. Hard", dInsane: "4. Very Hard",
@@ -1742,7 +1608,7 @@
         dInsaneDesc: "Grandmaster AI — counts all 28 tiles, looks 3 moves ahead, and locks the board!",
         playHero: "▶ START MATCH",
         stPlayed: "Played", stWins: "Wins", stRate: "Win Rate",
-        ftrTerms: "Terms of Service", ftrPrivacy: "Privacy Policy", ftrRules: "Game Rules",
+        ftrProfile: "Profile", ftrTerms: "Terms of Service", ftrPrivacy: "Privacy Policy", ftrRules: "Game Rules",
         navHome: "Home", navModes: "Modes", navStyle: "Style", navSet: "Settings",
         modeHead: "1. Game Mode", targetHead: "2. Target Score",
         m101T: "Classic 101", m101D: "Standard rules with boneyard draw.",
@@ -1751,13 +1617,15 @@
         previewHead: "Live Preview", tilesHead: "Tile Style", tablesHead: "Table Style",
         tIvory: "Classic Ivory", tObsidian: "Black Obsidian", tGold: "Gold Tournament", tEmerald: "Emerald Club",
         tbWood: "Teahouse Wood", tbFelt: "Green Felt", tbMarble: "Black Marble", tbNavy: "Navy Arena",
+        setProfileTitle: "Player Profile", setProfileDesc: "Set your name, avatar, and contact",
+        btnOpenProfile: "Profile",
         setLangTitle: "Language", setLangDesc: "Interface and rules language",
         setSoundTitle: "Sound Effects", setSoundDesc: "Tile placement and scoring audio",
         setHintsTitle: "Move Hints", setHintsDesc: "Highlight playable tiles in gold",
         setSpeedTitle: "Fast Game Mode", setSpeedDesc: "Shorter opponent thinking delay",
         setLegalTitle: "Terms & Policy", setLegalDesc: "Terms of service and privacy documents",
         btnSetTerms: "Terms", btnSetPrivacy: "Privacy",
-        setResetTitle: "Reset Account & Stats", setResetDesc: "Clear data and return to registration screen",
+        setResetTitle: "Reset Stats", setResetDesc: "Reset played and win counters",
         btnReset: "Reset", on: "ON", off: "OFF",
         opponent: "Opponent", stones: "tiles", you: "YOU",
         leftTag: "LEFT", rightTag: "RIGHT",
@@ -1778,11 +1646,11 @@
         nextRound: "Next Round ▶", newMatch: "New Match ↻",
         ptsAdded: "Points scored: +{pts}",
         termsTitle: "Terms of Service",
-        termsBody: "1. General: DOMINO PRO provides a free skill-based domino game for entertainment.\n2. No Real-Money Gambling: No real currency wagering is supported. All points are virtual tournament scores.\n3. Registration & Guest Access: Users may register to save profiles or play immediately as a guest.",
+        termsBody: "1. General: DOMINO PRO provides a free domino game for entertainment.\n2. No Gambling: No real-money wagers exist.",
         privacyTitle: "Privacy Policy",
-        privacyBody: "1. Data Storage: Profile details and match statistics are stored locally on your device (LocalStorage).\n2. No Third-Party Sharing: Your personal data is never sold or shared.\n3. Data Deletion: You can erase all data anytime from Settings.",
+        privacyBody: "1. Storage: Profile and stats are saved locally in LocalStorage.",
         rulesTitle: "Domino Rules",
-        rulesBody: "• Standard Layout: Matching ends touch end-to-end in a continuous connected chain; doubles sit crosswise.\n• Classic 101: Draw when stuck. First to empty hand scores opponent's remaining pips.\n• All Fives: Open ends summing to 5, 10, 15, or 20 score instant bonus points.\n• Block: No drawing. If both pass, the player with fewer pips wins the difference."
+        rulesBody: "• Standard Layout: Matching ends touch end-to-end; doubles sit crosswise.\n• Classic 101: Draw when stuck.\n• All Fives: Open ends summing to a multiple of 5 score immediately.\n• Block: No drawing."
       }
     };
 
@@ -1792,8 +1660,6 @@
     };
 
     let prefs = {
-      onboarded: false,
-      isRegistered: false,
       lang: 'az',
       playerName: '',
       playerContact: '',
@@ -1811,13 +1677,13 @@
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem('domino_pro_v9'));
+      const saved = JSON.parse(localStorage.getItem('domino_pro_v10'));
       if (saved) prefs = { ...prefs, ...saved };
     } catch (e) {}
 
     function savePrefs() {
       try {
-        localStorage.setItem('domino_pro_v9', JSON.stringify(prefs));
+        localStorage.setItem('domino_pro_v10', JSON.stringify(prefs));
       } catch (e) {}
     }
 
@@ -1838,103 +1704,58 @@
       playerKnownMissing: new Set()
     };
 
-    /* ================= REGISTRATION & GUEST FLOW ================= */
-    let selectedAuthAvatar = prefs.playerAvatar || '😎';
-    function pickAuthAvatar(av, el) {
-      selectedAuthAvatar = av;
-      document.querySelectorAll('#authAvatarPicker .av-opt').forEach(b => b.classList.remove('selected'));
+    /* ================= PROFILE MODAL ================= */
+    let tempAvatar = prefs.playerAvatar || '😎';
+
+    function openProfileModal() {
+      const t = I18N[prefs.lang];
+      tempAvatar = prefs.playerAvatar || '😎';
+      document.getElementById('profModalTitle').textContent = t.profModalTitle;
+      document.getElementById('lblProfName').textContent = t.lblProfName;
+      document.getElementById('lblProfContact').textContent = t.lblProfContact;
+      document.getElementById('btnSaveProfile').textContent = t.btnSaveProfile;
+      document.getElementById('btnCancelProfile').textContent = t.btnCancelProfile;
+      document.getElementById('profNameInput').value = prefs.playerName || '';
+      document.getElementById('profContactInput').value = prefs.playerContact || '';
+      document.getElementById('profErrMsg').style.display = 'none';
+
+      document.querySelectorAll('#profAvatarPicker .av-opt').forEach(btn => {
+        btn.classList.toggle('selected', btn.textContent.trim() === tempAvatar);
+      });
+
+      document.getElementById('profileModal').classList.add('active');
+    }
+
+    function pickProfAvatar(av, el) {
+      tempAvatar = av;
+      document.querySelectorAll('#profAvatarPicker .av-opt').forEach(b => b.classList.remove('selected'));
       el.classList.add('selected');
     }
 
-    function completeRegistration() {
+    function saveProfileModal() {
       const t = I18N[prefs.lang];
-      const nameVal = document.getElementById('regName').value.trim();
-      const contactVal = document.getElementById('regContact').value.trim();
-      const passVal = document.getElementById('regPass').value.trim();
-      const accepted = document.getElementById('acceptTermsChk').checked;
-      const errEl = document.getElementById('authErrMsg');
+      const nameVal = document.getElementById('profNameInput').value.trim();
+      const contactVal = document.getElementById('profContactInput').value.trim();
+      const errEl = document.getElementById('profErrMsg');
 
-      if (!accepted) {
-        errEl.textContent = t.errTerms;
-        errEl.style.display = 'block';
-        return;
-      }
-      if (!nameVal || passVal.length < 4) {
-        errEl.textContent = t.errNamePass;
+      if (!nameVal) {
+        errEl.textContent = t.errProfName;
         errEl.style.display = 'block';
         return;
       }
 
-      errEl.style.display = 'none';
-      prefs.onboarded = true;
-      prefs.isRegistered = true;
       prefs.playerName = nameVal;
       prefs.playerContact = contactVal;
-      prefs.playerAvatar = selectedAuthAvatar;
+      prefs.playerAvatar = tempAvatar;
       savePrefs();
-      enterLobby();
+      syncAllUI();
+      closeAllModals();
     }
 
-    function continueAsGuest() {
-      const t = I18N[prefs.lang];
-      const accepted = document.getElementById('acceptTermsChk').checked;
-      const errEl = document.getElementById('authErrMsg');
-
-      if (!accepted) {
-        errEl.textContent = t.errTerms;
-        errEl.style.display = 'block';
-        return;
-      }
-
-      errEl.style.display = 'none';
-      prefs.onboarded = true;
-      prefs.isRegistered = false;
-      prefs.playerName = t.guestName;
-      prefs.playerAvatar = selectedAuthAvatar;
+    function resetStatsOnly() {
+      prefs.played = 0;
+      prefs.wins = 0;
       savePrefs();
-      enterLobby();
-    }
-
-    function openAuthForUpgrade() {
-      document.getElementById('regName').value = prefs.isRegistered ? prefs.playerName : '';
-      document.getElementById('regContact').value = prefs.playerContact || '';
-      document.getElementById('lobbyView').classList.remove('active');
-      document.getElementById('authView').classList.add('active');
-      syncAllUI();
-    }
-
-    function enterLobby() {
-      document.getElementById('authView').classList.remove('active');
-      document.getElementById('gameView').classList.remove('active');
-      document.getElementById('lobbyView').classList.add('active');
-      syncAllUI();
-    }
-
-    function resetAllAccount() {
-      localStorage.removeItem('domino_pro_v9');
-      prefs = {
-        onboarded: false,
-        isRegistered: false,
-        lang: prefs.lang,
-        playerName: '',
-        playerContact: '',
-        playerAvatar: '😎',
-        mode: '101',
-        targetScore: 101,
-        difficulty: 'medium',
-        tileTheme: 'ivory',
-        tableTheme: 'wood',
-        sound: true,
-        hints: true,
-        fastMode: false,
-        played: 0,
-        wins: 0
-      };
-      document.getElementById('regName').value = '';
-      document.getElementById('regContact').value = '';
-      document.getElementById('regPass').value = '';
-      document.getElementById('lobbyView').classList.remove('active');
-      document.getElementById('authView').classList.add('active');
       syncAllUI();
     }
 
@@ -1990,9 +1811,6 @@
 
     function setPref(key, val) {
       prefs[key] = val;
-      if (key === 'lang' && !prefs.isRegistered) {
-        prefs.playerName = I18N[val].guestName;
-      }
       savePrefs();
       syncAllUI();
       if (document.getElementById('gameView').classList.contains('active')) {
@@ -2011,23 +1829,11 @@
 
     function syncAllUI() {
       const t = I18N[prefs.lang];
+      const hasCustomName = Boolean(prefs.playerName && prefs.playerName.trim());
 
-      document.getElementById('authHeading').textContent = t.authHeading;
-      document.getElementById('authSub').textContent = t.authSub;
-      document.getElementById('lblRegName').textContent = t.lblRegName;
-      document.getElementById('lblRegContact').textContent = t.lblRegContact;
-      document.getElementById('lblRegPass').textContent = t.lblRegPass;
-      document.getElementById('lblAgreePrefix').textContent = t.agreePrefix;
-      document.getElementById('lnkTermsAuth').textContent = t.termsLink;
-      document.getElementById('lblAgreeAnd').textContent = t.agreeAnd;
-      document.getElementById('lnkPrivacyAuth').textContent = t.privacyLink;
-      document.getElementById('lblAgreeSuffix').textContent = t.agreeSuffix;
-      document.getElementById('btnCompleteReg').textContent = t.btnCompleteReg;
-      document.getElementById('btnGuestContinue').textContent = t.btnGuestContinue;
-
-      document.getElementById('hdrAvatar').textContent = prefs.playerAvatar;
-      document.getElementById('hdrName').textContent = prefs.isRegistered ? prefs.playerName : t.guestName;
-      document.getElementById('hdrRank').textContent = prefs.isRegistered ? t.regRank : t.guestRank;
+      document.getElementById('hdrAvatar').textContent = prefs.playerAvatar || '😎';
+      document.getElementById('hdrName').textContent = hasCustomName ? prefs.playerName : t.guestName;
+      document.getElementById('hdrRank').textContent = hasCustomName ? t.regRank : t.guestRank;
       document.getElementById('hdrWinsChip').textContent = `🏆 ${prefs.wins}`;
 
       document.getElementById('stPlayed').textContent = prefs.played;
@@ -2051,6 +1857,7 @@
       document.getElementById('lblStPlayed').textContent = t.stPlayed;
       document.getElementById('lblStWins').textContent = t.stWins;
       document.getElementById('lblStRate').textContent = t.stRate;
+      document.getElementById('ftrProfile').textContent = t.ftrProfile;
       document.getElementById('ftrTerms').textContent = t.ftrTerms;
       document.getElementById('ftrPrivacy').textContent = t.ftrPrivacy;
       document.getElementById('ftrRules').textContent = t.ftrRules;
@@ -2081,6 +1888,9 @@
       document.getElementById('tbMarble').textContent = t.tbMarble;
       document.getElementById('tbNavy').textContent = t.tbNavy;
 
+      document.getElementById('setProfileTitle').textContent = t.setProfileTitle;
+      document.getElementById('setProfileDesc').textContent = t.setProfileDesc;
+      document.getElementById('btnOpenProfile').textContent = t.btnOpenProfile;
       document.getElementById('setLangTitle').textContent = t.setLangTitle;
       document.getElementById('setLangDesc').textContent = t.setLangDesc;
       document.getElementById('setSoundTitle').textContent = t.setSoundTitle;
@@ -2952,11 +2762,7 @@
       }
     });
 
-    if (prefs.onboarded) {
-      enterLobby();
-    } else {
-      syncAllUI();
-    }
+    syncAllUI();
   </script>
 </body>
 </html>
