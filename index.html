@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DOMINO PRO — Bakı Klub & Turnir</title>
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --panel-bg: #151922;
+      --card-bg: #1c222e;
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1a202c 0%, #090b10 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 880px;
+      height: 92vh;
+      max-height: 780px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* SCREENS */
+    .main-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .main-view.active {
+      display: flex;
+    }
+
+    /* LOBBY HEADER */
+    .lobby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--panel-border);
+      gap: 10px;
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      padding: 6px 14px 6px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .profile-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .profile-meta strong {
+      display: block;
+      font-size: 13.5px;
+      color: #fff;
+    }
+
+    .profile-meta span {
+      font-size: 11px;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-chip {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .circle-btn:hover {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    /* LOBBY BODY TABS */
+    .tab-content {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+      gap: 16px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    /* HOME LOBBY TAB */
+    .hero-banner {
+      background: linear-gradient(135deg, #1f2636 0%, #141822 100%);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(to right, #fff, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .active-setup-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .setup-item {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .setup-item strong {
+      color: #fbbf24;
+    }
+
+    .change-link {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .play-hero-btn {
+      width: 100%;
+      max-width: 320px;
+      padding: 17px 28px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px var(--accent-glow);
+      transition: 0.2s;
+      margin-top: 6px;
+    }
+
+    .play-hero-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* SECTION HEADERS & CARDS */
+    .block-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: left;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .choice-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .choice-card.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .choice-card h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .choice-card p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-pill {
+      flex: 1;
+      min-width: 75px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .select-pill.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+
+    /* LIVE PREVIEW BOX IN APPEARANCE TAB */
+    .preview-stage {
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      min-height: 110px;
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* SETTINGS ROWS */
+    .setting-row {
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .setting-info strong {
+      display: block;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .setting-info span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .toggle-btn {
+      padding: 7px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      min-width: 74px;
+    }
+
+    .toggle-btn.on {
+      background: var(--success);
+      color: #06281e;
+    }
+
+    .lang-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-chip {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--panel-border);
+      background: rgba(0, 0, 0, 0.3);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-chip.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    /* BOTTOM NAVIGATION BAR */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #10131a;
+      border-top: 1px solid var(--panel-border);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 9px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-item span.nav-ico {
+      font-size: 18px;
+    }
+
+    .nav-item.active {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+
+    /* ================= GAMEPLAY SCREEN ================= */
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid var(--panel-border);
+      gap: 8px;
+    }
+
+    .bot-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #252b38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .badge-count {
+      background: #7f1d1d;
+      color: #fecaca;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .scoreboard {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 5px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .score-col {
+      text-align: center;
+    }
+
+    .score-col span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-col strong {
+      font-size: 18px;
+      color: #34d399;
+    }
+
+    .score-col.bot strong {
+      color: #f87171;
+    }
+
+    .target-pill {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .hud-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* TABLE THEMES */
+    .table-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .table-wood {
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 14px),
+                  radial-gradient(circle at center, #5c3a21 0%, #361f10 100%);
+    }
+
+    .table-felt {
+      background: radial-gradient(circle at center, #15603e 0%, #0b3b25 100%);
+    }
+
+    .table-marble {
+      background: radial-gradient(circle at center, #2d333b 0%, #16191e 100%);
+    }
+
+    .table-navy {
+      background: radial-gradient(circle at center, #1e3a5f 0%, #0f1f38 100%);
+    }
+
+    .bot-hand-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+    }
+
+    .bot-back-tile {
+      width: 22px;
+      height: 35px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #1f242d, #11141a);
+      border: 1.5px solid #64748b;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .status-banner {
+      align-self: center;
+      background: rgba(15, 17, 21, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fef3c7;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      margin: 4px 0;
+    }
+
+    .board-chain {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+      gap: 6px;
+      padding: 10px 4px;
+      overflow-y: auto;
+    }
+
+    .empty-hint {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .side-choice-bar {
+      display: none;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .side-choice-bar.active {
+      display: flex;
+    }
+
+    .side-btn {
+      background: #f59e0b;
+      color: #111;
+      border: 2px solid #fff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* DOMINO TILES - 100% SOLID OPAQUE */
+    .tile {
+      border-radius: 7px;
+      display: inline-flex;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s, box-shadow 0.18s;
+      flex-shrink: 0;
+    }
+
+    .tile.vertical {
+      width: 46px;
+      height: 88px;
+      flex-direction: column;
+    }
+
+    .tile.vertical .half {
+      width: 100%;
+      height: 50%;
+    }
+
+    .tile.vertical .divider {
+      width: 80%;
+      height: 2px;
+      margin: 0 auto;
+    }
+
+    .board-chain .tile.vertical {
+      width: 34px;
+      height: 66px;
+    }
+
+    .board-chain .tile.horizontal {
+      width: 66px;
+      height: 34px;
+      flex-direction: row;
+    }
+
+    .board-chain .tile.horizontal .half {
+      width: 50%;
+      height: 100%;
+    }
+
+    .board-chain .tile.horizontal .divider {
+      width: 2px;
+      height: 80%;
+      margin: auto 0;
+    }
+
+    .tile-ivory {
+      background-color: #fdfbf7 !important;
+      border: 2px solid #cbd5e1 !important;
+    }
+    .tile-ivory .divider { background-color: #94a3b8; }
+    .tile-ivory .pip { background-color: #0f172a; }
+
+    .tile-obsidian {
+      background-color: #18181b !important;
+      border: 2px solid #fbbf24 !important;
+    }
+    .tile-obsidian .divider { background-color: #fbbf24; }
+    .tile-obsidian .pip { background-color: #f8fafc; box-shadow: 0 0 3px rgba(255,255,255,0.5); }
+
+    .tile-gold {
+      background-color: #fef08a !important;
+      border: 2px solid #b45309 !important;
+    }
+    .tile-gold .divider { background-color: #92400e; }
+    .tile-gold .pip { background-color: #451a03; }
+
+    .tile-emerald {
+      background-color: #065f46 !important;
+      border: 2px solid #6ee7b7 !important;
+    }
+    .tile-emerald .divider { background-color: #6ee7b7; }
+    .tile-emerald .pip { background-color: #ffffff; }
+
+    .half {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 4px;
+      place-items: center;
+    }
+
+    .pip {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+    }
+
+    .board-chain .pip {
+      width: 5px;
+      height: 5px;
+    }
+
+    /* PLAYER DOCK */
+    .player-dock {
+      background: #10131a;
+      border-top: 1px solid var(--panel-border);
+      padding: 10px 14px 14px;
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .bazar-btn {
+      background: #232936;
+      color: #f8fafc;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bazar-btn.highlight {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fbbf24;
+    }
+
+    .bazar-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .bazar-count {
+      background: #0b0e14;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #fbbf24;
+    }
+
+    .mode-tag {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .player-hand {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 92px;
+    }
+
+    .player-hand .tile {
+      cursor: pointer;
+    }
+
+    .player-hand .tile.playable {
+      box-shadow: 0 0 0 3px #fbbf24, 0 8px 18px rgba(245, 158, 11, 0.45);
+      transform: translateY(-6px);
+    }
+
+    .player-hand .tile.selected-tile {
+      box-shadow: 0 0 0 3px #10b981, 0 10px 22px rgba(16, 185, 129, 0.55);
+      transform: translateY(-10px);
+    }
+
+    .player-hand .tile.dimmed {
+      opacity: 0.55;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1a202c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-box h2 {
+      font-size: 20px;
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .profile-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #0f131a;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .avatar-picker {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .av-opt {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 2px solid transparent;
+      background: #252c3a;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .av-opt.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.2);
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ================= LOBBY VIEW ================= -->
+    <div id="lobbyView" class="main-view active">
+      <div class="lobby-header">
+        <div class="profile-pill" onclick="openProfileModal()">
+          <div class="profile-avatar" id="hdrAvatar">😎</div>
+          <div class="profile-meta">
+            <strong id="hdrName">Oyunçu</strong>
+            <span id="hdrRank">Bakı Klub</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="stat-chip" id="hdrWinsChip">🏆 0</div>
+          <button class="circle-btn" onclick="openRulesModal()" title="Qaydalar">📖</button>
+          <button class="circle-btn" onclick="switchTab('settings')" title="Parametrlər">⚙️</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: HOME -->
+      <div id="tab-home" class="tab-content active">
+        <div class="hero-banner">
+          <div class="hero-badge" id="lblClubTag">Bakı Domino Klubu</div>
+          <div class="hero-title">DOMINO PRO</div>
+
+          <div class="active-setup-card">
+            <div class="setup-item"><span id="lblCurMode">Rejim:</span> <strong id="sumMode">Klassik 101</strong></div>
+            <div class="setup-item">•</div>
+            <div class="setup-item"><span id="lblCurTarget">Hədəf:</span> <strong id="sumTarget">101</strong></div>
+            <div class="setup-item">•</div>
+            <div class="setup-item"><span id="lblCurDiff">Rəqib:</span> <strong id="sumDiff">Orta</strong></div>
+            <button class="change-link" onclick="switchTab('modes')" id="btnQuickChange">Dəyiş</button>
+          </div>
+
+          <button class="play-hero-btn" onclick="startNewMatch()" id="btnPlayHero">▶ OYUNA BAŞLA</button>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <strong id="stPlayed">0</strong>
+            <span id="lblStPlayed">Oynanılan</span>
+          </div>
+          <div class="stat-box">
+            <strong id="stWins" style="color:#34d399;">0</strong>
+            <span id="lblStWins">Qələbə</span>
+          </div>
+          <div class="stat-box">
+            <strong id="stRate" style="color:#fbbf24;">0%</strong>
+            <span id="lblStRate">Uğur faizi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MODES & DIFFICULTY -->
+      <div id="tab-modes" class="tab-content">
+        <div>
+          <div class="block-title" id="lblModeHead">1. Oyun Növü</div>
+          <div class="grid-3" id="modeCards">
+            <button class="choice-card selected" data-val="101" onclick="setPref('mode', '101')">
+              <h4><span id="m101T">Klassik 101</span> <span>🎯</span></h4>
+              <p id="m101D">Bazardan daş çəkməli klassik qayda.</p>
+            </button>
+            <button class="choice-card" data-val="five" onclick="setPref('mode', 'five')">
+              <h4><span id="mFiveT">Telefon (Beşlik)</span> <span>5️⃣</span></h4>
+              <p id="mFiveD">Açıq ucların cəmi 5-ə bölündükdə dərhal xal yazılır.</p>
+            </button>
+            <button class="choice-card" data-val="block" onclick="setPref('mode', 'block')">
+              <h4><span id="mBlockT">Blok (Bağlı)</span> <span>🔒</span></h4>
+              <p id="mBlockD">Bazar yoxdur. Oyun bağlananda az xalı olan qazanır.</p>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="block-title" id="lblTargetHead">2. Hədəf Xalı</div>
+          <div class="pill-row" id="targetPills">
+            <button class="select-pill selected" data-val="101" onclick="setPref('targetScore', 101)">101</button>
+            <button class="select-pill" data-val="150" onclick="setPref('targetScore', 150)">150</button>
+            <button class="select-pill" data-val="250" onclick="setPref('targetScore', 250)">250</button>
+            <button class="select-pill" data-val="365" onclick="setPref('targetScore', 365)">365</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="block-title" id="lblDiffHead">3. Rəqib (Bot) Səviyyəsi</div>
+          <div class="pill-row" id="diffPills">
+            <button class="select-pill" data-val="easy" onclick="setPref('difficulty', 'easy')" id="dEasy">Asan</button>
+            <button class="select-pill selected" data-val="medium" onclick="setPref('difficulty', 'medium')" id="dMed">Orta</button>
+            <button class="select-pill" data-val="hard" onclick="setPref('difficulty', 'hard')" id="dHard">Usta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: APPEARANCE (TILES & TABLES) -->
+      <div id="tab-style" class="tab-content">
+        <div>
+          <div class="block-title" id="lblPreviewHead">Canlı Önizləmə</div>
+          <div id="previewStage" class="preview-stage table-wood"></div>
+        </div>
+
+        <div>
+          <div class="block-title" id="lblTilesHead">Daşların Növü</div>
+          <div class="grid-4" id="tileCards">
+            <button class="choice-card selected" data-val="ivory" onclick="setPref('tileTheme', 'ivory')">
+              <h4><span><span class="swatch-dot" style="background:#fdfbf7;"></span><span id="tIvory">Fil Sümüyü</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="obsidian" onclick="setPref('tileTheme', 'obsidian')">
+              <h4><span><span class="swatch-dot" style="background:#18181b; border-color:#fbbf24;"></span><span id="tObsidian">Qara Obsidiyan</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="gold" onclick="setPref('tileTheme', 'gold')">
+              <h4><span><span class="swatch-dot" style="background:#fef08a;"></span><span id="tGold">Qızılı Turnir</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="emerald" onclick="setPref('tileTheme', 'emerald')">
+              <h4><span><span class="swatch-dot" style="background:#065f46;"></span><span id="tEmerald">Zümrüd Klub</span></span></h4>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="block-title" id="lblTablesHead">Masanın Növü</div>
+          <div class="grid-4" id="tableCards">
+            <button class="choice-card selected" data-val="wood" onclick="setPref('tableTheme', 'wood')">
+              <h4><span><span class="swatch-dot" style="background:#5c3a21;"></span><span id="tbWood">Çayxana</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="felt" onclick="setPref('tableTheme', 'felt')">
+              <h4><span><span class="swatch-dot" style="background:#15603e;"></span><span id="tbFelt">Yaşıl Mahud</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="marble" onclick="setPref('tableTheme', 'marble')">
+              <h4><span><span class="swatch-dot" style="background:#2d333b;"></span><span id="tbMarble">Qara Mərmər</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="navy" onclick="setPref('tableTheme', 'navy')">
+              <h4><span><span class="swatch-dot" style="background:#1e3a5f;"></span><span id="tbNavy">Göy Turnir</span></span></h4>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SETTINGS -->
+      <div id="tab-settings" class="tab-content">
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setLangTitle">Dil Seçimi</strong>
+            <span id="setLangDesc">İnterfeys və qaydaların dili</span>
+          </div>
+          <div class="lang-group">
+            <button class="lang-chip active" data-lang="az" onclick="setPref('lang', 'az')">AZ</button>
+            <button class="lang-chip" data-lang="tr" onclick="setPref('lang', 'tr')">TR</button>
+            <button class="lang-chip" data-lang="ru" onclick="setPref('lang', 'ru')">RU</button>
+            <button class="lang-chip" data-lang="en" onclick="setPref('lang', 'en')">EN</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setSoundTitle">Səs Effektləri</strong>
+            <span id="setSoundDesc">Daşların masaya dəymə və xal səsləri</span>
+          </div>
+          <button class="toggle-btn on" id="tglSound" onclick="togglePref('sound')">AÇIQ</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setHintsTitle">Gediş İpucları</strong>
+            <span id="setHintsDesc">Oynanıla bilən daşları sarı işıqla göstər</span>
+          </div>
+          <button class="toggle-btn on" id="tglHints" onclick="togglePref('hints')">AÇIQ</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setSpeedTitle">Sürətli Oyun Rejimi</strong>
+            <span id="setSpeedDesc">Rəqibin gediş gözləmə vaxtını qısalt</span>
+          </div>
+          <button class="toggle-btn" id="tglSpeed" onclick="togglePref('fastMode')">BAĞLI</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setResetTitle">Statistikanı Sıfırla</strong>
+            <span id="setResetDesc">Bütün qələbə və oyun sayını sıfırla</span>
+          </div>
+          <button class="toggle-btn" style="background:#7f1d1d; color:#fecaca;" onclick="resetStats()" id="btnResetStats">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAV -->
+      <div class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+          <span class="nav-ico">🏠</span>
+          <span id="navHomeTxt">Əsas</span>
+        </button>
+        <button class="nav-item" id="nav-modes" onclick="switchTab('modes')">
+          <span class="nav-ico">🎯</span>
+          <span id="navModesTxt">Rejimlər</span>
+        </button>
+        <button class="nav-item" id="nav-style" onclick="switchTab('style')">
+          <span class="nav-ico">🎨</span>
+          <span id="navStyleTxt">Görünüş</span>
+        </button>
+        <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+          <span class="nav-ico">⚙️</span>
+          <span id="navSetTxt">Parametrlər</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= GAMEPLAY VIEW ================= -->
+    <div id="gameView" class="main-view">
+      <div class="hud-bar">
+        <div class="bot-info">
+          <div class="avatar-box">🤖</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <strong id="lblOpponent" style="font-size:13.5px;">Rəqib</strong>
+              <span class="badge-count" id="botCountBadge">7 daş</span>
+            </div>
+            <div id="turnIndicator" style="font-size:11.5px; color:#34d399; font-weight:700;">Sizin növbənizdir</div>
+          </div>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score-col">
+            <span id="lblYou">SİZ</span>
+            <strong id="playerScoreEl">0</strong>
+          </div>
+          <div class="target-pill" id="targetScoreEl">101</div>
+          <div class="score-col bot">
+            <span>BOT</span>
+            <strong id="botScoreEl">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button class="circle-btn" id="btnInGameSound" onclick="togglePref('sound')">🔊</button>
+          <button class="circle-btn" onclick="openRulesModal()">📖</button>
+          <button class="circle-btn" onclick="exitToLobby()">🏠</button>
+        </div>
+      </div>
+
+      <div id="tableArea" class="table-area table-wood">
+        <div id="botHandRow" class="bot-hand-row"></div>
+        <div id="statusBanner" class="status-banner">Oyun başladı! İlk gediş sizindir.</div>
+
+        <div id="sideChoiceBar" class="side-choice-bar">
+          <button class="side-btn" id="btnPlaceLeft" onclick="confirmSide('left')">⬅ Sol tərəfə</button>
+          <button class="side-btn" id="btnPlaceRight" onclick="confirmSide('right')">Sağ tərəfə ➡</button>
+        </div>
+
+        <div id="boardChain" class="board-chain"></div>
+      </div>
+
+      <div class="player-dock">
+        <div class="dock-header">
+          <button id="bazarBtn" class="bazar-btn" onclick="drawFromBazar()">
+            <span>🧱 <span id="lblBazar">Bazar</span></span>
+            <span class="bazar-count" id="bazarCountEl">14</span>
+          </button>
+          <div class="mode-tag" id="activeModeTag">Klassik 101</div>
+        </div>
+        <div id="playerHand" class="player-hand"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal-overlay" onclick="closeBackdrop(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="profModalTitle">Oyunçu Profili</h2>
+      <input type="text" id="nameInput" class="profile-input" maxlength="16" placeholder="Adınız" />
+      <div class="avatar-picker" id="avatarPicker">
+        <button class="av-opt selected" onclick="pickAvatar('😎', this)">😎</button>
+        <button class="av-opt" onclick="pickAvatar('🧔🏻', this)">🧔🏻</button>
+        <button class="av-opt" onclick="pickAvatar('👑', this)">👑</button>
+        <button class="av-opt" onclick="pickAvatar('🦁', this)">🦁</button>
+        <button class="av-opt" onclick="pickAvatar('⚡', this)">⚡</button>
+        <button class="av-opt" onclick="pickAvatar('🎯', this)">🎯</button>
+      </div>
+      <button class="modal-btn" onclick="saveProfile()" id="btnSaveProf">Yadda Saxla</button>
+    </div>
+  </div>
+
+  <!-- RULES MODAL -->
+  <div id="rulesModal" class="modal-overlay" onclick="closeBackdrop(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="rulesTitle">Oyun Qaydaları</h2>
+      <p id="rulesBody"></p>
+      <button class="modal-btn" onclick="closeAllModals()" id="btnCloseRules">Başa düşdüm</button>
+    </div>
+  </div>
+
+  <!-- RESULT MODAL -->
+  <div id="resultModal" class="modal-overlay">
+    <div class="modal-box" style="text-align:center;">
+      <h2 id="resTitle">Raund Bitdi!</h2>
+      <p id="resDesc" style="text-align:center;"></p>
+      <button class="modal-btn" id="resNextBtn" onclick="nextRoundOrMenu()">Növbəti Raund</button>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      az: {
+        clubTag: "Bakı Domino Klubu",
+        curMode: "Rejim:", curTarget: "Hədəf:", curDiff: "Rəqib:", change: "Dəyiş",
+        playHero: "▶ OYUNA BAŞLA",
+        stPlayed: "Oynanılan", stWins: "Qələbə", stRate: "Uğur faizi",
+        navHome: "Əsas", navModes: "Rejimlər", navStyle: "Görünüş", navSet: "Parametrlər",
+        modeHead: "1. Oyun Növü", targetHead: "2. Hədəf Xalı", diffHead: "3. Rəqib (Bot) Səviyyəsi",
+        m101T: "Klassik 101", m101D: "Bazardan daş çəkməli klassik qayda.",
+        mFiveT: "Telefon (Beşlik)", mFiveD: "Açıq ucların cəmi 5-ə bölündükdə dərhal xal yazılır.",
+        mBlockT: "Blok (Bağlı)", mBlockD: "Bazar yoxdur. Oyun bağlananda az xalı olan qazanır.",
+        dEasy: "Asan", dMed: "Orta", dHard: "Usta",
+        previewHead: "Canlı Önizləmə", tilesHead: "Daşların Növü", tablesHead: "Masanın Növü",
+        tIvory: "Fil Sümüyü", tObsidian: "Qara Obsidiyan", tGold: "Qızılı Turnir", tEmerald: "Zümrüd Klub",
+        tbWood: "Çayxana", tbFelt: "Yaşıl Mahud", tbMarble: "Qara Mərmər", tbNavy: "Göy Turnir",
+        setLangTitle: "Dil Seçimi", setLangDesc: "İnterfeys və qaydaların dili",
+        setSoundTitle: "Səs Effektləri", setSoundDesc: "Daşların masaya dəymə və xal səsləri",
+        setHintsTitle: "Gediş İpucları", setHintsDesc: "Oynanıla bilən daşları sarı işıqla göstər",
+        setSpeedTitle: "Sürətli Oyun Rejimi", setSpeedDesc: "Rəqibin gediş gözləmə vaxtını qısalt",
+        setResetTitle: "Statistikanı Sıfırla", setResetDesc: "Bütün qələbə və oyun sayını sıfırla",
+        btnReset: "Sıfırla", on: "AÇIQ", off: "BAĞLI",
+        profTitle: "Oyunçu Profili", saveProf: "Yadda Saxla",
+        opponent: "Rəqib", stones: "daş", you: "SİZ",
+        yourTurn: "Sizin növbənizdir", botTurn: "Rəqib düşünür...",
+        startMsg: "Oyun başladı! İlk gediş sizindir.",
+        placeLeft: "⬅ Sol tərəfə", placeRight: "Sağ tərəfə ➡",
+        bazar: "Bazar", pass: "Pas keç",
+        drewBazar: "Bazardan 1 daş götürdünüz.",
+        botDrew: "Rəqib Bazardan daş götürdü.",
+        botPassed: "Rəqibin gedişi yoxdur — Pas keçdi.",
+        youPassed: "Gedişiniz yoxdur — Pas keçdiniz.",
+        fiveBonus: "+{pts} Beşlik xalı qazanıldı!",
+        emptyBoard: "İlk daşı masaya qoyun",
+        rulesTitle: "Domino Qaydaları",
+        rulesBody: "• Klassik 101: Uyğun daş yoxdursa Bazardan çəkilir. Əlini ilk bitirən rəqibin daşlarının cəmini qazanır.\n• Telefon (Beşlik): Masanın iki ucundakı xalların cəmi 5, 10, 15, 20 olarsa dərhal həmin xal hesabınıza yazılır!\n• Blok: Bazar bağlıdır. Hər iki oyunçu pas keçərsə (Balıq), əlində daha az xal qalan qalib olur.",
+        close: "Başa düşdüm",
+        roundWin: "Raundu Siz Qazandınız!", roundLose: "Raundu Rəqib Qazandı!",
+        fishTie: "Balıq! Xallar bərabərdir.",
+        matchWin: "🏆 TƏBRİKLƏR! Matçın Qalibi Oldunuz!", matchLose: "Matçı Rəqib Qazandı!",
+        nextRound: "Növbəti Raund ▶", newMatch: "Yeni Oyun ↻",
+        ptsAdded: "Qazanılan xal: +{pts}"
+      },
+      tr: {
+        clubTag: "Bakü Domino Kulübü",
+        curMode: "Mod:", curTarget: "Hedef:", curDiff: "Rakip:", change: "Değiştir",
+        playHero: "▶ OYUNA BAŞLA",
+        stPlayed: "Oynanan", stWins: "Galibiyet", stRate: "Kazanma %",
+        navHome: "Ana Sayfa", navModes: "Modlar", navStyle: "Görünüm", navSet: "Ayarlar",
+        modeHead: "1. Oyun Türü", targetHead: "2. Hedef Puan", diffHead: "3. Rakip (Bot) Seviyesi",
+        m101T: "Klasik 101", m101D: "Yerden taş çekmeli klasik kural.",
+        mFiveT: "Telefon (Beşli)", mFiveD: "Açık uçların toplamı 5'in katı olunca anında puan yazılır.",
+        mBlockT: "Blok (Kapalı)", mBlockD: "Yerden çekilmez. Oyun kilitlenince az puanı olan kazanır.",
+        dEasy: "Kolay", dMed: "Orta", dHard: "Usta",
+        previewHead: "Canlı Önizleme", tilesHead: "Taş Türü", tablesHead: "Masa Türü",
+        tIvory: "Fildişi", tObsidian: "Siyah Obsidyen", tGold: "Altın Turnuva", tEmerald: "Zümrüt Kulüp",
+        tbWood: "Kıraathane", tbFelt: "Yeşil Çuha", tbMarble: "Siyah Mermer", tbNavy: "Mavi Turnuva",
+        setLangTitle: "Dil Seçimi", setLangDesc: "Arayüz ve kuralların dili",
+        setSoundTitle: "Ses Efektleri", setSoundDesc: "Taş ve puan sesleri",
+        setHintsTitle: "Hamle İpuçları", setHintsDesc: "Oynanabilir taşları sarı ışıkla göster",
+        setSpeedTitle: "Hızlı Oyun Modu", setSpeedDesc: "Rakibin bekleme süresini kısalt",
+        setResetTitle: "İstatistikleri Sıfırla", setResetDesc: "Tüm galibiyet ve oyun sayısını sıfırla",
+        btnReset: "Sıfırla", on: "AÇIK", off: "KAPALI",
+        profTitle: "Oyuncu Profili", saveProf: "Kaydet",
+        opponent: "Rakip", stones: "taş", you: "SİZ",
+        yourTurn: "Sıra sizde", botTurn: "Rakip düşünüyor...",
+        startMsg: "Oyun başladı! İlk hamle sizin.",
+        placeLeft: "⬅ Sol tarafa", placeRight: "Sağ tarafa ➡",
+        bazar: "Yerden Çek", pass: "Pas Geç",
+        drewBazar: "Yerden 1 taş çektiniz.",
+        botDrew: "Rakip yerden taş çekti.",
+        botPassed: "Rakibin hamlesi yok — Pas geçti.",
+        youPassed: "Hamleniz yok — Pas geçtiniz.",
+        fiveBonus: "+{pts} Beşli puanı kazanıldı!",
+        emptyBoard: "İlk taşı masaya koyun",
+        rulesTitle: "Domino Kuralları",
+        rulesBody: "• Klasik 101: Uygun taş yoksa yerden çekilir. Elini ilk bitiren rakibin kalan puanlarını alır.\n• Telefon (Beşli): Masanın iki ucundaki sayıların toplamı 5'e bölünürse anında puan yazılır.\n• Blok: Yerden taş çekilmez. İki taraf da pas geçerse elinde az sayı olan kazanır.",
+        close: "Anladım",
+        roundWin: "Turu Siz Kazandınız!", roundLose: "Turu Rakip Kazandı!",
+        fishTie: "Oyun Kilitlendi! Puanlar eşit.",
+        matchWin: "🏆 TEBRİKLER! Maçı Kazandınız!", matchLose: "Maçı Rakip Kazandı!",
+        nextRound: "Sonraki Tur ▶", newMatch: "Yeni Oyun ↻",
+        ptsAdded: "Kazanılan puan: +{pts}"
+      },
+      ru: {
+        clubTag: "Бакинский Клуб Домино",
+        curMode: "Режим:", curTarget: "Цель:", curDiff: "Соперник:", change: "Изменить",
+        playHero: "▶ НАЧАТЬ ИГРУ",
+        stPlayed: "Игр", stWins: "Побед", stRate: "Процент",
+        navHome: "Главная", navModes: "Режимы", navStyle: "Вид", navSet: "Настройки",
+        modeHead: "1. Режим игры", targetHead: "2. Счёт победы", diffHead: "3. Уровень бота",
+        m101T: "Классика 101", m101D: "Классическая игра с базаром.",
+        mFiveT: "Телефон (Пятёрки)", mFiveD: "Сумма краёв кратная 5 сразу приносит очки.",
+        mBlockT: "Блок (Козёл)", mBlockD: "Без базара. При «рыбе» побеждает меньший счёт.",
+        dEasy: "Лёгкий", dMed: "Средний", dHard: "Мастер",
+        previewHead: "Предпросмотр", tilesHead: "Вид костяшек", tablesHead: "Вид стола",
+        tIvory: "Слоновая кость", tObsidian: "Чёрный обсидиан", tGold: "Золотой турнир", tEmerald: "Изумрудный клуб",
+        tbWood: "Чайхана", tbFelt: "Зелёное сукно", tbMarble: "Чёрный мрамор", tbNavy: "Синий турнир",
+        setLangTitle: "Язык", setLangDesc: "Язык интерфейса и правил",
+        setSoundTitle: "Звуковые эффекты", setSoundDesc: "Звуки костяшек и начисления очков",
+        setHintsTitle: "Подсказки ходов", setHintsDesc: "Подсвечивать доступные костяшки",
+        setSpeedTitle: "Быстрый режим", setSpeedDesc: "Ускорить ходы соперника",
+        setResetTitle: "Сбросить статистику", setResetDesc: "Обнулить счётчик игр и побед",
+        btnReset: "Сброс", on: "ВКЛ", off: "ВЫКЛ",
+        profTitle: "Профиль игрока", saveProf: "Сохранить",
+        opponent: "Соперник", stones: "шт.", you: "ВЫ",
+        yourTurn: "Ваш ход", botTurn: "Соперник думает...",
+        startMsg: "Игра началась! Ваш первый ход.",
+        placeLeft: "⬅ Налево", placeRight: "Направо ➡",
+        bazar: "Базар", pass: "Пас",
+        drewBazar: "Вы взяли 1 костяшку с базара.",
+        botDrew: "Соперник взял костяшку с базара.",
+        botPassed: "У соперника нет хода — Пас.",
+        youPassed: "Нет доступных ходов — Пас.",
+        fiveBonus: "+{pts} очков за пятёрку!",
+        emptyBoard: "Положите первую костяшку",
+        rulesTitle: "Правила Домино",
+        rulesBody: "• Классика 101: При отсутствии хода берём с базара. Победитель раунда забирает очки соперника.\n• Телефон (Пятёрки): Если сумма краёв делится на 5, очки начисляются сразу.\n• Блок: Базара нет. При блокировке («рыба») побеждает игрок с меньшим числом очков.",
+        close: "Понятно",
+        roundWin: "Вы выиграли раунд!", roundLose: "Соперник выиграл раунд!",
+        fishTie: "Рыба! Ничья по очкам.",
+        matchWin: "🏆 ПОЗДРАВЛЯЕМ! Вы выиграли матч!", matchLose: "Соперник выиграл матч!",
+        nextRound: "Следующий раунд ▶", newMatch: "Новая игра ↻",
+        ptsAdded: "Начислено очков: +{pts}"
+      },
+      en: {
+        clubTag: "Baku Domino Club",
+        curMode: "Mode:", curTarget: "Target:", curDiff: "Bot:", change: "Change",
+        playHero: "▶ START MATCH",
+        stPlayed: "Played", stWins: "Wins", stRate: "Win Rate",
+        navHome: "Home", navModes: "Modes", navStyle: "Style", navSet: "Settings",
+        modeHead: "1. Game Mode", targetHead: "2. Target Score", diffHead: "3. Bot Difficulty",
+        m101T: "Classic 101", m101D: "Standard rules with boneyard draw.",
+        mFiveT: "All Fives", mFiveD: "Open ends summing to a multiple of 5 score instantly.",
+        mBlockT: "Block Game", mBlockD: "No boneyard. Lowest pip count wins when blocked.",
+        dEasy: "Easy", dMed: "Medium", dHard: "Master",
+        previewHead: "Live Preview", tilesHead: "Tile Style", tablesHead: "Table Style",
+        tIvory: "Classic Ivory", tObsidian: "Black Obsidian", tGold: "Gold Tournament", tEmerald: "Emerald Club",
+        tbWood: "Teahouse Wood", tbFelt: "Green Felt", tbMarble: "Black Marble", tbNavy: "Navy Arena",
+        setLangTitle: "Language", setLangDesc: "Interface and rules language",
+        setSoundTitle: "Sound Effects", setSoundDesc: "Tile placement and scoring audio",
+        setHintsTitle: "Move Hints", setHintsDesc: "Highlight playable tiles in gold",
+        setSpeedTitle: "Fast Game Mode", setSpeedDesc: "Shorter opponent thinking delay",
+        setResetTitle: "Reset Statistics", setResetDesc: "Clear all match and win records",
+        btnReset: "Reset", on: "ON", off: "OFF",
+        profTitle: "Player Profile", saveProf: "Save",
+        opponent: "Opponent", stones: "tiles", you: "YOU",
+        yourTurn: "Your turn", botTurn: "Opponent thinking...",
+        startMsg: "Match started! Make your first move.",
+        placeLeft: "⬅ Place Left", placeRight: "Place Right ➡",
+        bazar: "Boneyard", pass: "Pass",
+        drewBazar: "You drew 1 tile from the boneyard.",
+        botDrew: "Opponent drew from the boneyard.",
+        botPassed: "Opponent has no moves — Passed.",
+        youPassed: "No playable tiles — You passed.",
+        fiveBonus: "+{pts} All-Fives bonus!",
+        emptyBoard: "Play your first tile",
+        rulesTitle: "Domino Rules",
+        rulesBody: "• Classic 101: Draw when stuck. First to empty hand scores opponent's remaining pips.\n• All Fives: Open ends summing to 5, 10, 15, or 20 score instant bonus points.\n• Block: No drawing. If both pass, the player with fewer pips wins the difference.",
+        close: "Got it",
+        roundWin: "You Won the Round!", roundLose: "Opponent Won the Round!",
+        fishTie: "Blocked Game! Tied pips.",
+        matchWin: "🏆 CONGRATULATIONS! You Won the Match!", matchLose: "Opponent Won the Match!",
+        nextRound: "Next Round ▶", newMatch: "New Match ↻",
+        ptsAdded: "Points scored: +{pts}"
+      }
+    };
+
+    const PIP_PATTERNS = {
+      0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8],
+      4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
+    };
+
+    let prefs = {
+      lang: 'az',
+      playerName: 'Oyunçu',
+      playerAvatar: '😎',
+      mode: '101',
+      targetScore: 101,
+      difficulty: 'medium',
+      tileTheme: 'ivory',
+      tableTheme: 'wood',
+      sound: true,
+      hints: true,
+      fastMode: false,
+      played: 0,
+      wins: 0
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('domino_pro_prefs'));
+      if (saved) prefs = { ...prefs, ...saved };
+    } catch (e) {}
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('domino_pro_prefs', JSON.stringify(prefs));
+      } catch (e) {}
+    }
+
+    let game = {
+      playerScore: 0,
+      botScore: 0,
+      playerHand: [],
+      botHand: [],
+      bazar: [],
+      chain: [],
+      leftEnd: null,
+      rightEnd: null,
+      turn: 'player',
+      selectedIndex: null,
+      consecutivePasses: 0,
+      matchOver: false,
+      nextStarter: 'player'
+    };
+
+    /* AUDIO */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!prefs.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'place') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(75, now + 0.08);
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'draw') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.07);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'score') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        }
+      } catch (e) {}
+    }
+
+    /* LOBBY NAVIGATION & SETTINGS */
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+      if (tab === 'style') renderPreview();
+    }
+
+    function setPref(key, val) {
+      prefs[key] = val;
+      savePrefs();
+      syncLobbyUI();
+      if (document.getElementById('gameView').classList.contains('active')) {
+        renderAll();
+      }
+    }
+
+    function togglePref(key) {
+      prefs[key] = !prefs[key];
+      savePrefs();
+      syncLobbyUI();
+      if (document.getElementById('gameView').classList.contains('active')) {
+        renderAll();
+      }
+    }
+
+    function resetStats() {
+      prefs.played = 0;
+      prefs.wins = 0;
+      savePrefs();
+      syncLobbyUI();
+    }
+
+    function syncLobbyUI() {
+      const t = I18N[prefs.lang];
+
+      // Header & Stats
+      document.getElementById('hdrAvatar').textContent = prefs.playerAvatar;
+      document.getElementById('hdrName').textContent = prefs.playerName;
+      document.getElementById('hdrRank').textContent = t.clubTag;
+      document.getElementById('hdrWinsChip').textContent = `🏆 ${prefs.wins}`;
+
+      document.getElementById('stPlayed').textContent = prefs.played;
+      document.getElementById('stWins').textContent = prefs.wins;
+      const rate = prefs.played > 0 ? Math.round((prefs.wins / prefs.played) * 100) : 0;
+      document.getElementById('stRate').textContent = `${rate}%`;
+
+      // Translations
+      document.getElementById('lblClubTag').textContent = t.clubTag;
+      document.getElementById('lblCurMode').textContent = t.curMode;
+      document.getElementById('lblCurTarget').textContent = t.curTarget;
+      document.getElementById('lblCurDiff').textContent = t.curDiff;
+      document.getElementById('btnQuickChange').textContent = t.change;
+      document.getElementById('btnPlayHero').textContent = t.playHero;
+      document.getElementById('lblStPlayed').textContent = t.stPlayed;
+      document.getElementById('lblStWins').textContent = t.stWins;
+      document.getElementById('lblStRate').textContent = t.stRate;
+
+      document.getElementById('navHomeTxt').textContent = t.navHome;
+      document.getElementById('navModesTxt').textContent = t.navModes;
+      document.getElementById('navStyleTxt').textContent = t.navStyle;
+      document.getElementById('navSetTxt').textContent = t.navSet;
+
+      document.getElementById('lblModeHead').textContent = t.modeHead;
+      document.getElementById('lblTargetHead').textContent = t.targetHead;
+      document.getElementById('lblDiffHead').textContent = t.diffHead;
+      document.getElementById('m101T').textContent = t.m101T;
+      document.getElementById('m101D').textContent = t.m101D;
+      document.getElementById('mFiveT').textContent = t.mFiveT;
+      document.getElementById('mFiveD').textContent = t.mFiveD;
+      document.getElementById('mBlockT').textContent = t.mBlockT;
+      document.getElementById('mBlockD').textContent = t.mBlockD;
+      document.getElementById('dEasy').textContent = t.dEasy;
+      document.getElementById('dMed').textContent = t.dMed;
+      document.getElementById('dHard').textContent = t.dHard;
+
+      document.getElementById('lblPreviewHead').textContent = t.previewHead;
+      document.getElementById('lblTilesHead').textContent = t.tilesHead;
+      document.getElementById('lblTablesHead').textContent = t.tablesHead;
+      document.getElementById('tIvory').textContent = t.tIvory;
+      document.getElementById('tObsidian').textContent = t.tObsidian;
+      document.getElementById('tGold').textContent = t.tGold;
+      document.getElementById('tEmerald').textContent = t.tEmerald;
+      document.getElementById('tbWood').textContent = t.tbWood;
+      document.getElementById('tbFelt').textContent = t.tbFelt;
+      document.getElementById('tbMarble').textContent = t.tbMarble;
+      document.getElementById('tbNavy').textContent = t.tbNavy;
+
+      document.getElementById('setLangTitle').textContent = t.setLangTitle;
+      document.getElementById('setLangDesc').textContent = t.setLangDesc;
+      document.getElementById('setSoundTitle').textContent = t.setSoundTitle;
+      document.getElementById('setSoundDesc').textContent = t.setSoundDesc;
+      document.getElementById('setHintsTitle').textContent = t.setHintsTitle;
+      document.getElementById('setHintsDesc').textContent = t.setHintsDesc;
+      document.getElementById('setSpeedTitle').textContent = t.setSpeedTitle;
+      document.getElementById('setSpeedDesc').textContent = t.setSpeedDesc;
+      document.getElementById('setResetTitle').textContent = t.setResetTitle;
+      document.getElementById('setResetDesc').textContent = t.setResetDesc;
+      document.getElementById('btnResetStats').textContent = t.btnReset;
+
+      document.getElementById('profModalTitle').textContent = t.profTitle;
+      document.getElementById('btnSaveProf').textContent = t.saveProf;
+      document.getElementById('rulesTitle').textContent = t.rulesTitle;
+      document.getElementById('rulesBody').innerText = t.rulesBody;
+      document.getElementById('btnCloseRules').textContent = t.close;
+      document.getElementById('lblOpponent').textContent = t.opponent;
+      document.getElementById('lblYou').textContent = t.you;
+      document.getElementById('btnPlaceLeft').textContent = t.placeLeft;
+      document.getElementById('btnPlaceRight').textContent = t.placeRight;
+
+      // Active Home Summary
+      const modeMap = { '101': t.m101T, 'five': t.mFiveT, 'block': t.mBlockT };
+      const diffMap = { easy: t.dEasy, medium: t.dMed, hard: t.dHard };
+      document.getElementById('sumMode').textContent = modeMap[prefs.mode];
+      document.getElementById('sumTarget').textContent = prefs.targetScore;
+      document.getElementById('sumDiff').textContent = diffMap[prefs.difficulty];
+
+      // Highlight selected cards & pills
+      document.querySelectorAll('#modeCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.mode));
+      document.querySelectorAll('#targetPills .select-pill').forEach(p => p.classList.toggle('selected', Number(p.dataset.val) === prefs.targetScore));
+      document.querySelectorAll('#diffPills .select-pill').forEach(p => p.classList.toggle('selected', p.dataset.val === prefs.difficulty));
+      document.querySelectorAll('#tileCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.tileTheme));
+      document.querySelectorAll('#tableCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.tableTheme));
+      document.querySelectorAll('.lang-chip').forEach(c => c.classList.toggle('active', c.dataset.lang === prefs.lang));
+
+      // Toggles
+      const sBtn = document.getElementById('tglSound');
+      sBtn.textContent = prefs.sound ? t.on : t.off;
+      sBtn.classList.toggle('on', prefs.sound);
+      document.getElementById('btnInGameSound').textContent = prefs.sound ? '🔊' : '🔇';
+
+      const hBtn = document.getElementById('tglHints');
+      hBtn.textContent = prefs.hints ? t.on : t.off;
+      hBtn.classList.toggle('on', prefs.hints);
+
+      const spBtn = document.getElementById('tglSpeed');
+      spBtn.textContent = prefs.fastMode ? t.on : t.off;
+      spBtn.classList.toggle('on', prefs.fastMode);
+
+      // Table theme class
+      document.getElementById('tableArea').className = 'table-area table-' + prefs.tableTheme;
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const stage = document.getElementById('previewStage');
+      if (!stage) return;
+      stage.className = 'preview-stage table-' + prefs.tableTheme;
+      stage.innerHTML = '';
+      stage.appendChild(createTileElement(6, 6, 'vertical'));
+      stage.appendChild(createTileElement(6, 4, 'horizontal'));
+      stage.appendChild(createTileElement(4, 1, 'horizontal'));
+    }
+
+    /* PROFILE MODAL */
+    let tempAvatar = prefs.playerAvatar;
+    function openProfileModal() {
+      tempAvatar = prefs.playerAvatar;
+      document.getElementById('nameInput').value = prefs.playerName;
+      document.querySelectorAll('.av-opt').forEach(b => b.classList.toggle('selected', b.textContent === tempAvatar));
+      document.getElementById('profileModal').classList.add('active');
+    }
+
+    function pickAvatar(av, el) {
+      tempAvatar = av;
+      document.querySelectorAll('.av-opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function saveProfile() {
+      const val = document.getElementById('nameInput').value.trim();
+      if (val) prefs.playerName = val;
+      prefs.playerAvatar = tempAvatar;
+      savePrefs();
+      syncLobbyUI();
+      closeAllModals();
+    }
+
+    function openRulesModal() {
+      syncLobbyUI();
+      document.getElementById('rulesModal').classList.add('active');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+    }
+
+    function closeBackdrop(e) {
+      if (e.target.classList.contains('modal-overlay')) closeAllModals();
+    }
+
+    /* ================= GAMEPLAY LOGIC ================= */
+    function createDeck() {
+      const deck = [];
+      for (let i = 0; i <= 6; i++) {
+        for (let j = i; j <= 6; j++) {
+          deck.push({ a: i, b: j });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        const k = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[k]] = [deck[k], deck[i]];
+      }
+      return deck;
+    }
+
+    function startNewMatch() {
+      game.playerScore = 0;
+      game.botScore = 0;
+      game.matchOver = false;
+      game.nextStarter = 'player';
+      document.getElementById('lobbyView').classList.remove('active');
+      document.getElementById('gameView').classList.add('active');
+      startRound();
+    }
+
+    function exitToLobby() {
+      document.getElementById('gameView').classList.remove('active');
+      document.getElementById('lobbyView').classList.add('active');
+      syncLobbyUI();
+    }
+
+    function startRound() {
+      const deck = createDeck();
+      game.playerHand = deck.slice(0, 7);
+      game.botHand = deck.slice(7, 14);
+      game.bazar = prefs.mode === 'block' ? [] : deck.slice(14);
+      game.chain = [];
+      game.leftEnd = null;
+      game.rightEnd = null;
+      game.selectedIndex = null;
+      game.consecutivePasses = 0;
+      game.turn = game.nextStarter;
+
+      document.getElementById('sideChoiceBar').classList.remove('active');
+      setStatus(I18N[prefs.lang].startMsg);
+      renderAll();
+
+      if (game.turn === 'bot') {
+        setTimeout(botTurn, prefs.fastMode ? 350 : 750);
+      }
+    }
+
+    function canPlayTile(tile) {
+      if (game.chain.length === 0) return { left: true, right: true };
+      return {
+        left: (tile.a === game.leftEnd || tile.b === game.leftEnd),
+        right: (tile.a === game.rightEnd || tile.b === game.rightEnd)
+      };
+    }
+
+    function hasAnyMove(hand) {
+      return hand.some(t => {
+        const c = canPlayTile(t);
+        return c.left || c.right;
+      });
+    }
+
+    function handlePlayerTileClick(idx) {
+      if (game.turn !== 'player') return;
+      const tile = game.playerHand[idx];
+      const fit = canPlayTile(tile);
+      if (!fit.left && !fit.right) return;
+
+      if (game.chain.length === 0) {
+        playTile('player', idx, 'left');
+        return;
+      }
+
+      if (fit.left && fit.right && game.leftEnd !== game.rightEnd) {
+        game.selectedIndex = idx;
+        document.getElementById('sideChoiceBar').classList.add('active');
+        renderAll();
+      } else if (fit.left) {
+        playTile('player', idx, 'left');
+      } else {
+        playTile('player', idx, 'right');
+      }
+    }
+
+    function confirmSide(side) {
+      if (game.selectedIndex === null) return;
+      document.getElementById('sideChoiceBar').classList.remove('active');
+      playTile('player', game.selectedIndex, side);
+    }
+
+    function playTile(who, idx, side) {
+      const hand = who === 'player' ? game.playerHand : game.botHand;
+      const tile = hand.splice(idx, 1)[0];
+      game.selectedIndex = null;
+      game.consecutivePasses = 0;
+
+      if (game.chain.length === 0) {
+        game.chain.push({ a: tile.a, b: tile.b, isDouble: tile.a === tile.b });
+        game.leftEnd = tile.a;
+        game.rightEnd = tile.b;
+      } else if (side === 'left') {
+        if (tile.b === game.leftEnd) {
+          game.chain.unshift({ a: tile.a, b: tile.b, isDouble: tile.a === tile.b });
+          game.leftEnd = tile.a;
+        } else {
+          game.chain.unshift({ a: tile.b, b: tile.a, isDouble: tile.a === tile.b });
+          game.leftEnd = tile.b;
+        }
+      } else {
+        if (tile.a === game.rightEnd) {
+          game.chain.push({ a: tile.a, b: tile.b, isDouble: tile.a === tile.b });
+          game.rightEnd = tile.b;
+        } else {
+          game.chain.push({ a: tile.b, b: tile.a, isDouble: tile.a === tile.b });
+          game.rightEnd = tile.a;
+        }
+      }
+
+      playTone('place');
+
+      if (prefs.mode === 'five') {
+        const pts = calcFivePoints();
+        if (pts > 0) {
+          if (who === 'player') game.playerScore += pts;
+          else game.botScore += pts;
+          playTone('score');
+          setStatus(I18N[prefs.lang].fiveBonus.replace('{pts}', pts));
+        }
+      }
+
+      renderAll();
+
+      if (hand.length === 0) {
+        finishRound(who, false);
+        return;
+      }
+      if (prefs.mode === 'five' && (game.playerScore >= prefs.targetScore || game.botScore >= prefs.targetScore)) {
+        finishRound(game.playerScore >= prefs.targetScore ? 'player' : 'bot', false);
+        return;
+      }
+
+      game.turn = who === 'player' ? 'bot' : 'player';
+      renderAll();
+      if (game.turn === 'bot') {
+        setTimeout(botTurn, prefs.fastMode ? 350 : 750);
+      }
+    }
+
+    function calcFivePoints() {
+      if (game.chain.length === 0) return 0;
+      if (game.chain.length === 1) {
+        const s = game.chain[0].a + game.chain[0].b;
+        return (s > 0 && s % 5 === 0) ? s : 0;
+      }
+      const first = game.chain[0];
+      const last = game.chain[game.chain.length - 1];
+      const leftVal = first.isDouble ? first.a * 2 : first.a;
+      const rightVal = last.isDouble ? last.b * 2 : last.b;
+      const total = leftVal + rightVal;
+      return (total > 0 && total % 5 === 0) ? total : 0;
+    }
+
+    function drawFromBazar() {
+      if (game.turn !== 'player' || hasAnyMove(game.playerHand)) return;
+      const t = I18N[prefs.lang];
+
+      if (game.bazar.length > 0) {
+        game.playerHand.push(game.bazar.pop());
+        playTone('draw');
+        setStatus(t.drewBazar);
+        renderAll();
+      } else {
+        game.consecutivePasses++;
+        setStatus(t.youPassed);
+        if (game.consecutivePasses >= 2) {
+          finishRound(null, true);
+          return;
+        }
+        game.turn = 'bot';
+        renderAll();
+        setTimeout(botTurn, prefs.fastMode ? 350 : 750);
+      }
+    }
+
+    function botTurn() {
+      if (game.turn !== 'bot') return;
+      const t = I18N[prefs.lang];
+
+      const moves = [];
+      game.botHand.forEach((tile, idx) => {
+        const fit = canPlayTile(tile);
+        if (fit.left) moves.push({ idx, side: 'left', tile });
+        if (fit.right && (!fit.left || game.leftEnd !== game.rightEnd)) {
+          moves.push({ idx, side: 'right', tile });
+        }
+      });
+
+      if (moves.length > 0) {
+        let chosen;
+        if (prefs.difficulty === 'easy') {
+          chosen = moves[Math.floor(Math.random() * moves.length)];
+        } else {
+          moves.sort((m1, m2) => evaluateBotMove(m2) - evaluateBotMove(m1));
+          chosen = moves[0];
+        }
+        playTile('bot', chosen.idx, chosen.side);
+      } else if (game.bazar.length > 0) {
+        game.botHand.push(game.bazar.pop());
+        playTone('draw');
+        setStatus(t.botDrew);
+        renderAll();
+        setTimeout(botTurn, prefs.fastMode ? 320 : 650);
+      } else {
+        game.consecutivePasses++;
+        setStatus(t.botPassed);
+        if (game.consecutivePasses >= 2) {
+          finishRound(null, true);
+          return;
+        }
+        game.turn = 'player';
+        renderAll();
+      }
+    }
+
+    function evaluateBotMove(move) {
+      let val = move.tile.a + move.tile.b;
+      if (move.tile.a === move.tile.b) val += 7;
+      if (prefs.difficulty === 'hard') {
+        const newEnd = move.side === 'left'
+          ? (move.tile.b === game.leftEnd ? move.tile.a : move.tile.b)
+          : (move.tile.a === game.rightEnd ? move.tile.b : move.tile.a);
+        const sameInHand = game.botHand.filter(t => t.a === newEnd || t.b === newEnd).length;
+        val += sameInHand * 4;
+      }
+      if (prefs.mode === 'five') {
+        const tempLeft = game.chain.length === 0 ? move.tile.a : (move.side === 'left' ? (move.tile.b === game.leftEnd ? move.tile.a : move.tile.b) : game.leftEnd);
+        const tempRight = game.chain.length === 0 ? move.tile.b : (move.side === 'right' ? (move.tile.a === game.rightEnd ? move.tile.b : move.tile.a) : game.rightEnd);
+        const sum = tempLeft + tempRight;
+        if (sum > 0 && sum % 5 === 0) val += sum * 6;
+      }
+      return val;
+    }
+
+    function sumPips(hand) {
+      return hand.reduce((acc, t) => acc + t.a + t.b, 0);
+    }
+
+    function finishRound(winner, isBlocked) {
+      const t = I18N[prefs.lang];
+      const pPips = sumPips(game.playerHand);
+      const bPips = sumPips(game.botHand);
+      let gained = 0;
+      let title = '';
+
+      if (!isBlocked) {
+        if (winner === 'player') {
+          gained = prefs.mode === 'five' ? Math.round(bPips / 5) * 5 : bPips;
+          game.playerScore += gained;
+          game.nextStarter = 'player';
+          title = t.roundWin;
+        } else {
+          gained = prefs.mode === 'five' ? Math.round(pPips / 5) * 5 : pPips;
+          game.botScore += gained;
+          game.nextStarter = 'bot';
+          title = t.roundLose;
+        }
+      } else {
+        if (pPips < bPips) {
+          gained = bPips - pPips;
+          if (prefs.mode === 'five') gained = Math.round(gained / 5) * 5;
+          game.playerScore += gained;
+          game.nextStarter = 'player';
+          title = t.roundWin;
+        } else if (bPips < pPips) {
+          gained = pPips - bPips;
+          if (prefs.mode === 'five') gained = Math.round(gained / 5) * 5;
+          game.botScore += gained;
+          game.nextStarter = 'bot';
+          title = t.roundLose;
+        } else {
+          title = t.fishTie;
+        }
+      }
+
+      renderAll();
+      playTone('score');
+
+      const btn = document.getElementById('resNextBtn');
+      if (game.playerScore >= prefs.targetScore || game.botScore >= prefs.targetScore) {
+        game.matchOver = true;
+        prefs.played++;
+        if (game.playerScore >= prefs.targetScore) {
+          prefs.wins++;
+          title = t.matchWin;
+        } else {
+          title = t.matchLose;
+        }
+        savePrefs();
+        btn.textContent = t.newMatch;
+      } else {
+        btn.textContent = t.nextRound;
+      }
+
+      document.getElementById('resTitle').textContent = title;
+      document.getElementById('resDesc').textContent =
+        `${t.ptsAdded.replace('{pts}', gained)}  |  ${t.you}: ${game.playerScore} — BOT: ${game.botScore}`;
+      document.getElementById('resultModal').classList.add('active');
+    }
+
+    function nextRoundOrMenu() {
+      document.getElementById('resultModal').classList.remove('active');
+      if (game.matchOver) {
+        exitToLobby();
+      } else {
+        startRound();
+      }
+    }
+
+    function setStatus(msg) {
+      document.getElementById('statusBanner').textContent = msg;
+    }
+
+    /* RENDER TILES & BOARD */
+    function buildHalfHTML(val) {
+      const activeCells = PIP_PATTERNS[val] || [];
+      let cells = '';
+      for (let i = 0; i < 9; i++) {
+        cells += activeCells.includes(i) ? '<span class="pip"></span>' : '<span></span>';
+      }
+      return `<div class="half">${cells}</div>`;
+    }
+
+    function createTileElement(a, b, orientation, extraClasses = '') {
+      const div = document.createElement('div');
+      div.className = `tile ${orientation} tile-${prefs.tileTheme} ${extraClasses}`;
+      div.innerHTML = `${buildHalfHTML(a)}<div class="divider"></div>${buildHalfHTML(b)}`;
+      return div;
+    }
+
+    function renderAll() {
+      const t = I18N[prefs.lang];
+
+      document.getElementById('playerScoreEl').textContent = game.playerScore;
+      document.getElementById('botScoreEl').textContent = game.botScore;
+      document.getElementById('targetScoreEl').textContent = prefs.targetScore;
+      document.getElementById('botCountBadge').textContent = `${game.botHand.length} ${t.stones}`;
+
+      const turnEl = document.getElementById('turnIndicator');
+      if (game.turn === 'player') {
+        turnEl.textContent = t.yourTurn;
+        turnEl.style.color = '#34d399';
+      } else {
+        turnEl.textContent = t.botTurn;
+        turnEl.style.color = '#fbbf24';
+      }
+
+      const modeNames = { '101': t.m101T, 'five': t.mFiveT, 'block': t.mBlockT };
+      document.getElementById('activeModeTag').textContent = `${modeNames[prefs.mode]} (${prefs.targetScore})`;
+
+      const botRow = document.getElementById('botHandRow');
+      botRow.innerHTML = '';
+      game.botHand.forEach(() => {
+        const back = document.createElement('div');
+        back.className = 'bot-back-tile';
+        botRow.appendChild(back);
+      });
+
+      const board = document.getElementById('boardChain');
+      board.innerHTML = '';
+      if (game.chain.length === 0) {
+        board.innerHTML = `<div class="empty-hint">${t.emptyBoard}</div>`;
+      } else {
+        game.chain.forEach(item => {
+          const orient = item.isDouble ? 'vertical' : 'horizontal';
+          board.appendChild(createTileElement(item.a, item.b, orient));
+        });
+      }
+
+      const handEl = document.getElementById('playerHand');
+      handEl.innerHTML = '';
+      const canMove = game.turn === 'player' && hasAnyMove(game.playerHand);
+
+      game.playerHand.forEach((tile, idx) => {
+        const fit = canPlayTile(tile);
+        const usable = game.turn === 'player' && (fit.left || fit.right);
+        let cls = '';
+        if (prefs.hints) {
+          cls = usable ? 'playable' : 'dimmed';
+        }
+        if (game.selectedIndex === idx) cls += ' selected-tile';
+        const el = createTileElement(tile.a, tile.b, 'vertical', cls);
+        el.onclick = () => handlePlayerTileClick(idx);
+        handEl.appendChild(el);
+      });
+
+      const bazarBtn = document.getElementById('bazarBtn');
+      const lblBazar = document.getElementById('lblBazar');
+      const bazarCount = document.getElementById('bazarCountEl');
+
+      bazarCount.textContent = game.bazar.length;
+      lblBazar.textContent = game.bazar.length === 0 ? t.pass : t.bazar;
+
+      if (game.turn === 'player' && !canMove) {
+        bazarBtn.disabled = false;
+        bazarBtn.classList.add('highlight');
+      } else {
+        bazarBtn.disabled = true;
+        bazarBtn.classList.remove('highlight');
+      }
+    }
+
+    syncLobbyUI();
+  </script>
+</body>
+</html>
