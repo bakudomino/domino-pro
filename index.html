@@ -34,17 +34,17 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 8px;
+      padding: 6px;
     }
 
     .app-shell {
       width: 100%;
       max-width: 880px;
-      height: 92vh;
-      max-height: 780px;
+      height: 95vh;
+      max-height: 830px;
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
       display: flex;
@@ -52,7 +52,6 @@
       position: relative;
     }
 
-    /* SCREENS */
     .main-view {
       display: none;
       flex: 1;
@@ -64,34 +63,41 @@
       display: flex;
     }
 
-    /* LOBBY HEADER */
-    .lobby-header {
+    /* ================= 1. REGISTRATION SCREEN ================= */
+    .auth-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .auth-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
-      background: rgba(0, 0, 0, 0.3);
-      border-bottom: 1px solid var(--panel-border);
-      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .profile-pill {
+    .auth-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--card-bg);
-      border: 1px solid var(--panel-border);
-      padding: 6px 14px 6px 8px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: 0.2s;
+      gap: 9px;
     }
 
-    .profile-pill:hover {
-      border-color: var(--accent);
-    }
-
-    .profile-avatar {
+    .auth-logo {
       width: 36px;
       height: 36px;
       border-radius: 10px;
@@ -102,14 +108,175 @@
       font-size: 20px;
     }
 
+    .auth-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .auth-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin-bottom: 9px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0f131a;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+
+    .avatar-picker {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .av-opt {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: #252c3a;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .av-opt.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .terms-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .terms-check-row input {
+      margin-top: 2px;
+      accent-color: #f59e0b;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .policy-link {
+      color: #fbbf24;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .auth-err {
+      color: #f87171;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: none;
+      text-align: center;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 13px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 9px;
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+
+    .btn-guest {
+      width: 100%;
+      padding: 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= 2. LOBBY HEADER ================= */
+    .lobby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid var(--panel-border);
+      gap: 8px;
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      padding: 5px 12px 5px 7px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
     .profile-meta strong {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #fff;
     }
 
     .profile-meta span {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #fbbf24;
       font-weight: 600;
     }
@@ -117,84 +284,60 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .stat-chip {
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.3);
       color: #34d399;
-      padding: 6px 12px;
-      border-radius: 12px;
+      padding: 6px 10px;
+      border-radius: 11px;
       font-size: 12px;
       font-weight: 700;
     }
 
     .circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: var(--card-bg);
       border: 1px solid var(--panel-border);
       color: #fff;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.2s;
     }
 
-    .circle-btn:hover {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.15);
-    }
-
-    /* LOBBY BODY TABS */
     .tab-content {
       display: none;
       flex: 1;
       flex-direction: column;
-      padding: 20px;
+      padding: 15px 16px;
       overflow-y: auto;
-      gap: 16px;
+      gap: 13px;
     }
 
     .tab-content.active {
       display: flex;
     }
 
-    /* HOME LOBBY TAB */
     .hero-banner {
       background: linear-gradient(135deg, #1f2636 0%, #141822 100%);
       border: 1px solid rgba(251, 191, 36, 0.25);
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 16px 14px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-badge {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      gap: 11px;
     }
 
     .hero-title {
-      font-size: 30px;
+      font-size: 25px;
       font-weight: 900;
       letter-spacing: 1px;
       background: linear-gradient(to right, #fff, #fbbf24);
@@ -205,11 +348,11 @@
     .active-setup-card {
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      padding: 10px 18px;
+      border-radius: 13px;
+      padding: 7px 13px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 9px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -225,7 +368,7 @@
     }
 
     .change-link {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       border: none;
       color: #fff;
       padding: 4px 10px;
@@ -235,44 +378,96 @@
       cursor: pointer;
     }
 
-    .play-hero-btn {
+    .home-diff-box {
       width: 100%;
-      max-width: 320px;
-      padding: 17px 28px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #111;
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
+      max-width: 540px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 15px;
+      padding: 10px 11px;
+    }
+
+    .home-diff-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 7px;
+    }
+
+    .home-diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .diff-btn {
+      padding: 9px 3px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 30px var(--accent-glow);
-      transition: 0.2s;
+    }
+
+    .diff-btn.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+    }
+
+    .diff-btn[data-val="hard"].selected {
+      border-color: #f97316;
+      background: rgba(249, 115, 22, 0.2);
+      color: #fdba74;
+    }
+
+    .diff-btn[data-val="insane"].selected {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.24);
+      color: #fca5a5;
+    }
+
+    .diff-desc-text {
+      font-size: 11px;
+      color: var(--text-muted);
       margin-top: 6px;
     }
 
-    .play-hero-btn:hover {
-      transform: translateY(-2px) scale(1.02);
+    .play-hero-btn {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 22px;
+      border-radius: 15px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 28px var(--accent-glow);
     }
 
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .stat-box {
       background: var(--card-bg);
       border: 1px solid var(--panel-border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
       text-align: center;
     }
 
     .stat-box strong {
       display: block;
-      font-size: 20px;
+      font-size: 18px;
       color: #fff;
     }
 
@@ -281,14 +476,27 @@
       color: var(--text-muted);
     }
 
-    /* SECTION HEADERS & CARDS */
+    .legal-footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legal-footer-links span {
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     .block-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #fbbf24;
       text-transform: uppercase;
       letter-spacing: 0.7px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .grid-3 {
@@ -299,23 +507,18 @@
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 9px;
     }
 
     .choice-card {
       background: var(--card-bg);
       border: 2px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
-      padding: 13px;
+      padding: 12px;
       text-align: left;
       color: #fff;
       cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .choice-card:hover {
-      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .choice-card.selected {
@@ -324,7 +527,7 @@
     }
 
     .choice-card h4 {
-      font-size: 14px;
+      font-size: 13.5px;
       margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
@@ -344,17 +547,16 @@
 
     .select-pill {
       flex: 1;
-      min-width: 75px;
-      padding: 11px 14px;
+      min-width: 70px;
+      padding: 10px 8px;
       border-radius: 12px;
       background: var(--card-bg);
       border: 2px solid rgba(255, 255, 255, 0.08);
       color: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: 0.2s;
     }
 
     .select-pill.selected {
@@ -363,61 +565,59 @@
       color: #fbbf24;
     }
 
-    /* LIVE PREVIEW BOX IN APPEARANCE TAB */
     .preview-stage {
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 2px;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      min-height: 110px;
+      min-height: 96px;
     }
 
     .swatch-dot {
       display: inline-block;
-      width: 16px;
-      height: 16px;
-      border-radius: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
       border: 1px solid rgba(255, 255, 255, 0.4);
       vertical-align: middle;
       margin-right: 6px;
     }
 
-    /* SETTINGS ROWS */
     .setting-row {
       background: var(--card-bg);
       border: 1px solid var(--panel-border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .setting-info strong {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #fff;
     }
 
     .setting-info span {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
     .toggle-btn {
-      padding: 7px 16px;
+      padding: 7px 13px;
       border-radius: 10px;
       border: none;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       background: rgba(255, 255, 255, 0.1);
       color: #94a3b8;
-      min-width: 74px;
+      min-width: 68px;
     }
 
     .toggle-btn.on {
@@ -427,16 +627,16 @@
 
     .lang-group {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .lang-chip {
-      padding: 7px 11px;
-      border-radius: 9px;
+      padding: 6px 9px;
+      border-radius: 8px;
       border: 1px solid var(--panel-border);
       background: rgba(0, 0, 0, 0.3);
       color: #cbd5e1;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -447,34 +647,32 @@
       border-color: var(--accent);
     }
 
-    /* BOTTOM NAVIGATION BAR */
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       background: #10131a;
       border-top: 1px solid var(--panel-border);
-      padding: 6px;
-      gap: 6px;
+      padding: 5px;
+      gap: 5px;
     }
 
     .nav-item {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 9px 4px;
-      border-radius: 12px;
+      padding: 7px 4px;
+      border-radius: 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
+      gap: 3px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .nav-item span.nav-ico {
-      font-size: 18px;
+      font-size: 17px;
     }
 
     .nav-item.active {
@@ -482,50 +680,66 @@
       color: #fbbf24;
     }
 
-    /* ================= GAMEPLAY SCREEN ================= */
+    /* ================= 3. GAMEPLAY VIEW ================= */
     .hud-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 16px;
-      background: rgba(0, 0, 0, 0.45);
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.5);
       border-bottom: 1px solid var(--panel-border);
-      gap: 8px;
+      gap: 6px;
     }
 
     .bot-info {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
     }
 
     .avatar-box {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: #252b38;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
     }
 
     .badge-count {
       background: #7f1d1d;
       color: #fecaca;
-      padding: 2px 8px;
-      border-radius: 7px;
-      font-size: 11.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10.5px;
       font-weight: 700;
+    }
+
+    .diff-tag {
+      background: rgba(251, 191, 36, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .diff-tag.insane {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     .scoreboard {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
       background: rgba(0, 0, 0, 0.55);
-      padding: 5px 14px;
-      border-radius: 12px;
+      padding: 4px 10px;
+      border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
@@ -535,13 +749,13 @@
 
     .score-col span {
       display: block;
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--text-muted);
       font-weight: 700;
     }
 
     .score-col strong {
-      font-size: 18px;
+      font-size: 16px;
       color: #34d399;
     }
 
@@ -553,23 +767,22 @@
       background: var(--accent);
       color: #111;
       font-weight: 800;
-      font-size: 12px;
-      padding: 4px 8px;
-      border-radius: 8px;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 7px;
     }
 
     .hud-controls {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
-    /* TABLE THEMES */
     .table-area {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12px;
+      padding: 8px 10px;
       position: relative;
       overflow: hidden;
     }
@@ -594,17 +807,18 @@
     .bot-hand-row {
       display: flex;
       justify-content: center;
-      gap: 5px;
-      min-height: 34px;
+      gap: 4px;
+      min-height: 28px;
+      z-index: 2;
     }
 
     .bot-back-tile {
-      width: 22px;
-      height: 35px;
-      border-radius: 5px;
+      width: 19px;
+      height: 30px;
+      border-radius: 4px;
       background: linear-gradient(135deg, #1f242d, #11141a);
       border: 1.5px solid #64748b;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
     }
 
     .status-banner {
@@ -612,29 +826,35 @@
       background: rgba(15, 17, 21, 0.88);
       border: 1px solid rgba(251, 191, 36, 0.35);
       color: #fef3c7;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 12.5px;
+      padding: 5px 14px;
+      border-radius: 18px;
+      font-size: 12px;
       font-weight: 600;
       text-align: center;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-      margin: 4px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      margin: 3px 0;
+      z-index: 2;
     }
 
-    .board-chain {
+    /* CONTINUOUS CONNECTED SNAKE BOARD */
+    .board-viewport {
       flex: 1;
+      width: 100%;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
-      align-content: center;
-      gap: 6px;
-      padding: 10px 4px;
-      overflow-y: auto;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .board-stage {
+      position: relative;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
     }
 
     .empty-hint {
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(255, 255, 255, 0.55);
       font-size: 13px;
       font-style: italic;
     }
@@ -642,8 +862,9 @@
     .side-choice-bar {
       display: none;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 4px;
+      z-index: 5;
     }
 
     .side-choice-bar.active {
@@ -654,28 +875,34 @@
       background: #f59e0b;
       color: #111;
       border: 2px solid #fff;
-      padding: 8px 16px;
-      border-radius: 12px;
+      padding: 7px 14px;
+      border-radius: 11px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     }
 
-    /* DOMINO TILES - 100% SOLID OPAQUE */
+    /* DOMINO TILES */
     .tile {
-      border-radius: 7px;
+      border-radius: 6px;
       display: inline-flex;
       position: relative;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
-      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
       flex-shrink: 0;
     }
 
-    .tile.vertical {
-      width: 46px;
-      height: 88px;
+    .player-hand .tile.vertical,
+    .preview-stage .tile.vertical {
+      width: 44px;
+      height: 84px;
       flex-direction: column;
+    }
+
+    .preview-stage .tile.horizontal {
+      width: 84px;
+      height: 44px;
+      flex-direction: row;
     }
 
     .tile.vertical .half {
@@ -689,52 +916,79 @@
       margin: 0 auto;
     }
 
-    .board-chain .tile.vertical {
-      width: 34px;
-      height: 66px;
-    }
-
-    .board-chain .tile.horizontal {
-      width: 66px;
-      height: 34px;
-      flex-direction: row;
-    }
-
-    .board-chain .tile.horizontal .half {
+    .tile.horizontal .half {
       width: 50%;
       height: 100%;
     }
 
-    .board-chain .tile.horizontal .divider {
+    .tile.horizontal .divider {
       width: 2px;
       height: 80%;
       margin: auto 0;
     }
 
+    /* Board Connected Tiles (Exact 2:1 Standard Domino Ratio 52x26) */
+    .board-stage .tile {
+      position: absolute;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+    }
+
+    .board-stage .tile.horizontal {
+      width: 52px;
+      height: 26px;
+      flex-direction: row;
+    }
+
+    .board-stage .tile.vertical {
+      width: 26px;
+      height: 52px;
+      flex-direction: column;
+    }
+
+    .board-stage .tile.end-glow {
+      box-shadow: 0 0 0 2px #fbbf24, 0 3px 10px rgba(245, 158, 11, 0.55);
+      z-index: 3;
+    }
+
+    .end-badge {
+      position: absolute;
+      background: #f59e0b;
+      color: #111;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 5px;
+      pointer-events: none;
+      z-index: 6;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.4px;
+    }
+
     .tile-ivory {
       background-color: #fdfbf7 !important;
-      border: 2px solid #cbd5e1 !important;
+      border: 1.5px solid #94a3b8 !important;
     }
-    .tile-ivory .divider { background-color: #94a3b8; }
+    .tile-ivory .divider { background-color: #64748b; }
     .tile-ivory .pip { background-color: #0f172a; }
 
     .tile-obsidian {
       background-color: #18181b !important;
-      border: 2px solid #fbbf24 !important;
+      border: 1.5px solid #fbbf24 !important;
     }
     .tile-obsidian .divider { background-color: #fbbf24; }
-    .tile-obsidian .pip { background-color: #f8fafc; box-shadow: 0 0 3px rgba(255,255,255,0.5); }
+    .tile-obsidian .pip { background-color: #f8fafc; }
 
     .tile-gold {
       background-color: #fef08a !important;
-      border: 2px solid #b45309 !important;
+      border: 1.5px solid #92400e !important;
     }
     .tile-gold .divider { background-color: #92400e; }
     .tile-gold .pip { background-color: #451a03; }
 
     .tile-emerald {
       background-color: #065f46 !important;
-      border: 2px solid #6ee7b7 !important;
+      border: 1.5px solid #6ee7b7 !important;
     }
     .tile-emerald .divider { background-color: #6ee7b7; }
     .tile-emerald .pip { background-color: #ffffff; }
@@ -743,33 +997,38 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      padding: 4px;
+      padding: 3px;
       place-items: center;
     }
 
     .pip {
-      width: 6.5px;
-      height: 6.5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
     }
 
-    .board-chain .pip {
-      width: 5px;
-      height: 5px;
+    .board-stage .half {
+      padding: 2.5px;
+    }
+
+    .board-stage .pip {
+      width: 4.3px;
+      height: 4.3px;
     }
 
     /* PLAYER DOCK */
     .player-dock {
       background: #10131a;
       border-top: 1px solid var(--panel-border);
-      padding: 10px 14px 14px;
+      padding: 8px 12px 12px;
+      z-index: 4;
     }
 
     .dock-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       gap: 8px;
     }
 
@@ -777,14 +1036,14 @@
       background: #232936;
       color: #f8fafc;
       border: 1.5px solid rgba(255, 255, 255, 0.16);
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .bazar-btn.highlight {
@@ -800,16 +1059,16 @@
 
     .bazar-count {
       background: #0b0e14;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
       color: #fbbf24;
     }
 
     .mode-tag {
       background: rgba(255, 255, 255, 0.07);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 11px;
       font-weight: 700;
       color: #cbd5e1;
     }
@@ -818,22 +1077,23 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 7px;
-      min-height: 92px;
+      gap: 6px;
+      min-height: 86px;
     }
 
     .player-hand .tile {
       cursor: pointer;
+      transition: transform 0.16s, box-shadow 0.16s;
     }
 
     .player-hand .tile.playable {
-      box-shadow: 0 0 0 3px #fbbf24, 0 8px 18px rgba(245, 158, 11, 0.45);
-      transform: translateY(-6px);
+      box-shadow: 0 0 0 2.5px #fbbf24, 0 7px 16px rgba(245, 158, 11, 0.45);
+      transform: translateY(-5px);
     }
 
     .player-hand .tile.selected-tile {
-      box-shadow: 0 0 0 3px #10b981, 0 10px 22px rgba(16, 185, 129, 0.55);
-      transform: translateY(-10px);
+      box-shadow: 0 0 0 3px #10b981, 0 9px 20px rgba(16, 185, 129, 0.55);
+      transform: translateY(-9px);
     }
 
     .player-hand .tile.dimmed {
@@ -844,7 +1104,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       justify-content: center;
       align-items: center;
@@ -861,60 +1121,27 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 20px;
       padding: 22px;
-      max-width: 420px;
+      max-width: 480px;
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      max-height: 85vh;
+      overflow-y: auto;
     }
 
     .modal-box h2 {
-      font-size: 20px;
+      font-size: 19px;
       color: #fbbf24;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .modal-box p {
-      font-size: 13.5px;
+    .modal-box .legal-body {
+      font-size: 13px;
       color: #cbd5e1;
-      line-height: 1.55;
+      line-height: 1.6;
       margin-bottom: 18px;
       text-align: left;
-    }
-
-    .profile-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: #0f131a;
-      color: #fff;
-      font-size: 15px;
-      margin-bottom: 12px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .avatar-picker {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .av-opt {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      border: 2px solid transparent;
-      background: #252c3a;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    .av-opt.selected {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.2);
+      white-space: pre-line;
     }
 
     .modal-btn {
@@ -932,20 +1159,83 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ================= LOBBY VIEW ================= -->
-    <div id="lobbyView" class="main-view active">
+    <!-- ================= 1. REGISTRATION / ONBOARDING VIEW ================= -->
+    <div id="authView" class="main-view active">
+      <div class="auth-scroll">
+        <div class="auth-card">
+          <div class="auth-top">
+            <div class="auth-brand">
+              <div class="auth-logo">🁣</div>
+              <strong style="color:#fbbf24; font-size:15px;">DOMINO PRO</strong>
+            </div>
+            <div class="lang-group">
+              <button class="lang-chip active" data-lang="az" onclick="setPref('lang', 'az')">AZ</button>
+              <button class="lang-chip" data-lang="tr" onclick="setPref('lang', 'tr')">TR</button>
+              <button class="lang-chip" data-lang="ru" onclick="setPref('lang', 'ru')">RU</button>
+              <button class="lang-chip" data-lang="en" onclick="setPref('lang', 'en')">EN</button>
+            </div>
+          </div>
+
+          <h2 class="auth-title" id="authHeading">Xoş Gəlmisiniz!</h2>
+          <p class="auth-sub" id="authSub">Statistikanızı və profilinizi yadda saxlamaq üçün qeydiyyatdan keçin və ya qonaq kimi davam edin.</p>
+
+          <div class="avatar-picker" id="authAvatarPicker">
+            <button class="av-opt selected" onclick="pickAuthAvatar('😎', this)">😎</button>
+            <button class="av-opt" onclick="pickAuthAvatar('🧔🏻', this)">🧔🏻</button>
+            <button class="av-opt" onclick="pickAuthAvatar('👑', this)">👑</button>
+            <button class="av-opt" onclick="pickAuthAvatar('🦁', this)">🦁</button>
+            <button class="av-opt" onclick="pickAuthAvatar('⚡', this)">⚡</button>
+            <button class="av-opt" onclick="pickAuthAvatar('🎯', this)">🎯</button>
+          </div>
+
+          <div class="form-group">
+            <label id="lblRegName">İstifadəçi adı *</label>
+            <input type="text" id="regName" class="form-input" maxlength="16" placeholder="Məsələn: Bakılı_Usta" />
+          </div>
+
+          <div class="form-group">
+            <label id="lblRegContact">E-poçt və ya Telefon</label>
+            <input type="text" id="regContact" class="form-input" placeholder="mail@example.com / +994..." />
+          </div>
+
+          <div class="form-group">
+            <label id="lblRegPass">Şifrə *</label>
+            <input type="password" id="regPass" class="form-input" placeholder="••••••••" />
+          </div>
+
+          <div class="terms-check-row">
+            <input type="checkbox" id="acceptTermsChk" checked />
+            <label for="acceptTermsChk">
+              <span id="lblAgreePrefix">Mən</span>
+              <span class="policy-link" onclick="openLegalModal('terms')" id="lnkTermsAuth">İstifadə Şərtləri</span>
+              <span id="lblAgreeAnd">və</span>
+              <span class="policy-link" onclick="openLegalModal('privacy')" id="lnkPrivacyAuth">Məxfilik Siyasəti</span>
+              <span id="lblAgreeSuffix">ilə tanış oldum və qəbul edirəm.</span>
+            </label>
+          </div>
+
+          <div class="auth-err" id="authErrMsg"></div>
+
+          <button class="btn-register" onclick="completeRegistration()" id="btnCompleteReg">Qeydiyyatdan Keç və Oyuna Gir</button>
+          <button class="btn-guest" onclick="continueAsGuest()" id="btnGuestContinue">Qeydiyyatsız Davam Et (Qonaq)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. LOBBY VIEW ================= -->
+    <div id="lobbyView" class="main-view">
       <div class="lobby-header">
-        <div class="profile-pill" onclick="openProfileModal()">
+        <div class="profile-pill" onclick="openAuthForUpgrade()">
           <div class="profile-avatar" id="hdrAvatar">😎</div>
           <div class="profile-meta">
-            <strong id="hdrName">Oyunçu</strong>
-            <span id="hdrRank">Bakı Klub</span>
+            <strong id="hdrName">Qonaq</strong>
+            <span id="hdrRank">Qonaq • Qeydiyyatdan keç</span>
           </div>
         </div>
 
         <div class="header-actions">
           <div class="stat-chip" id="hdrWinsChip">🏆 0</div>
-          <button class="circle-btn" onclick="openRulesModal()" title="Qaydalar">📖</button>
+          <button class="circle-btn" onclick="openLegalModal('rules')" title="Qaydalar">📖</button>
           <button class="circle-btn" onclick="switchTab('settings')" title="Parametrlər">⚙️</button>
         </div>
       </div>
@@ -953,16 +1243,24 @@
       <!-- TAB 1: HOME -->
       <div id="tab-home" class="tab-content active">
         <div class="hero-banner">
-          <div class="hero-badge" id="lblClubTag">Bakı Domino Klubu</div>
           <div class="hero-title">DOMINO PRO</div>
 
           <div class="active-setup-card">
             <div class="setup-item"><span id="lblCurMode">Rejim:</span> <strong id="sumMode">Klassik 101</strong></div>
             <div class="setup-item">•</div>
             <div class="setup-item"><span id="lblCurTarget">Hədəf:</span> <strong id="sumTarget">101</strong></div>
-            <div class="setup-item">•</div>
-            <div class="setup-item"><span id="lblCurDiff">Rəqib:</span> <strong id="sumDiff">Orta</strong></div>
             <button class="change-link" onclick="switchTab('modes')" id="btnQuickChange">Dəyiş</button>
+          </div>
+
+          <div class="home-diff-box">
+            <div class="home-diff-label" id="lblHomeDiffTitle">Rəqib (Bot) Çətinlik Səviyyəsi</div>
+            <div class="home-diff-grid" id="homeDiffGrid">
+              <button class="diff-btn" data-val="easy" onclick="setPref('difficulty', 'easy')" id="hdEasy">1. Asan</button>
+              <button class="diff-btn selected" data-val="medium" onclick="setPref('difficulty', 'medium')" id="hdMed">2. Orta</button>
+              <button class="diff-btn" data-val="hard" onclick="setPref('difficulty', 'hard')" id="hdHard">3. Çətin</button>
+              <button class="diff-btn" data-val="insane" onclick="setPref('difficulty', 'insane')" id="hdInsane">4. Çox çətin</button>
+            </div>
+            <div class="diff-desc-text" id="homeDiffDesc">Standart klub səviyyəsi — böyük daşları vaxtında oynayır.</div>
           </div>
 
           <button class="play-hero-btn" onclick="startNewMatch()" id="btnPlayHero">▶ OYUNA BAŞLA</button>
@@ -982,9 +1280,15 @@
             <span id="lblStRate">Uğur faizi</span>
           </div>
         </div>
+
+        <div class="legal-footer-links">
+          <span onclick="openLegalModal('terms')" id="ftrTerms">İstifadə Şərtləri</span>
+          <span onclick="openLegalModal('privacy')" id="ftrPrivacy">Məxfilik Siyasəti</span>
+          <span onclick="openLegalModal('rules')" id="ftrRules">Oyun Qaydaları</span>
+        </div>
       </div>
 
-      <!-- TAB 2: MODES & DIFFICULTY -->
+      <!-- TAB 2: MODES -->
       <div id="tab-modes" class="tab-content">
         <div>
           <div class="block-title" id="lblModeHead">1. Oyun Növü</div>
@@ -1013,18 +1317,9 @@
             <button class="select-pill" data-val="365" onclick="setPref('targetScore', 365)">365</button>
           </div>
         </div>
-
-        <div>
-          <div class="block-title" id="lblDiffHead">3. Rəqib (Bot) Səviyyəsi</div>
-          <div class="pill-row" id="diffPills">
-            <button class="select-pill" data-val="easy" onclick="setPref('difficulty', 'easy')" id="dEasy">Asan</button>
-            <button class="select-pill selected" data-val="medium" onclick="setPref('difficulty', 'medium')" id="dMed">Orta</button>
-            <button class="select-pill" data-val="hard" onclick="setPref('difficulty', 'hard')" id="dHard">Usta</button>
-          </div>
-        </div>
       </div>
 
-      <!-- TAB 3: APPEARANCE (TILES & TABLES) -->
+      <!-- TAB 3: APPEARANCE -->
       <div id="tab-style" class="tab-content">
         <div>
           <div class="block-title" id="lblPreviewHead">Canlı Önizləmə</div>
@@ -1109,10 +1404,21 @@
 
         <div class="setting-row">
           <div class="setting-info">
-            <strong id="setResetTitle">Statistikanı Sıfırla</strong>
-            <span id="setResetDesc">Bütün qələbə və oyun sayını sıfırla</span>
+            <strong id="setLegalTitle">Şərtlər və Siyasət</strong>
+            <span id="setLegalDesc">İstifadə qaydaları və məxfilik sənədləri</span>
           </div>
-          <button class="toggle-btn" style="background:#7f1d1d; color:#fecaca;" onclick="resetStats()" id="btnResetStats">Sıfırla</button>
+          <div style="display:flex; gap:6px;">
+            <button class="toggle-btn on" style="background:#334155; color:#fff;" onclick="openLegalModal('terms')" id="btnSetTerms">Şərtlər</button>
+            <button class="toggle-btn on" style="background:#334155; color:#fff;" onclick="openLegalModal('privacy')" id="btnSetPrivacy">Siyasət</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setResetTitle">Hesab və Statistikanı Sıfırla</strong>
+            <span id="setResetDesc">Məlumatları silib qeydiyyat ekranına qayıt</span>
+          </div>
+          <button class="toggle-btn" style="background:#7f1d1d; color:#fecaca;" onclick="resetAllAccount()" id="btnResetStats">Sıfırla</button>
         </div>
       </div>
 
@@ -1137,17 +1443,18 @@
       </div>
     </div>
 
-    <!-- ================= GAMEPLAY VIEW ================= -->
+    <!-- ================= 3. GAMEPLAY VIEW ================= -->
     <div id="gameView" class="main-view">
       <div class="hud-bar">
         <div class="bot-info">
           <div class="avatar-box">🤖</div>
           <div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <strong id="lblOpponent" style="font-size:13.5px;">Rəqib</strong>
+            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+              <strong id="lblOpponent" style="font-size:13px;">Rəqib</strong>
               <span class="badge-count" id="botCountBadge">7 daş</span>
+              <span class="diff-tag" id="inGameDiffTag">2. Orta</span>
             </div>
-            <div id="turnIndicator" style="font-size:11.5px; color:#34d399; font-weight:700;">Sizin növbənizdir</div>
+            <div id="turnIndicator" style="font-size:11px; color:#34d399; font-weight:700;">Sizin növbənizdir</div>
           </div>
         </div>
 
@@ -1165,7 +1472,7 @@
 
         <div class="hud-controls">
           <button class="circle-btn" id="btnInGameSound" onclick="togglePref('sound')">🔊</button>
-          <button class="circle-btn" onclick="openRulesModal()">📖</button>
+          <button class="circle-btn" onclick="openLegalModal('rules')">📖</button>
           <button class="circle-btn" onclick="exitToLobby()">🏠</button>
         </div>
       </div>
@@ -1179,7 +1486,9 @@
           <button class="side-btn" id="btnPlaceRight" onclick="confirmSide('right')">Sağ tərəfə ➡</button>
         </div>
 
-        <div id="boardChain" class="board-chain"></div>
+        <div id="boardViewport" class="board-viewport">
+          <div id="boardStage" class="board-stage"></div>
+        </div>
       </div>
 
       <div class="player-dock">
@@ -1195,37 +1504,20 @@
     </div>
   </div>
 
-  <!-- PROFILE MODAL -->
-  <div id="profileModal" class="modal-overlay" onclick="closeBackdrop(event)">
+  <!-- LEGAL / RULES MODAL -->
+  <div id="legalModal" class="modal-overlay" onclick="closeBackdrop(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <h2 id="profModalTitle">Oyunçu Profili</h2>
-      <input type="text" id="nameInput" class="profile-input" maxlength="16" placeholder="Adınız" />
-      <div class="avatar-picker" id="avatarPicker">
-        <button class="av-opt selected" onclick="pickAvatar('😎', this)">😎</button>
-        <button class="av-opt" onclick="pickAvatar('🧔🏻', this)">🧔🏻</button>
-        <button class="av-opt" onclick="pickAvatar('👑', this)">👑</button>
-        <button class="av-opt" onclick="pickAvatar('🦁', this)">🦁</button>
-        <button class="av-opt" onclick="pickAvatar('⚡', this)">⚡</button>
-        <button class="av-opt" onclick="pickAvatar('🎯', this)">🎯</button>
-      </div>
-      <button class="modal-btn" onclick="saveProfile()" id="btnSaveProf">Yadda Saxla</button>
-    </div>
-  </div>
-
-  <!-- RULES MODAL -->
-  <div id="rulesModal" class="modal-overlay" onclick="closeBackdrop(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h2 id="rulesTitle">Oyun Qaydaları</h2>
-      <p id="rulesBody"></p>
-      <button class="modal-btn" onclick="closeAllModals()" id="btnCloseRules">Başa düşdüm</button>
+      <h2 id="legalModalTitle">İstifadə Şərtləri</h2>
+      <div class="legal-body" id="legalModalBody"></div>
+      <button class="modal-btn" onclick="closeAllModals()" id="btnCloseLegal">Başa düşdüm</button>
     </div>
   </div>
 
   <!-- RESULT MODAL -->
   <div id="resultModal" class="modal-overlay">
-    <div class="modal-box" style="text-align:center;">
+    <div class="modal-box">
       <h2 id="resTitle">Raund Bitdi!</h2>
-      <p id="resDesc" style="text-align:center;"></p>
+      <div class="legal-body" id="resDesc" style="text-align:center;"></div>
       <button class="modal-btn" id="resNextBtn" onclick="nextRoundOrMenu()">Növbəti Raund</button>
     </div>
   </div>
@@ -1233,16 +1525,34 @@
   <script>
     const I18N = {
       az: {
-        clubTag: "Bakı Domino Klubu",
-        curMode: "Rejim:", curTarget: "Hədəf:", curDiff: "Rəqib:", change: "Dəyiş",
+        authHeading: "Xoş Gəlmisiniz!",
+        authSub: "Statistikanızı və profilinizi yadda saxlamaq üçün qeydiyyatdan keçin və ya qonaq kimi davam edin.",
+        lblRegName: "İstifadəçi adı *",
+        lblRegContact: "E-poçt və ya Telefon",
+        lblRegPass: "Şifrə *",
+        agreePrefix: "Mən", termsLink: "İstifadə Şərtləri", agreeAnd: "və", privacyLink: "Məxfilik Siyasəti", agreeSuffix: "ilə tanış oldum və qəbul edirəm.",
+        btnCompleteReg: "Qeydiyyatdan Keç və Oyuna Gir",
+        btnGuestContinue: "Qeydiyyatsız Davam Et (Qonaq)",
+        errNamePass: "Qeydiyyat üçün istifadəçi adı və ən azı 4 simvollu şifrə daxil edin.",
+        errTerms: "Davam etmək üçün İstifadə Şərtləri və Məxfilik Siyasətini qəbul edin.",
+        guestName: "Qonaq",
+        guestRank: "Qonaq • Qeydiyyatdan keç",
+        regRank: "Rəsmi Üzv • Bakı Klub",
+        curMode: "Rejim:", curTarget: "Hədəf:", change: "Dəyiş",
+        homeDiffTitle: "Rəqib (Bot) Çətinlik Səviyyəsi",
+        dEasy: "1. Asan", dMed: "2. Orta", dHard: "3. Çətin", dInsane: "4. Çox çətin",
+        dEasyDesc: "Zəif rəqib — ağır daşları əlində saxlayır və xallı uclar açır.",
+        dMedDesc: "Standart klub səviyyəsi — böyük daşları vaxtında oynayır.",
+        dHardDesc: "Güclü oyunçu — sayları izləyir və üstün uclara nəzarət edir.",
+        dInsaneDesc: "Maksimum güc — bütün 28 daşı sayır, 3 gediş irəlini hesablayır və sizi bağlayır!",
         playHero: "▶ OYUNA BAŞLA",
         stPlayed: "Oynanılan", stWins: "Qələbə", stRate: "Uğur faizi",
+        ftrTerms: "İstifadə Şərtləri", ftrPrivacy: "Məxfilik Siyasəti", ftrRules: "Oyun Qaydaları",
         navHome: "Əsas", navModes: "Rejimlər", navStyle: "Görünüş", navSet: "Parametrlər",
-        modeHead: "1. Oyun Növü", targetHead: "2. Hədəf Xalı", diffHead: "3. Rəqib (Bot) Səviyyəsi",
+        modeHead: "1. Oyun Növü", targetHead: "2. Hədəf Xalı",
         m101T: "Klassik 101", m101D: "Bazardan daş çəkməli klassik qayda.",
         mFiveT: "Telefon (Beşlik)", mFiveD: "Açıq ucların cəmi 5-ə bölündükdə dərhal xal yazılır.",
         mBlockT: "Blok (Bağlı)", mBlockD: "Bazar yoxdur. Oyun bağlananda az xalı olan qazanır.",
-        dEasy: "Asan", dMed: "Orta", dHard: "Usta",
         previewHead: "Canlı Önizləmə", tilesHead: "Daşların Növü", tablesHead: "Masanın Növü",
         tIvory: "Fil Sümüyü", tObsidian: "Qara Obsidiyan", tGold: "Qızılı Turnir", tEmerald: "Zümrüd Klub",
         tbWood: "Çayxana", tbFelt: "Yaşıl Mahud", tbMarble: "Qara Mərmər", tbNavy: "Göy Turnir",
@@ -1250,11 +1560,13 @@
         setSoundTitle: "Səs Effektləri", setSoundDesc: "Daşların masaya dəymə və xal səsləri",
         setHintsTitle: "Gediş İpucları", setHintsDesc: "Oynanıla bilən daşları sarı işıqla göstər",
         setSpeedTitle: "Sürətli Oyun Rejimi", setSpeedDesc: "Rəqibin gediş gözləmə vaxtını qısalt",
-        setResetTitle: "Statistikanı Sıfırla", setResetDesc: "Bütün qələbə və oyun sayını sıfırla",
+        setLegalTitle: "Şərtlər və Siyasət", setLegalDesc: "İstifadə qaydaları və məxfilik sənədləri",
+        btnSetTerms: "Şərtlər", btnSetPrivacy: "Siyasət",
+        setResetTitle: "Hesab və Statistikanı Sıfırla", setResetDesc: "Məlumatları silib qeydiyyat ekranına qayıt",
         btnReset: "Sıfırla", on: "AÇIQ", off: "BAĞLI",
-        profTitle: "Oyunçu Profili", saveProf: "Yadda Saxla",
         opponent: "Rəqib", stones: "daş", you: "SİZ",
-        yourTurn: "Sizin növbənizdir", botTurn: "Rəqib düşünür...",
+        leftTag: "SOL", rightTag: "SAĞ",
+        yourTurn: "Sizin növbənizdir", botTurn: "Rəqib hesablayır...",
         startMsg: "Oyun başladı! İlk gediş sizindir.",
         placeLeft: "⬅ Sol tərəfə", placeRight: "Sağ tərəfə ➡",
         bazar: "Bazar", pass: "Pas keç",
@@ -1264,26 +1576,48 @@
         youPassed: "Gedişiniz yoxdur — Pas keçdiniz.",
         fiveBonus: "+{pts} Beşlik xalı qazanıldı!",
         emptyBoard: "İlk daşı masaya qoyun",
-        rulesTitle: "Domino Qaydaları",
-        rulesBody: "• Klassik 101: Uyğun daş yoxdursa Bazardan çəkilir. Əlini ilk bitirən rəqibin daşlarının cəmini qazanır.\n• Telefon (Beşlik): Masanın iki ucundakı xalların cəmi 5, 10, 15, 20 olarsa dərhal həmin xal hesabınıza yazılır!\n• Blok: Bazar bağlıdır. Hər iki oyunçu pas keçərsə (Balıq), əlində daha az xal qalan qalib olur.",
         close: "Başa düşdüm",
         roundWin: "Raundu Siz Qazandınız!", roundLose: "Raundu Rəqib Qazandı!",
         fishTie: "Balıq! Xallar bərabərdir.",
         matchWin: "🏆 TƏBRİKLƏR! Matçın Qalibi Oldunuz!", matchLose: "Matçı Rəqib Qazandı!",
         nextRound: "Növbəti Raund ▶", newMatch: "Yeni Oyun ↻",
-        ptsAdded: "Qazanılan xal: +{pts}"
+        ptsAdded: "Qazanılan xal: +{pts}",
+        termsTitle: "İstifadə Şərtləri (Terms of Service)",
+        termsBody: "1. Ümumi Müddəalar: DOMINO PRO platforması istifadəçilərə əyləncə və zəka idmanı məqsədilə pulsuz onlayn/lokal domino oyunu təqdim edir.\n\n2. Qumar və Pul Mərclərinin Qadağası: Bu tətbiqdə real pul ilə mərc, qumar və ya maddi uduş sistemi yoxdur. Bütün xallar (101, 150, 250, 365) yalnız virtual turnir göstəricisidir.\n\n3. Hesab və Qonaq Rejimi: İstifadəçilər qeydiyyatdan keçərək öz ad və statistikalarını saxlaya bilər və ya qeydiyyatsız (Qonaq) rejimdə oyundan yararlana bilərlər.\n\n4. Ədalətli Oyun: Daşların paylanması təsadüfi riyazi qarışdırma (Fisher-Yates) alqoritmi ilə tam şəffaf şəkildə həyata keçirilir.",
+        privacyTitle: "Məxfilik Siyasəti (Privacy Policy)",
+        privacyBody: "1. Məlumatların Toplanması: Qeydiyyat zamanı daxil etdiyiniz istifadəçi adı, əlaqə məlumatı, seçilmiş dizayn parametrləri və oyun statistikası yalnız sizin öz cihazınızın yaddaşında (LocalStorage) saxlanılır.\n\n2. Məlumatların Paylaşılmaması: Şəxsi məlumatlarınız üçüncü tərəflərə satılmır, reklam şəbəkələrinə ötürülmür və kənar serverlərdə icazəsiz emal olunmur.\n\n3. İstifadəçi Nəzarəti: Siz istənilən vaxt 'Parametrlər → Hesab və Statistikanı Sıfırla' düyməsinə basaraq bütün fərdi məlumatlarınızı cihazınızdan birdəfəlik silə bilərsiniz.",
+        rulesTitle: "Domino Oyun Qaydaları",
+        rulesBody: "• Standart Düzülüş: Eyni xallı tərəflər uc-uca birləşir, qoşa daşlar zəncirə eninə (perpendikulyar) qoyulur.\n• Klassik 101: Uyğun daş yoxdursa Bazardan daş çəkilir. Əlini ilk bitirən oyunçu rəqibin əlində qalan daşların xal cəmini qazanır.\n• Telefon (Beşlik): Masanın iki açıq ucundakı xalların cəmi 5-ə bölünərsə (5, 10, 15, 20), həmin xal dərhal hesabınıza yazılır.\n• Blok (Bağlı): Bazar yoxdur. Hər iki tərəf pas keçərsə (Balıq), əlində daha az xal qalan oyunçu fərqi qazanır."
       },
       tr: {
-        clubTag: "Bakü Domino Kulübü",
-        curMode: "Mod:", curTarget: "Hedef:", curDiff: "Rakip:", change: "Değiştir",
+        authHeading: "Hoş Geldiniz!",
+        authSub: "İstatistiklerinizi ve profilinizi kaydetmek için kayıt olun veya misafir olarak devam edin.",
+        lblRegName: "Kullanıcı adı *",
+        lblRegContact: "E-posta veya Telefon",
+        lblRegPass: "Şifre *",
+        agreePrefix: "Ben", termsLink: "Kullanım Şartları", agreeAnd: "ve", privacyLink: "Gizlilik Politikası", agreeSuffix: "metnini okudum ve kabul ediyorum.",
+        btnCompleteReg: "Kayıt Ol ve Oyuna Gir",
+        btnGuestContinue: "Kayıtsız Devam Et (Misafir)",
+        errNamePass: "Kayıt için kullanıcı adı ve en az 4 karakterli şifre girin.",
+        errTerms: "Devam etmek için Kullanım Şartları ve Gizlilik Politikasını kabul edin.",
+        guestName: "Misafir",
+        guestRank: "Misafir • Kayıt Ol",
+        regRank: "Kayıtlı Üye • Bakü Kulüp",
+        curMode: "Mod:", curTarget: "Hedef:", change: "Değiştir",
+        homeDiffTitle: "Rakip (Bot) Zorluk Seviyesi",
+        dEasy: "1. Kolay", dMed: "2. Orta", dHard: "3. Zor", dInsane: "4. Çok Zor",
+        dEasyDesc: "Zayıf rakip — büyük taşları elinde tutar ve puanlı uçlar açar.",
+        dMedDesc: "Standart kulüp seviyesi — büyük taşları zamanında oynar.",
+        dHardDesc: "Güçlü oyuncu — sayıları takip eder ve açık uçları kontrol eder.",
+        dInsaneDesc: "Maksimum güç — 28 taşı sayar, 3 hamle ilerisini hesaplar ve oyunu kilitler!",
         playHero: "▶ OYUNA BAŞLA",
         stPlayed: "Oynanan", stWins: "Galibiyet", stRate: "Kazanma %",
+        ftrTerms: "Kullanım Şartları", ftrPrivacy: "Gizlilik Politikası", ftrRules: "Oyun Kuralları",
         navHome: "Ana Sayfa", navModes: "Modlar", navStyle: "Görünüm", navSet: "Ayarlar",
-        modeHead: "1. Oyun Türü", targetHead: "2. Hedef Puan", diffHead: "3. Rakip (Bot) Seviyesi",
+        modeHead: "1. Oyun Türü", targetHead: "2. Hedef Puan",
         m101T: "Klasik 101", m101D: "Yerden taş çekmeli klasik kural.",
         mFiveT: "Telefon (Beşli)", mFiveD: "Açık uçların toplamı 5'in katı olunca anında puan yazılır.",
         mBlockT: "Blok (Kapalı)", mBlockD: "Yerden çekilmez. Oyun kilitlenince az puanı olan kazanır.",
-        dEasy: "Kolay", dMed: "Orta", dHard: "Usta",
         previewHead: "Canlı Önizleme", tilesHead: "Taş Türü", tablesHead: "Masa Türü",
         tIvory: "Fildişi", tObsidian: "Siyah Obsidyen", tGold: "Altın Turnuva", tEmerald: "Zümrüt Kulüp",
         tbWood: "Kıraathane", tbFelt: "Yeşil Çuha", tbMarble: "Siyah Mermer", tbNavy: "Mavi Turnuva",
@@ -1291,11 +1625,13 @@
         setSoundTitle: "Ses Efektleri", setSoundDesc: "Taş ve puan sesleri",
         setHintsTitle: "Hamle İpuçları", setHintsDesc: "Oynanabilir taşları sarı ışıkla göster",
         setSpeedTitle: "Hızlı Oyun Modu", setSpeedDesc: "Rakibin bekleme süresini kısalt",
-        setResetTitle: "İstatistikleri Sıfırla", setResetDesc: "Tüm galibiyet ve oyun sayısını sıfırla",
+        setLegalTitle: "Şartlar ve Politika", setLegalDesc: "Kullanım koşulları ve gizlilik belgeleri",
+        btnSetTerms: "Şartlar", btnSetPrivacy: "Politika",
+        setResetTitle: "Hesap ve İstatistikleri Sıfırla", setResetDesc: "Verileri silip kayıt ekranına dön",
         btnReset: "Sıfırla", on: "AÇIK", off: "KAPALI",
-        profTitle: "Oyuncu Profili", saveProf: "Kaydet",
         opponent: "Rakip", stones: "taş", you: "SİZ",
-        yourTurn: "Sıra sizde", botTurn: "Rakip düşünüyor...",
+        leftTag: "SOL", rightTag: "SAĞ",
+        yourTurn: "Sıra sizde", botTurn: "Rakip hesaplıyor...",
         startMsg: "Oyun başladı! İlk hamle sizin.",
         placeLeft: "⬅ Sol tarafa", placeRight: "Sağ tarafa ➡",
         bazar: "Yerden Çek", pass: "Pas Geç",
@@ -1305,26 +1641,48 @@
         youPassed: "Hamleniz yok — Pas geçtiniz.",
         fiveBonus: "+{pts} Beşli puanı kazanıldı!",
         emptyBoard: "İlk taşı masaya koyun",
-        rulesTitle: "Domino Kuralları",
-        rulesBody: "• Klasik 101: Uygun taş yoksa yerden çekilir. Elini ilk bitiren rakibin kalan puanlarını alır.\n• Telefon (Beşli): Masanın iki ucundaki sayıların toplamı 5'e bölünürse anında puan yazılır.\n• Blok: Yerden taş çekilmez. İki taraf da pas geçerse elinde az sayı olan kazanır.",
         close: "Anladım",
         roundWin: "Turu Siz Kazandınız!", roundLose: "Turu Rakip Kazandı!",
         fishTie: "Oyun Kilitlendi! Puanlar eşit.",
         matchWin: "🏆 TEBRİKLER! Maçı Kazandınız!", matchLose: "Maçı Rakip Kazandı!",
         nextRound: "Sonraki Tur ▶", newMatch: "Yeni Oyun ↻",
-        ptsAdded: "Kazanılan puan: +{pts}"
+        ptsAdded: "Kazanılan puan: +{pts}",
+        termsTitle: "Kullanım Şartları (Terms of Service)",
+        termsBody: "1. Genel Hükümler: DOMINO PRO ücretsiz çevrimiçi/yerel zeka oyunu sunar.\n2. Bahis ve Kumar Yasağı: Uygulamada gerçek para ile bahis veya kumar yoktur. Tüm puanlar sanal turnuva puanıdır.\n3. Hesap ve Misafir Modu: Kayıt olarak profilinizi saklayabilir veya misafir olarak oynayabilirsiniz.",
+        privacyTitle: "Gizlilik Politikası (Privacy Policy)",
+        privacyBody: "1. Veri Saklama: Kayıt bilgileriniz ve oyun istatistikleriniz yalnızca kendi cihazınızda (LocalStorage) tutulur.\n2. Veri Paylaşımı: Kişisel verileriniz üçüncü taraflarla paylaşılmaz.\n3. Veri Silme: Ayarlar menüsünden tüm verilerinizi tek tuşla silebilirsiniz.",
+        rulesTitle: "Domino Kuralları",
+        rulesBody: "• Standart Dizilim: Aynı sayılı uçlar birbirine dokunur, çift taşlar zincire dik (enine) yerleştirilir.\n• Klasik 101: Uygun taş yoksa yerden çekilir. Elini ilk bitiren rakibin kalan puanlarını alır.\n• Telefon (Beşli): Masanın iki ucundaki sayıların toplamı 5'e bölünürse anında puan yazılır.\n• Blok: Yerden taş çekilmez. İki taraf da pas geçerse elinde az sayı olan kazanır."
       },
       ru: {
-        clubTag: "Бакинский Клуб Домино",
-        curMode: "Режим:", curTarget: "Цель:", curDiff: "Соперник:", change: "Изменить",
+        authHeading: "Добро пожаловать!",
+        authSub: "Зарегистрируйтесь для сохранения статистики или продолжите как гость.",
+        lblRegName: "Имя игрока *",
+        lblRegContact: "Email или Телефон",
+        lblRegPass: "Пароль *",
+        agreePrefix: "Я принимаю", termsLink: "Условия использования", agreeAnd: "и", privacyLink: "Политику конфиденциальности", agreeSuffix: ".",
+        btnCompleteReg: "Зарегистрироваться и войти",
+        btnGuestContinue: "Продолжить без регистрации (Гость)",
+        errNamePass: "Введите имя и пароль (минимум 4 символа).",
+        errTerms: "Примите Условия использования и Политику конфиденциальности.",
+        guestName: "Гость",
+        guestRank: "Гость • Регистрация",
+        regRank: "Участник • Бакинский Клуб",
+        curMode: "Режим:", curTarget: "Цель:", change: "Изменить",
+        homeDiffTitle: "Уровень сложности соперника",
+        dEasy: "1. Лёгкий", dMed: "2. Средний", dHard: "3. Сложный", dInsane: "4. Очень сложный",
+        dEasyDesc: "Слабый соперник — держит тяжёлые костяшки и открывает удобные края.",
+        dMedDesc: "Стандартный клубный уровень.",
+        dHardDesc: "Сильный игрок — следит за выходом костяшек.",
+        dInsaneDesc: "Максимальная сила — считает все 28 костяшек и просчитывает на 3 хода вперёд!",
         playHero: "▶ НАЧАТЬ ИГРУ",
         stPlayed: "Игр", stWins: "Побед", stRate: "Процент",
+        ftrTerms: "Условия использования", ftrPrivacy: "Политика конфиденциальности", ftrRules: "Правила игры",
         navHome: "Главная", navModes: "Режимы", navStyle: "Вид", navSet: "Настройки",
-        modeHead: "1. Режим игры", targetHead: "2. Счёт победы", diffHead: "3. Уровень бота",
+        modeHead: "1. Режим игры", targetHead: "2. Счёт победы",
         m101T: "Классика 101", m101D: "Классическая игра с базаром.",
         mFiveT: "Телефон (Пятёрки)", mFiveD: "Сумма краёв кратная 5 сразу приносит очки.",
         mBlockT: "Блок (Козёл)", mBlockD: "Без базара. При «рыбе» побеждает меньший счёт.",
-        dEasy: "Лёгкий", dMed: "Средний", dHard: "Мастер",
         previewHead: "Предпросмотр", tilesHead: "Вид костяшек", tablesHead: "Вид стола",
         tIvory: "Слоновая кость", tObsidian: "Чёрный обсидиан", tGold: "Золотой турнир", tEmerald: "Изумрудный клуб",
         tbWood: "Чайхана", tbFelt: "Зелёное сукно", tbMarble: "Чёрный мрамор", tbNavy: "Синий турнир",
@@ -1332,11 +1690,13 @@
         setSoundTitle: "Звуковые эффекты", setSoundDesc: "Звуки костяшек и начисления очков",
         setHintsTitle: "Подсказки ходов", setHintsDesc: "Подсвечивать доступные костяшки",
         setSpeedTitle: "Быстрый режим", setSpeedDesc: "Ускорить ходы соперника",
-        setResetTitle: "Сбросить статистику", setResetDesc: "Обнулить счётчик игр и побед",
+        setLegalTitle: "Условия и Политика", setLegalDesc: "Юридические документы платформы",
+        btnSetTerms: "Условия", btnSetPrivacy: "Политика",
+        setResetTitle: "Сбросить аккаунт и статистику", setResetDesc: "Удалить данные и вернуться к регистрации",
         btnReset: "Сброс", on: "ВКЛ", off: "ВЫКЛ",
-        profTitle: "Профиль игрока", saveProf: "Сохранить",
         opponent: "Соперник", stones: "шт.", you: "ВЫ",
-        yourTurn: "Ваш ход", botTurn: "Соперник думает...",
+        leftTag: "ЛЕВ", rightTag: "ПРАВ",
+        yourTurn: "Ваш ход", botTurn: "Соперник просчитывает...",
         startMsg: "Игра началась! Ваш первый ход.",
         placeLeft: "⬅ Налево", placeRight: "Направо ➡",
         bazar: "Базар", pass: "Пас",
@@ -1346,26 +1706,48 @@
         youPassed: "Нет доступных ходов — Пас.",
         fiveBonus: "+{pts} очков за пятёрку!",
         emptyBoard: "Положите первую костяшку",
-        rulesTitle: "Правила Домино",
-        rulesBody: "• Классика 101: При отсутствии хода берём с базара. Победитель раунда забирает очки соперника.\n• Телефон (Пятёрки): Если сумма краёв делится на 5, очки начисляются сразу.\n• Блок: Базара нет. При блокировке («рыба») побеждает игрок с меньшим числом очков.",
         close: "Понятно",
         roundWin: "Вы выиграли раунд!", roundLose: "Соперник выиграл раунд!",
         fishTie: "Рыба! Ничья по очкам.",
         matchWin: "🏆 ПОЗДРАВЛЯЕМ! Вы выиграли матч!", matchLose: "Соперник выиграл матч!",
         nextRound: "Следующий раунд ▶", newMatch: "Новая игра ↻",
-        ptsAdded: "Начислено очков: +{pts}"
+        ptsAdded: "Начислено очков: +{pts}",
+        termsTitle: "Условия использования",
+        termsBody: "1. Общие положения: DOMINO PRO предоставляет бесплатную интеллектуальную игру в домино.\n2. Отсутствие азартных игр: В игре нет ставок на реальные деньги, все очки носят исключительно турнирный характер.\n3. Регистрация и Гостевой режим: Вы можете создать профиль или играть без регистрации.",
+        privacyTitle: "Политика конфиденциальности",
+        privacyBody: "1. Хранение данных: Данные профиля и статистика хранятся локально на вашем устройстве (LocalStorage).\n2. Конфиденциальность: Ваши данные не передаются третьим лицам.\n3. Удаление данных: Вы можете очистить все данные в разделе Настройки.",
+        rulesTitle: "Правила Домино",
+        rulesBody: "• Стандартная раскладка: Костяшки стыкуются одинаковыми значениями в непрерывную цепь, дубли ставятся поперёк.\n• Классика 101: При отсутствии хода берём с базара.\n• Телефон (Пятёрки): Если сумма краёв делится на 5, очки начисляются сразу.\n• Блок: Базара нет. При блокировке («рыба») побеждает игрок с меньшим числом очков."
       },
       en: {
-        clubTag: "Baku Domino Club",
-        curMode: "Mode:", curTarget: "Target:", curDiff: "Bot:", change: "Change",
+        authHeading: "Welcome!",
+        authSub: "Register to save your stats and profile, or continue immediately as a guest.",
+        lblRegName: "Username *",
+        lblRegContact: "Email or Phone",
+        lblRegPass: "Password *",
+        agreePrefix: "I have read and accept the", termsLink: "Terms of Service", agreeAnd: "and", privacyLink: "Privacy Policy", agreeSuffix: ".",
+        btnCompleteReg: "Register & Enter Game",
+        btnGuestContinue: "Continue Without Registration (Guest)",
+        errNamePass: "Please enter a username and a password (min 4 characters).",
+        errTerms: "Please accept the Terms of Service and Privacy Policy to continue.",
+        guestName: "Guest",
+        guestRank: "Guest • Register Now",
+        regRank: "Verified Member • Baku Club",
+        curMode: "Mode:", curTarget: "Target:", change: "Change",
+        homeDiffTitle: "Opponent (Bot) Difficulty",
+        dEasy: "1. Easy", dMed: "2. Medium", dHard: "3. Hard", dInsane: "4. Very Hard",
+        dEasyDesc: "Weak opponent — holds heavy tiles and leaves easy ends.",
+        dMedDesc: "Standard club player — sheds high pips steadily.",
+        dHardDesc: "Strong player — tracks suit counts and controls open ends.",
+        dInsaneDesc: "Grandmaster AI — counts all 28 tiles, looks 3 moves ahead, and locks the board!",
         playHero: "▶ START MATCH",
         stPlayed: "Played", stWins: "Wins", stRate: "Win Rate",
+        ftrTerms: "Terms of Service", ftrPrivacy: "Privacy Policy", ftrRules: "Game Rules",
         navHome: "Home", navModes: "Modes", navStyle: "Style", navSet: "Settings",
-        modeHead: "1. Game Mode", targetHead: "2. Target Score", diffHead: "3. Bot Difficulty",
+        modeHead: "1. Game Mode", targetHead: "2. Target Score",
         m101T: "Classic 101", m101D: "Standard rules with boneyard draw.",
         mFiveT: "All Fives", mFiveD: "Open ends summing to a multiple of 5 score instantly.",
         mBlockT: "Block Game", mBlockD: "No boneyard. Lowest pip count wins when blocked.",
-        dEasy: "Easy", dMed: "Medium", dHard: "Master",
         previewHead: "Live Preview", tilesHead: "Tile Style", tablesHead: "Table Style",
         tIvory: "Classic Ivory", tObsidian: "Black Obsidian", tGold: "Gold Tournament", tEmerald: "Emerald Club",
         tbWood: "Teahouse Wood", tbFelt: "Green Felt", tbMarble: "Black Marble", tbNavy: "Navy Arena",
@@ -1373,11 +1755,13 @@
         setSoundTitle: "Sound Effects", setSoundDesc: "Tile placement and scoring audio",
         setHintsTitle: "Move Hints", setHintsDesc: "Highlight playable tiles in gold",
         setSpeedTitle: "Fast Game Mode", setSpeedDesc: "Shorter opponent thinking delay",
-        setResetTitle: "Reset Statistics", setResetDesc: "Clear all match and win records",
+        setLegalTitle: "Terms & Policy", setLegalDesc: "Terms of service and privacy documents",
+        btnSetTerms: "Terms", btnSetPrivacy: "Privacy",
+        setResetTitle: "Reset Account & Stats", setResetDesc: "Clear data and return to registration screen",
         btnReset: "Reset", on: "ON", off: "OFF",
-        profTitle: "Player Profile", saveProf: "Save",
         opponent: "Opponent", stones: "tiles", you: "YOU",
-        yourTurn: "Your turn", botTurn: "Opponent thinking...",
+        leftTag: "LEFT", rightTag: "RIGHT",
+        yourTurn: "Your turn", botTurn: "Opponent calculating...",
         startMsg: "Match started! Make your first move.",
         placeLeft: "⬅ Place Left", placeRight: "Place Right ➡",
         bazar: "Boneyard", pass: "Pass",
@@ -1387,14 +1771,18 @@
         youPassed: "No playable tiles — You passed.",
         fiveBonus: "+{pts} All-Fives bonus!",
         emptyBoard: "Play your first tile",
-        rulesTitle: "Domino Rules",
-        rulesBody: "• Classic 101: Draw when stuck. First to empty hand scores opponent's remaining pips.\n• All Fives: Open ends summing to 5, 10, 15, or 20 score instant bonus points.\n• Block: No drawing. If both pass, the player with fewer pips wins the difference.",
         close: "Got it",
         roundWin: "You Won the Round!", roundLose: "Opponent Won the Round!",
         fishTie: "Blocked Game! Tied pips.",
         matchWin: "🏆 CONGRATULATIONS! You Won the Match!", matchLose: "Opponent Won the Match!",
         nextRound: "Next Round ▶", newMatch: "New Match ↻",
-        ptsAdded: "Points scored: +{pts}"
+        ptsAdded: "Points scored: +{pts}",
+        termsTitle: "Terms of Service",
+        termsBody: "1. General: DOMINO PRO provides a free skill-based domino game for entertainment.\n2. No Real-Money Gambling: No real currency wagering is supported. All points are virtual tournament scores.\n3. Registration & Guest Access: Users may register to save profiles or play immediately as a guest.",
+        privacyTitle: "Privacy Policy",
+        privacyBody: "1. Data Storage: Profile details and match statistics are stored locally on your device (LocalStorage).\n2. No Third-Party Sharing: Your personal data is never sold or shared.\n3. Data Deletion: You can erase all data anytime from Settings.",
+        rulesTitle: "Domino Rules",
+        rulesBody: "• Standard Layout: Matching ends touch end-to-end in a continuous connected chain; doubles sit crosswise.\n• Classic 101: Draw when stuck. First to empty hand scores opponent's remaining pips.\n• All Fives: Open ends summing to 5, 10, 15, or 20 score instant bonus points.\n• Block: No drawing. If both pass, the player with fewer pips wins the difference."
       }
     };
 
@@ -1404,8 +1792,11 @@
     };
 
     let prefs = {
+      onboarded: false,
+      isRegistered: false,
       lang: 'az',
-      playerName: 'Oyunçu',
+      playerName: '',
+      playerContact: '',
       playerAvatar: '😎',
       mode: '101',
       targetScore: 101,
@@ -1420,13 +1811,13 @@
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem('domino_pro_prefs'));
+      const saved = JSON.parse(localStorage.getItem('domino_pro_v9'));
       if (saved) prefs = { ...prefs, ...saved };
     } catch (e) {}
 
     function savePrefs() {
       try {
-        localStorage.setItem('domino_pro_prefs', JSON.stringify(prefs));
+        localStorage.setItem('domino_pro_v9', JSON.stringify(prefs));
       } catch (e) {}
     }
 
@@ -1443,10 +1834,111 @@
       selectedIndex: null,
       consecutivePasses: 0,
       matchOver: false,
-      nextStarter: 'player'
+      nextStarter: 'player',
+      playerKnownMissing: new Set()
     };
 
-    /* AUDIO */
+    /* ================= REGISTRATION & GUEST FLOW ================= */
+    let selectedAuthAvatar = prefs.playerAvatar || '😎';
+    function pickAuthAvatar(av, el) {
+      selectedAuthAvatar = av;
+      document.querySelectorAll('#authAvatarPicker .av-opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function completeRegistration() {
+      const t = I18N[prefs.lang];
+      const nameVal = document.getElementById('regName').value.trim();
+      const contactVal = document.getElementById('regContact').value.trim();
+      const passVal = document.getElementById('regPass').value.trim();
+      const accepted = document.getElementById('acceptTermsChk').checked;
+      const errEl = document.getElementById('authErrMsg');
+
+      if (!accepted) {
+        errEl.textContent = t.errTerms;
+        errEl.style.display = 'block';
+        return;
+      }
+      if (!nameVal || passVal.length < 4) {
+        errEl.textContent = t.errNamePass;
+        errEl.style.display = 'block';
+        return;
+      }
+
+      errEl.style.display = 'none';
+      prefs.onboarded = true;
+      prefs.isRegistered = true;
+      prefs.playerName = nameVal;
+      prefs.playerContact = contactVal;
+      prefs.playerAvatar = selectedAuthAvatar;
+      savePrefs();
+      enterLobby();
+    }
+
+    function continueAsGuest() {
+      const t = I18N[prefs.lang];
+      const accepted = document.getElementById('acceptTermsChk').checked;
+      const errEl = document.getElementById('authErrMsg');
+
+      if (!accepted) {
+        errEl.textContent = t.errTerms;
+        errEl.style.display = 'block';
+        return;
+      }
+
+      errEl.style.display = 'none';
+      prefs.onboarded = true;
+      prefs.isRegistered = false;
+      prefs.playerName = t.guestName;
+      prefs.playerAvatar = selectedAuthAvatar;
+      savePrefs();
+      enterLobby();
+    }
+
+    function openAuthForUpgrade() {
+      document.getElementById('regName').value = prefs.isRegistered ? prefs.playerName : '';
+      document.getElementById('regContact').value = prefs.playerContact || '';
+      document.getElementById('lobbyView').classList.remove('active');
+      document.getElementById('authView').classList.add('active');
+      syncAllUI();
+    }
+
+    function enterLobby() {
+      document.getElementById('authView').classList.remove('active');
+      document.getElementById('gameView').classList.remove('active');
+      document.getElementById('lobbyView').classList.add('active');
+      syncAllUI();
+    }
+
+    function resetAllAccount() {
+      localStorage.removeItem('domino_pro_v9');
+      prefs = {
+        onboarded: false,
+        isRegistered: false,
+        lang: prefs.lang,
+        playerName: '',
+        playerContact: '',
+        playerAvatar: '😎',
+        mode: '101',
+        targetScore: 101,
+        difficulty: 'medium',
+        tileTheme: 'ivory',
+        tableTheme: 'wood',
+        sound: true,
+        hints: true,
+        fastMode: false,
+        played: 0,
+        wins: 0
+      };
+      document.getElementById('regName').value = '';
+      document.getElementById('regContact').value = '';
+      document.getElementById('regPass').value = '';
+      document.getElementById('lobbyView').classList.remove('active');
+      document.getElementById('authView').classList.add('active');
+      syncAllUI();
+    }
+
+    /* ================= AUDIO ================= */
     let audioCtx = null;
     function playTone(type) {
       if (!prefs.sound) return;
@@ -1487,7 +1979,7 @@
       } catch (e) {}
     }
 
-    /* LOBBY NAVIGATION & SETTINGS */
+    /* ================= NAVIGATION & UI SYNC ================= */
     function switchTab(tab) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -1498,8 +1990,11 @@
 
     function setPref(key, val) {
       prefs[key] = val;
+      if (key === 'lang' && !prefs.isRegistered) {
+        prefs.playerName = I18N[val].guestName;
+      }
       savePrefs();
-      syncLobbyUI();
+      syncAllUI();
       if (document.getElementById('gameView').classList.contains('active')) {
         renderAll();
       }
@@ -1508,26 +2003,31 @@
     function togglePref(key) {
       prefs[key] = !prefs[key];
       savePrefs();
-      syncLobbyUI();
+      syncAllUI();
       if (document.getElementById('gameView').classList.contains('active')) {
         renderAll();
       }
     }
 
-    function resetStats() {
-      prefs.played = 0;
-      prefs.wins = 0;
-      savePrefs();
-      syncLobbyUI();
-    }
-
-    function syncLobbyUI() {
+    function syncAllUI() {
       const t = I18N[prefs.lang];
 
-      // Header & Stats
+      document.getElementById('authHeading').textContent = t.authHeading;
+      document.getElementById('authSub').textContent = t.authSub;
+      document.getElementById('lblRegName').textContent = t.lblRegName;
+      document.getElementById('lblRegContact').textContent = t.lblRegContact;
+      document.getElementById('lblRegPass').textContent = t.lblRegPass;
+      document.getElementById('lblAgreePrefix').textContent = t.agreePrefix;
+      document.getElementById('lnkTermsAuth').textContent = t.termsLink;
+      document.getElementById('lblAgreeAnd').textContent = t.agreeAnd;
+      document.getElementById('lnkPrivacyAuth').textContent = t.privacyLink;
+      document.getElementById('lblAgreeSuffix').textContent = t.agreeSuffix;
+      document.getElementById('btnCompleteReg').textContent = t.btnCompleteReg;
+      document.getElementById('btnGuestContinue').textContent = t.btnGuestContinue;
+
       document.getElementById('hdrAvatar').textContent = prefs.playerAvatar;
-      document.getElementById('hdrName').textContent = prefs.playerName;
-      document.getElementById('hdrRank').textContent = t.clubTag;
+      document.getElementById('hdrName').textContent = prefs.isRegistered ? prefs.playerName : t.guestName;
+      document.getElementById('hdrRank').textContent = prefs.isRegistered ? t.regRank : t.guestRank;
       document.getElementById('hdrWinsChip').textContent = `🏆 ${prefs.wins}`;
 
       document.getElementById('stPlayed').textContent = prefs.played;
@@ -1535,16 +2035,25 @@
       const rate = prefs.played > 0 ? Math.round((prefs.wins / prefs.played) * 100) : 0;
       document.getElementById('stRate').textContent = `${rate}%`;
 
-      // Translations
-      document.getElementById('lblClubTag').textContent = t.clubTag;
       document.getElementById('lblCurMode').textContent = t.curMode;
       document.getElementById('lblCurTarget').textContent = t.curTarget;
-      document.getElementById('lblCurDiff').textContent = t.curDiff;
       document.getElementById('btnQuickChange').textContent = t.change;
+      document.getElementById('lblHomeDiffTitle').textContent = t.homeDiffTitle;
+      document.getElementById('hdEasy').textContent = t.dEasy;
+      document.getElementById('hdMed').textContent = t.dMed;
+      document.getElementById('hdHard').textContent = t.dHard;
+      document.getElementById('hdInsane').textContent = t.dInsane;
+
+      const diffDescMap = { easy: t.dEasyDesc, medium: t.dMedDesc, hard: t.dHardDesc, insane: t.dInsaneDesc };
+      document.getElementById('homeDiffDesc').textContent = diffDescMap[prefs.difficulty] || t.dMedDesc;
+
       document.getElementById('btnPlayHero').textContent = t.playHero;
       document.getElementById('lblStPlayed').textContent = t.stPlayed;
       document.getElementById('lblStWins').textContent = t.stWins;
       document.getElementById('lblStRate').textContent = t.stRate;
+      document.getElementById('ftrTerms').textContent = t.ftrTerms;
+      document.getElementById('ftrPrivacy').textContent = t.ftrPrivacy;
+      document.getElementById('ftrRules').textContent = t.ftrRules;
 
       document.getElementById('navHomeTxt').textContent = t.navHome;
       document.getElementById('navModesTxt').textContent = t.navModes;
@@ -1553,16 +2062,12 @@
 
       document.getElementById('lblModeHead').textContent = t.modeHead;
       document.getElementById('lblTargetHead').textContent = t.targetHead;
-      document.getElementById('lblDiffHead').textContent = t.diffHead;
       document.getElementById('m101T').textContent = t.m101T;
       document.getElementById('m101D').textContent = t.m101D;
       document.getElementById('mFiveT').textContent = t.mFiveT;
       document.getElementById('mFiveD').textContent = t.mFiveD;
       document.getElementById('mBlockT').textContent = t.mBlockT;
       document.getElementById('mBlockD').textContent = t.mBlockD;
-      document.getElementById('dEasy').textContent = t.dEasy;
-      document.getElementById('dMed').textContent = t.dMed;
-      document.getElementById('dHard').textContent = t.dHard;
 
       document.getElementById('lblPreviewHead').textContent = t.previewHead;
       document.getElementById('lblTilesHead').textContent = t.tilesHead;
@@ -1584,36 +2089,36 @@
       document.getElementById('setHintsDesc').textContent = t.setHintsDesc;
       document.getElementById('setSpeedTitle').textContent = t.setSpeedTitle;
       document.getElementById('setSpeedDesc').textContent = t.setSpeedDesc;
+      document.getElementById('setLegalTitle').textContent = t.setLegalTitle;
+      document.getElementById('setLegalDesc').textContent = t.setLegalDesc;
+      document.getElementById('btnSetTerms').textContent = t.btnSetTerms;
+      document.getElementById('btnSetPrivacy').textContent = t.btnSetPrivacy;
       document.getElementById('setResetTitle').textContent = t.setResetTitle;
       document.getElementById('setResetDesc').textContent = t.setResetDesc;
       document.getElementById('btnResetStats').textContent = t.btnReset;
 
-      document.getElementById('profModalTitle').textContent = t.profTitle;
-      document.getElementById('btnSaveProf').textContent = t.saveProf;
-      document.getElementById('rulesTitle').textContent = t.rulesTitle;
-      document.getElementById('rulesBody').innerText = t.rulesBody;
-      document.getElementById('btnCloseRules').textContent = t.close;
+      document.getElementById('btnCloseLegal').textContent = t.close;
       document.getElementById('lblOpponent').textContent = t.opponent;
       document.getElementById('lblYou').textContent = t.you;
       document.getElementById('btnPlaceLeft').textContent = t.placeLeft;
       document.getElementById('btnPlaceRight').textContent = t.placeRight;
 
-      // Active Home Summary
       const modeMap = { '101': t.m101T, 'five': t.mFiveT, 'block': t.mBlockT };
-      const diffMap = { easy: t.dEasy, medium: t.dMed, hard: t.dHard };
+      const diffMap = { easy: t.dEasy, medium: t.dMed, hard: t.dHard, insane: t.dInsane };
       document.getElementById('sumMode').textContent = modeMap[prefs.mode];
       document.getElementById('sumTarget').textContent = prefs.targetScore;
-      document.getElementById('sumDiff').textContent = diffMap[prefs.difficulty];
 
-      // Highlight selected cards & pills
+      const diffTagEl = document.getElementById('inGameDiffTag');
+      diffTagEl.textContent = diffMap[prefs.difficulty] || t.dMed;
+      diffTagEl.classList.toggle('insane', prefs.difficulty === 'insane');
+
+      document.querySelectorAll('#homeDiffGrid .diff-btn').forEach(b => b.classList.toggle('selected', b.dataset.val === prefs.difficulty));
       document.querySelectorAll('#modeCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.mode));
       document.querySelectorAll('#targetPills .select-pill').forEach(p => p.classList.toggle('selected', Number(p.dataset.val) === prefs.targetScore));
-      document.querySelectorAll('#diffPills .select-pill').forEach(p => p.classList.toggle('selected', p.dataset.val === prefs.difficulty));
       document.querySelectorAll('#tileCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.tileTheme));
       document.querySelectorAll('#tableCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.tableTheme));
       document.querySelectorAll('.lang-chip').forEach(c => c.classList.toggle('active', c.dataset.lang === prefs.lang));
 
-      // Toggles
       const sBtn = document.getElementById('tglSound');
       sBtn.textContent = prefs.sound ? t.on : t.off;
       sBtn.classList.toggle('on', prefs.sound);
@@ -1627,7 +2132,6 @@
       spBtn.textContent = prefs.fastMode ? t.on : t.off;
       spBtn.classList.toggle('on', prefs.fastMode);
 
-      // Table theme class
       document.getElementById('tableArea').className = 'table-area table-' + prefs.tableTheme;
       renderPreview();
     }
@@ -1642,33 +2146,21 @@
       stage.appendChild(createTileElement(4, 1, 'horizontal'));
     }
 
-    /* PROFILE MODAL */
-    let tempAvatar = prefs.playerAvatar;
-    function openProfileModal() {
-      tempAvatar = prefs.playerAvatar;
-      document.getElementById('nameInput').value = prefs.playerName;
-      document.querySelectorAll('.av-opt').forEach(b => b.classList.toggle('selected', b.textContent === tempAvatar));
-      document.getElementById('profileModal').classList.add('active');
-    }
-
-    function pickAvatar(av, el) {
-      tempAvatar = av;
-      document.querySelectorAll('.av-opt').forEach(b => b.classList.remove('selected'));
-      el.classList.add('selected');
-    }
-
-    function saveProfile() {
-      const val = document.getElementById('nameInput').value.trim();
-      if (val) prefs.playerName = val;
-      prefs.playerAvatar = tempAvatar;
-      savePrefs();
-      syncLobbyUI();
-      closeAllModals();
-    }
-
-    function openRulesModal() {
-      syncLobbyUI();
-      document.getElementById('rulesModal').classList.add('active');
+    function openLegalModal(type) {
+      const t = I18N[prefs.lang];
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+      if (type === 'terms') {
+        titleEl.textContent = t.termsTitle;
+        bodyEl.textContent = t.termsBody;
+      } else if (type === 'privacy') {
+        titleEl.textContent = t.privacyTitle;
+        bodyEl.textContent = t.privacyBody;
+      } else {
+        titleEl.textContent = t.rulesTitle;
+        bodyEl.textContent = t.rulesBody;
+      }
+      document.getElementById('legalModal').classList.add('active');
     }
 
     function closeAllModals() {
@@ -1707,7 +2199,7 @@
     function exitToLobby() {
       document.getElementById('gameView').classList.remove('active');
       document.getElementById('lobbyView').classList.add('active');
-      syncLobbyUI();
+      syncAllUI();
     }
 
     function startRound() {
@@ -1720,6 +2212,7 @@
       game.rightEnd = null;
       game.selectedIndex = null;
       game.consecutivePasses = 0;
+      game.playerKnownMissing = new Set();
       game.turn = game.nextStarter;
 
       document.getElementById('sideChoiceBar').classList.remove('active');
@@ -1727,16 +2220,20 @@
       renderAll();
 
       if (game.turn === 'bot') {
-        setTimeout(botTurn, prefs.fastMode ? 350 : 750);
+        setTimeout(botTurn, prefs.fastMode ? 300 : 650);
       }
     }
 
-    function canPlayTile(tile) {
-      if (game.chain.length === 0) return { left: true, right: true };
+    function canPlayTileOnEnds(tile, leftEnd, rightEnd, isEmpty) {
+      if (isEmpty) return { left: true, right: true };
       return {
-        left: (tile.a === game.leftEnd || tile.b === game.leftEnd),
-        right: (tile.a === game.rightEnd || tile.b === game.rightEnd)
+        left: (tile.a === leftEnd || tile.b === leftEnd),
+        right: (tile.a === rightEnd || tile.b === rightEnd)
       };
+    }
+
+    function canPlayTile(tile) {
+      return canPlayTileOnEnds(tile, game.leftEnd, game.rightEnd, game.chain.length === 0);
     }
 
     function hasAnyMove(hand) {
@@ -1779,6 +2276,11 @@
       const tile = hand.splice(idx, 1)[0];
       game.selectedIndex = null;
       game.consecutivePasses = 0;
+
+      if (who === 'player') {
+        game.playerKnownMissing.delete(tile.a);
+        game.playerKnownMissing.delete(tile.b);
+      }
 
       if (game.chain.length === 0) {
         game.chain.push({ a: tile.a, b: tile.b, isDouble: tile.a === tile.b });
@@ -1828,27 +2330,37 @@
       game.turn = who === 'player' ? 'bot' : 'player';
       renderAll();
       if (game.turn === 'bot') {
-        setTimeout(botTurn, prefs.fastMode ? 350 : 750);
+        setTimeout(botTurn, prefs.fastMode ? 300 : 650);
       }
+    }
+
+    function calcFiveFromState(chainLen, leftVal, leftDouble, rightVal, rightDouble) {
+      if (chainLen === 0) return 0;
+      if (chainLen === 1) {
+        const s = leftVal + rightVal;
+        return (s > 0 && s % 5 === 0) ? s : 0;
+      }
+      const l = leftDouble ? leftVal * 2 : leftVal;
+      const r = rightDouble ? rightVal * 2 : rightVal;
+      const total = l + r;
+      return (total > 0 && total % 5 === 0) ? total : 0;
     }
 
     function calcFivePoints() {
       if (game.chain.length === 0) return 0;
-      if (game.chain.length === 1) {
-        const s = game.chain[0].a + game.chain[0].b;
-        return (s > 0 && s % 5 === 0) ? s : 0;
-      }
       const first = game.chain[0];
       const last = game.chain[game.chain.length - 1];
-      const leftVal = first.isDouble ? first.a * 2 : first.a;
-      const rightVal = last.isDouble ? last.b * 2 : last.b;
-      const total = leftVal + rightVal;
-      return (total > 0 && total % 5 === 0) ? total : 0;
+      return calcFiveFromState(game.chain.length, first.a, first.isDouble, last.b, last.isDouble);
     }
 
     function drawFromBazar() {
       if (game.turn !== 'player' || hasAnyMove(game.playerHand)) return;
       const t = I18N[prefs.lang];
+
+      if (game.chain.length > 0) {
+        game.playerKnownMissing.add(game.leftEnd);
+        game.playerKnownMissing.add(game.rightEnd);
+      }
 
       if (game.bazar.length > 0) {
         game.playerHand.push(game.bazar.pop());
@@ -1864,8 +2376,235 @@
         }
         game.turn = 'bot';
         renderAll();
-        setTimeout(botTurn, prefs.fastMode ? 350 : 750);
+        setTimeout(botTurn, prefs.fastMode ? 300 : 650);
       }
+    }
+
+    /* ================= GRANDMASTER 4-TIER AI ENGINE ================= */
+    function getUnseenTiles(botHand) {
+      const seen = new Set();
+      game.chain.forEach(t => {
+        const key = t.a <= t.b ? `${t.a}-${t.b}` : `${t.b}-${t.a}`;
+        seen.add(key);
+      });
+      botHand.forEach(t => {
+        const key = t.a <= t.b ? `${t.a}-${t.b}` : `${t.b}-${t.a}`;
+        seen.add(key);
+      });
+      const unseen = [];
+      for (let i = 0; i <= 6; i++) {
+        for (let j = i; j <= 6; j++) {
+          if (!seen.has(`${i}-${j}`)) unseen.push({ a: i, b: j });
+        }
+      }
+      return unseen;
+    }
+
+    function applySimMove(simState, handKey, idx, side) {
+      const hand = simState[handKey].slice();
+      const tile = hand.splice(idx, 1)[0];
+      const isDouble = tile.a === tile.b;
+      let { chainLen, leftEnd, leftDouble, rightEnd, rightDouble } = simState;
+
+      if (chainLen === 0) {
+        chainLen = 1;
+        leftEnd = tile.a;
+        rightEnd = tile.b;
+        leftDouble = isDouble;
+        rightDouble = isDouble;
+      } else if (side === 'left') {
+        leftEnd = (tile.b === leftEnd) ? tile.a : tile.b;
+        leftDouble = isDouble;
+        chainLen++;
+      } else {
+        rightEnd = (tile.a === rightEnd) ? tile.b : tile.a;
+        rightDouble = isDouble;
+        chainLen++;
+      }
+
+      const fivePts = prefs.mode === 'five'
+        ? calcFiveFromState(chainLen, leftEnd, leftDouble, rightEnd, rightDouble)
+        : 0;
+
+      return {
+        ...simState,
+        [handKey]: hand,
+        chainLen,
+        leftEnd,
+        leftDouble,
+        rightEnd,
+        rightDouble,
+        botScore: handKey === 'botHand' ? simState.botScore + fivePts : simState.botScore,
+        playerScore: handKey === 'playerHand' ? simState.playerScore + fivePts : simState.playerScore
+      };
+    }
+
+    function getLegalSimMoves(hand, simState) {
+      const moves = [];
+      hand.forEach((tile, idx) => {
+        const fit = canPlayTileOnEnds(tile, simState.leftEnd, simState.rightEnd, simState.chainLen === 0);
+        if (fit.left) moves.push({ idx, side: 'left', tile });
+        if (fit.right && (!fit.left || simState.leftEnd !== simState.rightEnd)) {
+          moves.push({ idx, side: 'right', tile });
+        }
+      });
+      return moves;
+    }
+
+    function evaluateLeafState(simState) {
+      const botPips = sumPips(simState.botHand);
+      const oppPips = sumPips(simState.playerHand);
+
+      if (simState.botHand.length === 0) return 1000 + oppPips * 5;
+      if (simState.playerHand.length === 0) return -1000 - botPips * 5;
+
+      let score = (oppPips - botPips) * 3.2;
+      score += (simState.playerHand.length - simState.botHand.length) * 18;
+      score += (simState.botScore - simState.playerScore) * 6;
+
+      const botCoversLeft = simState.botHand.filter(t => t.a === simState.leftEnd || t.b === simState.leftEnd).length;
+      const botCoversRight = simState.botHand.filter(t => t.a === simState.rightEnd || t.b === simState.rightEnd).length;
+      score += (botCoversLeft + botCoversRight) * 14;
+      if (botCoversLeft > 0 && botCoversRight > 0) score += 16;
+
+      if (game.playerKnownMissing.has(simState.leftEnd)) score += 35;
+      if (game.playerKnownMissing.has(simState.rightEnd)) score += 35;
+
+      simState.botHand.forEach(t => {
+        if (t.a === t.b) {
+          const support = simState.botHand.filter(x => x !== t && (x.a === t.a || x.b === t.a)).length;
+          if (support === 0 && simState.leftEnd !== t.a && simState.rightEnd !== t.a) {
+            score -= 38;
+          }
+        }
+      });
+
+      return score;
+    }
+
+    function minimax(simState, depth, isBotTurn, alpha, beta) {
+      if (depth === 0 || simState.botHand.length === 0 || simState.playerHand.length === 0) {
+        return evaluateLeafState(simState);
+      }
+
+      if (isBotTurn) {
+        const moves = getLegalSimMoves(simState.botHand, simState);
+        if (moves.length === 0) {
+          const oppMoves = getLegalSimMoves(simState.playerHand, simState);
+          if (oppMoves.length === 0 && simState.bazarLen === 0) {
+            const botPips = sumPips(simState.botHand);
+            const oppPips = sumPips(simState.playerHand);
+            return botPips < oppPips ? (850 + (oppPips - botPips) * 5) : (-850 - (botPips - oppPips) * 5);
+          }
+          return evaluateLeafState(simState) - 45;
+        }
+        let maxEval = -Infinity;
+        for (const m of moves) {
+          const nextState = applySimMove(simState, 'botHand', m.idx, m.side);
+          const ev = minimax(nextState, depth - 1, false, alpha, beta);
+          if (ev > maxEval) maxEval = ev;
+          if (ev > alpha) alpha = ev;
+          if (beta <= alpha) break;
+        }
+        return maxEval;
+      } else {
+        const moves = getLegalSimMoves(simState.playerHand, simState);
+        if (moves.length === 0) {
+          const botMoves = getLegalSimMoves(simState.botHand, simState);
+          if (botMoves.length === 0 && simState.bazarLen === 0) {
+            const botPips = sumPips(simState.botHand);
+            const oppPips = sumPips(simState.playerHand);
+            return botPips < oppPips ? (850 + (oppPips - botPips) * 5) : (-850 - (botPips - oppPips) * 5);
+          }
+          return evaluateLeafState(simState) + 65;
+        }
+        let minEval = Infinity;
+        for (const m of moves) {
+          const nextState = applySimMove(simState, 'playerHand', m.idx, m.side);
+          const ev = minimax(nextState, depth - 1, true, alpha, beta);
+          if (ev < minEval) minEval = ev;
+          if (ev < beta) beta = ev;
+          if (beta <= alpha) break;
+        }
+        return minEval;
+      }
+    }
+
+    function sampleOpponentHand(unseen, count) {
+      const likely = unseen.filter(t => !game.playerKnownMissing.has(t.a) && !game.playerKnownMissing.has(t.b));
+      const fallback = unseen.filter(t => game.playerKnownMissing.has(t.a) || game.playerKnownMissing.has(t.b));
+      const pool = [...likely];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const k = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[k]] = [pool[k], pool[i]];
+      }
+      if (pool.length < count) {
+        const fbCopy = [...fallback];
+        for (let i = fbCopy.length - 1; i > 0; i--) {
+          const k = Math.floor(Math.random() * (i + 1));
+          [fbCopy[i], fbCopy[k]] = [fbCopy[k], fbCopy[i]];
+        }
+        pool.push(...fbCopy);
+      }
+      return pool.slice(0, count);
+    }
+
+    function chooseBestBotMove(moves) {
+      const diff = prefs.difficulty;
+
+      if (diff === 'easy') {
+        moves.sort((a, b) => {
+          const pa = (a.tile.a + a.tile.b) + (a.tile.a === a.tile.b ? 15 : 0);
+          const pb = (b.tile.a + b.tile.b) + (b.tile.a === b.tile.b ? 15 : 0);
+          return pa - pb;
+        });
+        return moves[0];
+      }
+
+      if (diff === 'medium') {
+        moves.sort((a, b) => {
+          const sa = (a.tile.a + a.tile.b) + (a.tile.a === a.tile.b ? 6 : 0);
+          const sb = (b.tile.a + b.tile.b) + (b.tile.a === b.tile.b ? 6 : 0);
+          return sb - sa;
+        });
+        return moves[0];
+      }
+
+      const unseen = getUnseenTiles(game.botHand);
+      const first = game.chain[0];
+      const last = game.chain[game.chain.length - 1];
+      const baseState = {
+        botHand: game.botHand,
+        playerHand: [],
+        chainLen: game.chain.length,
+        leftEnd: game.leftEnd,
+        leftDouble: first ? first.isDouble : false,
+        rightEnd: game.rightEnd,
+        rightDouble: last ? last.isDouble : false,
+        botScore: game.botScore,
+        playerScore: game.playerScore,
+        bazarLen: game.bazar.length
+      };
+
+      const worlds = diff === 'insane' ? 14 : 6;
+      const searchDepth = diff === 'insane' ? 3 : 2;
+      const totals = new Array(moves.length).fill(0);
+
+      for (let w = 0; w < worlds; w++) {
+        const sampledOpp = sampleOpponentHand(unseen, game.playerHand.length);
+        for (let mIdx = 0; mIdx < moves.length; mIdx++) {
+          const simStart = { ...baseState, playerHand: sampledOpp };
+          const afterBot = applySimMove(simStart, 'botHand', moves[mIdx].idx, moves[mIdx].side);
+          const val = minimax(afterBot, searchDepth - 1, false, -Infinity, Infinity);
+          totals[mIdx] += val;
+        }
+      }
+
+      let bestIdx = 0;
+      for (let i = 1; i < moves.length; i++) {
+        if (totals[i] > totals[bestIdx]) bestIdx = i;
+      }
+      return moves[bestIdx];
     }
 
     function botTurn() {
@@ -1882,20 +2621,14 @@
       });
 
       if (moves.length > 0) {
-        let chosen;
-        if (prefs.difficulty === 'easy') {
-          chosen = moves[Math.floor(Math.random() * moves.length)];
-        } else {
-          moves.sort((m1, m2) => evaluateBotMove(m2) - evaluateBotMove(m1));
-          chosen = moves[0];
-        }
+        const chosen = chooseBestBotMove(moves);
         playTile('bot', chosen.idx, chosen.side);
       } else if (game.bazar.length > 0) {
         game.botHand.push(game.bazar.pop());
         playTone('draw');
         setStatus(t.botDrew);
         renderAll();
-        setTimeout(botTurn, prefs.fastMode ? 320 : 650);
+        setTimeout(botTurn, prefs.fastMode ? 280 : 600);
       } else {
         game.consecutivePasses++;
         setStatus(t.botPassed);
@@ -1906,25 +2639,6 @@
         game.turn = 'player';
         renderAll();
       }
-    }
-
-    function evaluateBotMove(move) {
-      let val = move.tile.a + move.tile.b;
-      if (move.tile.a === move.tile.b) val += 7;
-      if (prefs.difficulty === 'hard') {
-        const newEnd = move.side === 'left'
-          ? (move.tile.b === game.leftEnd ? move.tile.a : move.tile.b)
-          : (move.tile.a === game.rightEnd ? move.tile.b : move.tile.a);
-        const sameInHand = game.botHand.filter(t => t.a === newEnd || t.b === newEnd).length;
-        val += sameInHand * 4;
-      }
-      if (prefs.mode === 'five') {
-        const tempLeft = game.chain.length === 0 ? move.tile.a : (move.side === 'left' ? (move.tile.b === game.leftEnd ? move.tile.a : move.tile.b) : game.leftEnd);
-        const tempRight = game.chain.length === 0 ? move.tile.b : (move.side === 'right' ? (move.tile.a === game.rightEnd ? move.tile.b : move.tile.a) : game.rightEnd);
-        const sum = tempLeft + tempRight;
-        if (sum > 0 && sum % 5 === 0) val += sum * 6;
-      }
-      return val;
     }
 
     function sumPips(hand) {
@@ -2006,7 +2720,7 @@
       document.getElementById('statusBanner').textContent = msg;
     }
 
-    /* RENDER TILES & BOARD */
+    /* ================= RENDER TILES & FLUSH CONNECTED SNAKE BOARD ================= */
     function buildHalfHTML(val) {
       const activeCells = PIP_PATTERNS[val] || [];
       let cells = '';
@@ -2021,6 +2735,152 @@
       div.className = `tile ${orientation} tile-${prefs.tileTheme} ${extraClasses}`;
       div.innerHTML = `${buildHalfHTML(a)}<div class="divider"></div>${buildHalfHTML(b)}`;
       return div;
+    }
+
+    function renderConnectedBoard() {
+      const viewport = document.getElementById('boardViewport');
+      const stage = document.getElementById('boardStage');
+      const t = I18N[prefs.lang];
+      stage.innerHTML = '';
+
+      if (game.chain.length === 0) {
+        stage.style.width = 'auto';
+        stage.style.height = 'auto';
+        stage.style.transform = 'none';
+        stage.innerHTML = `<div class="empty-hint">${t.emptyBoard}</div>`;
+        return;
+      }
+
+      const L = 52;
+      const S = 26;
+      const ROW_PITCH = S + L;
+
+      const vpWidth = viewport.clientWidth || 340;
+      const vpHeight = viewport.clientHeight || 360;
+      const maxRowWidth = Math.max(250, Math.min(vpWidth - 20, 620));
+
+      let dir = 1;
+      let cursorX = 0;
+      let rowY = 0;
+      let pendingTurn = false;
+      const placed = [];
+
+      game.chain.forEach((item, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === game.chain.length - 1;
+        const endClass = (isFirst || isLast) ? 'end-glow' : '';
+
+        if (dir === 1) {
+          const tileW = item.isDouble ? S : L;
+          const reachedEdge = !isFirst && (cursorX + tileW > maxRowWidth);
+
+          if ((reachedEdge || pendingTurn) && !item.isDouble) {
+            const x = cursorX - S;
+            const y = rowY + S;
+            const el = createTileElement(item.a, item.b, 'vertical', endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w: S, h: L });
+
+            rowY += ROW_PITCH;
+            dir = -1;
+            pendingTurn = false;
+          } else {
+            if (reachedEdge && item.isDouble) pendingTurn = true;
+            const orient = item.isDouble ? 'vertical' : 'horizontal';
+            const w = item.isDouble ? S : L;
+            const h = item.isDouble ? L : S;
+            const x = cursorX;
+            const y = item.isDouble ? (rowY - (L - S) / 2) : rowY;
+
+            const el = createTileElement(item.a, item.b, orient, endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w, h });
+
+            cursorX += w;
+          }
+        } else {
+          const tileW = item.isDouble ? S : L;
+          const reachedEdge = (cursorX - tileW < 0);
+
+          if ((reachedEdge || pendingTurn) && !item.isDouble) {
+            const x = cursorX;
+            const y = rowY + S;
+            const el = createTileElement(item.a, item.b, 'vertical', endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w: S, h: L });
+
+            rowY += ROW_PITCH;
+            dir = 1;
+            pendingTurn = false;
+          } else {
+            if (reachedEdge && item.isDouble) pendingTurn = true;
+            const orient = item.isDouble ? 'vertical' : 'horizontal';
+            const w = item.isDouble ? S : L;
+            const h = item.isDouble ? L : S;
+            const x = cursorX - w;
+            const y = item.isDouble ? (rowY - (L - S) / 2) : rowY;
+
+            const showA = item.isDouble ? item.a : item.b;
+            const showB = item.isDouble ? item.b : item.a;
+
+            const el = createTileElement(showA, showB, orient, endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w, h });
+
+            cursorX -= w;
+          }
+        }
+      });
+
+      if (placed.length >= 2) {
+        const firstBox = placed[0];
+        const leftBadge = document.createElement('div');
+        leftBadge.className = 'end-badge';
+        leftBadge.textContent = t.leftTag;
+        leftBadge.style.left = firstBox.x + 'px';
+        leftBadge.style.top = (firstBox.y - 15) + 'px';
+        stage.appendChild(leftBadge);
+
+        const lastBox = placed[placed.length - 1];
+        const rightBadge = document.createElement('div');
+        rightBadge.className = 'end-badge';
+        rightBadge.textContent = t.rightTag;
+        rightBadge.style.left = Math.max(0, lastBox.x + lastBox.w - 26) + 'px';
+        rightBadge.style.top = (lastBox.y + lastBox.h + 2) + 'px';
+        stage.appendChild(rightBadge);
+      }
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      placed.forEach(b => {
+        if (b.x < minX) minX = b.x;
+        if (b.y - 16 < minY) minY = b.y - 16;
+        if (b.x + b.w > maxX) maxX = b.x + b.w;
+        if (b.y + b.h + 16 > maxY) maxY = b.y + b.h + 16;
+      });
+
+      const totalW = Math.max(60, maxX - minX);
+      const totalH = Math.max(60, maxY - minY);
+
+      Array.from(stage.children).forEach(child => {
+        child.style.left = (parseFloat(child.style.left) - minX) + 'px';
+        child.style.top = (parseFloat(child.style.top) - minY) + 'px';
+      });
+
+      stage.style.width = totalW + 'px';
+      stage.style.height = totalH + 'px';
+
+      const scaleX = (vpWidth - 16) / totalW;
+      const scaleY = (vpHeight - 12) / totalH;
+      const scale = Math.min(1.08, scaleX, scaleY);
+      stage.style.transform = `scale(${scale.toFixed(3)})`;
     }
 
     function renderAll() {
@@ -2051,16 +2911,7 @@
         botRow.appendChild(back);
       });
 
-      const board = document.getElementById('boardChain');
-      board.innerHTML = '';
-      if (game.chain.length === 0) {
-        board.innerHTML = `<div class="empty-hint">${t.emptyBoard}</div>`;
-      } else {
-        game.chain.forEach(item => {
-          const orient = item.isDouble ? 'vertical' : 'horizontal';
-          board.appendChild(createTileElement(item.a, item.b, orient));
-        });
-      }
+      renderConnectedBoard();
 
       const handEl = document.getElementById('playerHand');
       handEl.innerHTML = '';
@@ -2095,7 +2946,17 @@
       }
     }
 
-    syncLobbyUI();
+    window.addEventListener('resize', () => {
+      if (document.getElementById('gameView').classList.contains('active')) {
+        renderConnectedBoard();
+      }
+    });
+
+    if (prefs.onboarded) {
+      enterLobby();
+    } else {
+      syncAllUI();
+    }
   </script>
 </body>
 </html>
