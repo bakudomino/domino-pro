@@ -3,1120 +3,2766 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DOMİNOXANA — Onlayn Domino</title>
+  <title>DOMINO PRO — Bakı Klub & Turnir</title>
   <style>
     :root {
-      --bg-dark: #09261b;
-      --bg-table: #0e3a29;
-      --card: #124632;
-      --card-2: #17573e;
-      --gold: #f5b935;
-      --gold-dark: #c98f14;
-      --accent: #22c55e;
+      --bg-dark: #0b0e14;
+      --panel-bg: #151922;
+      --card-bg: #1c222e;
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
       --danger: #ef4444;
-      --text: #f3f7f5;
-      --muted: #9ec0b2;
-      --tile-bg: #f6f1e4;
-      --tile-border: #cfc4ad;
-      --pip: #17201c;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
       -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #134b35 0%, var(--bg-dark) 75%);
-      color: var(--text);
+      background: radial-gradient(circle at top, #1a202c 0%, #090b10 100%);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      overflow-x: hidden;
+      align-items: center;
+      padding: 6px;
     }
 
-    .app {
+    .app-shell {
       width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #0d3626 0%, #082218 100%);
-      position: relative;
+      max-width: 880px;
+      height: 95vh;
+      max-height: 830px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+      position: relative;
     }
 
-    /* Auth Modal */
-    .auth-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 20, 14, 0.94);
-      z-index: 100;
+    .main-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .main-view.active {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
     }
 
-    .auth-box {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border: 1px solid rgba(245, 185, 53, 0.35);
-      border-radius: 20px;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .auth-logo {
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-
-    .auth-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 18px;
-      line-height: 1.4;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg-dark);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      padding: 9px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--gold);
-      color: #161616;
-    }
-
-    .input-group {
-      text-align: left;
-      margin-bottom: 12px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--bg-dark);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .input-group input:focus {
-      border-color: var(--gold);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 13px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-gold {
-      background: linear-gradient(180deg, #ffd05b, var(--gold-dark));
-      color: #151515;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      margin-top: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .btn-green {
-      background: linear-gradient(180deg, #2ed573, #169c4c);
-      color: #fff;
-    }
-
-    /* Top Bar */
-    .topbar {
+    /* ================= LOBBY HEADER ================= */
+    .lobby-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      background: rgba(6, 24, 17, 0.85);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid var(--panel-border);
+      gap: 8px;
     }
 
-    .user-chip {
+    .profile-pill {
       display: flex;
       align-items: center;
       gap: 9px;
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      padding: 5px 12px 5px 7px;
+      border-radius: 14px;
       cursor: pointer;
     }
 
-    .avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1.5px solid var(--gold);
+    .profile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 15px;
-      color: var(--gold);
+      font-size: 19px;
     }
 
-    .user-name {
-      font-size: 14px;
-      font-weight: 800;
+    .profile-meta strong {
+      display: block;
+      font-size: 13px;
+      color: #fff;
     }
 
-    .user-badge {
-      font-size: 11px;
-      color: var(--muted);
+    .profile-meta span {
+      font-size: 10.5px;
+      color: #fbbf24;
+      font-weight: 600;
     }
 
-    .stats-pills {
+    .header-actions {
       display: flex;
-      gap: 7px;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-chip {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 6px 10px;
+      border-radius: 11px;
       font-size: 12px;
       font-weight: 700;
     }
 
-    .pill {
-      background: var(--card);
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Screens */
-    .screen {
+    .tab-content {
       display: none;
       flex: 1;
-      padding: 14px;
       flex-direction: column;
-      gap: 14px;
+      padding: 15px 16px;
+      overflow-y: auto;
+      gap: 13px;
     }
 
-    .screen.active {
+    .tab-content.active {
       display: flex;
     }
 
-    .mode-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .mode-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .mode-select {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .mode-pill {
-      padding: 10px;
-      border-radius: 11px;
-      background: var(--bg-dark);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 13px;
+    .hero-banner {
+      background: linear-gradient(135deg, #1f2636 0%, #141822 100%);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 20px;
+      padding: 16px 14px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(to right, #fff, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .active-setup-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--panel-border);
+      border-radius: 13px;
+      padding: 7px 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .setup-item {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .setup-item strong {
+      color: #fbbf24;
+    }
+
+    .change-link {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .mode-pill.selected {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(245, 185, 53, 0.1);
-    }
-
-    .play-cta {
-      padding: 16px;
-      font-size: 18px;
-      letter-spacing: 0.5px;
+    .home-diff-box {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 15px;
+      padding: 10px 11px;
     }
 
-    .grid-2 {
+    .home-diff-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 7px;
+    }
+
+    .home-diff-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .diff-btn {
+      padding: 9px 3px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .diff-btn.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+    }
+
+    .diff-btn[data-val="hard"].selected {
+      border-color: #f97316;
+      background: rgba(249, 115, 22, 0.2);
+      color: #fdba74;
+    }
+
+    .diff-btn[data-val="insane"].selected {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.24);
+      color: #fca5a5;
+    }
+
+    .diff-desc-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .play-hero-btn {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 22px;
+      border-radius: 15px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legal-footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legal-footer-links span {
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .block-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 9px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
     }
 
-    .mini-tile {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 9px;
+    }
+
+    .choice-card {
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
-      padding: 13px;
-      text-align: center;
+      padding: 12px;
+      text-align: left;
+      color: #fff;
       cursor: pointer;
     }
 
-    .mini-tile strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 3px;
+    .choice-card.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
     }
 
-    .mini-tile span {
-      font-size: 11px;
-      color: var(--muted);
+    .choice-card h4 {
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
     }
 
-    /* Matchmaking & VS */
-    .center-modal {
-      background: var(--card);
-      border: 1px solid rgba(245, 185, 53, 0.35);
-      border-radius: 20px;
-      padding: 22px;
+    .choice-card p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-pill {
+      flex: 1;
+      min-width: 70px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
       text-align: center;
+    }
+
+    .select-pill.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+
+    .preview-stage {
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      min-height: 96px;
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .setting-row {
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .setting-info strong {
+      display: block;
+      font-size: 13.5px;
+      color: #fff;
+    }
+
+    .setting-info span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .toggle-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      min-width: 68px;
+    }
+
+    .toggle-btn.on {
+      background: var(--success);
+      color: #06281e;
+    }
+
+    .lang-group {
+      display: flex;
+      gap: 5px;
+    }
+
+    .lang-chip {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: rgba(0, 0, 0, 0.3);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-chip.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #10131a;
+      border-top: 1px solid var(--panel-border);
+      padding: 5px;
+      gap: 5px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-item span.nav-ico {
+      font-size: 17px;
+    }
+
+    .nav-item.active {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+
+    /* ================= GAMEPLAY VIEW ================= */
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.5);
+      border-bottom: 1px solid var(--panel-border);
+      gap: 6px;
+    }
+
+    .bot-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .avatar-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #252b38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .badge-count {
+      background: #7f1d1d;
+      color: #fecaca;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .diff-tag {
+      background: rgba(251, 191, 36, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .diff-tag.insane {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .scoreboard {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .score-col {
+      text-align: center;
+    }
+
+    .score-col span {
+      display: block;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-col strong {
+      font-size: 16px;
+      color: #34d399;
+    }
+
+    .score-col.bot strong {
+      color: #f87171;
+    }
+
+    .target-pill {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 7px;
+    }
+
+    .hud-controls {
+      display: flex;
+      gap: 5px;
+    }
+
+    .table-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .table-wood {
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 14px),
+                  radial-gradient(circle at center, #5c3a21 0%, #361f10 100%);
+    }
+
+    .table-felt {
+      background: radial-gradient(circle at center, #15603e 0%, #0b3b25 100%);
+    }
+
+    .table-marble {
+      background: radial-gradient(circle at center, #2d333b 0%, #16191e 100%);
+    }
+
+    .table-navy {
+      background: radial-gradient(circle at center, #1e3a5f 0%, #0f1f38 100%);
+    }
+
+    .bot-hand-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      min-height: 28px;
+      z-index: 2;
+    }
+
+    .bot-back-tile {
+      width: 19px;
+      height: 30px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #1f242d, #11141a);
+      border: 1.5px solid #64748b;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .status-banner {
+      align-self: center;
+      background: rgba(15, 17, 21, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fef3c7;
+      padding: 5px 14px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      margin: 3px 0;
+      z-index: 2;
+    }
+
+    .board-viewport {
+      flex: 1;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .board-stage {
+      position: relative;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+    }
+
+    .empty-hint {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .side-choice-bar {
+      display: none;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      z-index: 5;
+    }
+
+    .side-choice-bar.active {
+      display: flex;
+    }
+
+    .side-btn {
+      background: #f59e0b;
+      color: #111;
+      border: 2px solid #fff;
+      padding: 7px 14px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* DOMINO TILES */
+    .tile {
+      border-radius: 6px;
+      display: inline-flex;
+      position: relative;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+      flex-shrink: 0;
+    }
+
+    .player-hand .tile.vertical,
+    .preview-stage .tile.vertical {
+      width: 44px;
+      height: 84px;
+      flex-direction: column;
+    }
+
+    .preview-stage .tile.horizontal {
+      width: 84px;
+      height: 44px;
+      flex-direction: row;
+    }
+
+    .tile.vertical .half {
+      width: 100%;
+      height: 50%;
+    }
+
+    .tile.vertical .divider {
+      width: 80%;
+      height: 2px;
+      margin: 0 auto;
+    }
+
+    .tile.horizontal .half {
+      width: 50%;
+      height: 100%;
+    }
+
+    .tile.horizontal .divider {
+      width: 2px;
+      height: 80%;
       margin: auto 0;
     }
 
-    .vs-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      margin: 18px 0;
+    .board-stage .tile {
+      position: absolute;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
     }
 
-    .vs-player {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .vs-tag {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .countdown {
-      font-size: 38px;
-      font-weight: 900;
-      color: var(--gold);
-      margin: 8px 0;
-    }
-
-    /* Game Table */
-    .game-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .opp-box {
-      text-align: center;
-      background: var(--card);
-      padding: 10px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .board-area {
-      flex: 1;
-      min-height: 230px;
-      background: repeating-linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0.015),
-        rgba(255, 255, 255, 0.015) 10px,
-        transparent 10px,
-        transparent 20px
-      );
-      border: 1px dashed rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      align-content: center;
-      position: relative;
-    }
-
-    .status-bar {
-      background: var(--card-2);
-      border-radius: 12px;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .timer-badge {
-      background: var(--gold);
-      color: #141414;
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-weight: 900;
-    }
-
-    .hand-area {
-      display: flex;
-      gap: 7px;
-      justify-content: center;
-      flex-wrap: wrap;
-      padding: 8px 4px;
-    }
-
-    /* Domino Tile */
-    .domino {
-      width: 42px;
-      height: 78px;
-      background: var(--tile-bg);
-      border: 2px solid var(--tile-border);
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 4px;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #b8ab90;
-      transition: transform 0.15s ease;
-      position: relative;
-    }
-
-    .domino.horizontal {
-      width: 72px;
-      height: 38px;
+    .board-stage .tile.horizontal {
+      width: 52px;
+      height: 26px;
       flex-direction: row;
-      padding: 3px;
-      box-shadow: 0 3px 0 #b8ab90;
     }
 
-    .domino.playable {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(245, 185, 53, 0.45), 0 4px 0 #b8ab90;
+    .board-stage .tile.vertical {
+      width: 26px;
+      height: 52px;
+      flex-direction: column;
     }
 
-    .domino:hover {
-      transform: translateY(-4px);
+    .board-stage .tile.end-glow {
+      box-shadow: 0 0 0 2px #fbbf24, 0 3px 10px rgba(245, 158, 11, 0.55);
+      z-index: 3;
     }
+
+    .end-badge {
+      position: absolute;
+      background: #f59e0b;
+      color: #111;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 5px;
+      pointer-events: none;
+      z-index: 6;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.4px;
+    }
+
+    .tile-ivory {
+      background-color: #fdfbf7 !important;
+      border: 1.5px solid #94a3b8 !important;
+    }
+    .tile-ivory .divider { background-color: #64748b; }
+    .tile-ivory .pip { background-color: #0f172a; }
+
+    .tile-obsidian {
+      background-color: #18181b !important;
+      border: 1.5px solid #fbbf24 !important;
+    }
+    .tile-obsidian .divider { background-color: #fbbf24; }
+    .tile-obsidian .pip { background-color: #f8fafc; }
+
+    .tile-gold {
+      background-color: #fef08a !important;
+      border: 1.5px solid #92400e !important;
+    }
+    .tile-gold .divider { background-color: #92400e; }
+    .tile-gold .pip { background-color: #451a03; }
+
+    .tile-emerald {
+      background-color: #065f46 !important;
+      border: 1.5px solid #6ee7b7 !important;
+    }
+    .tile-emerald .divider { background-color: #6ee7b7; }
+    .tile-emerald .pip { background-color: #ffffff; }
 
     .half {
-      flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      align-items: center;
-      justify-items: center;
-    }
-
-    .domino:not(.horizontal) .half:first-child {
-      border-bottom: 1.5px solid #b5a78c;
-      padding-bottom: 2px;
-    }
-
-    .domino.horizontal .half:first-child {
-      border-right: 1.5px solid #b5a78c;
-      padding-right: 2px;
+      padding: 3px;
+      place-items: center;
     }
 
     .pip {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--pip);
     }
 
-    /* Leaderboard & Profile */
-    .lb-row {
+    .board-stage .half {
+      padding: 2.5px;
+    }
+
+    .board-stage .pip {
+      width: 4.3px;
+      height: 4.3px;
+    }
+
+    /* PLAYER DOCK */
+    .player-dock {
+      background: #10131a;
+      border-top: 1px solid var(--panel-border);
+      padding: 8px 12px 12px;
+      z-index: 4;
+    }
+
+    .dock-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--card);
-      padding: 11px 13px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      font-size: 13px;
+      margin-bottom: 7px;
+      gap: 8px;
     }
 
-    .lb-rank {
-      font-weight: 900;
-      color: var(--gold);
-      width: 26px;
-    }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #061811;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 8px 6px;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 12px;
+    .bazar-btn {
+      background: #232936;
+      color: #f8fafc;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bazar-btn.highlight {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fbbf24;
+    }
+
+    .bazar-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .bazar-count {
+      background: #0b0e14;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #fbbf24;
+    }
+
+    .mode-tag {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .player-hand {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 86px;
+    }
+
+    .player-hand .tile {
+      cursor: pointer;
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+
+    .player-hand .tile.playable {
+      box-shadow: 0 0 0 2.5px #fbbf24, 0 7px 16px rgba(245, 158, 11, 0.45);
+      transform: translateY(-5px);
+    }
+
+    .player-hand .tile.selected-tile {
+      box-shadow: 0 0 0 3px #10b981, 0 9px 20px rgba(16, 185, 129, 0.55);
+      transform: translateY(-9px);
+    }
+
+    .player-hand .tile.dimmed {
+      opacity: 0.55;
+    }
+
+    /* MODALS & PROFILE FORM */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1a202c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h2 {
+      font-size: 19px;
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+
+    .modal-box .legal-body {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0f131a;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+
+    .avatar-picker {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .av-opt {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: #252c3a;
+      font-size: 20px;
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: var(--gold);
+    .av-opt.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.22);
     }
 
-    .msg-note {
+    .auth-err {
+      color: #f87171;
       font-size: 12px;
-      color: #fca5a5;
-      min-height: 16px;
-      margin-top: 6px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: none;
+      text-align: center;
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .modal-btn-secondary {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
-<div class="app">
-  <!-- İlk Giriş: Hesab Yarat / Daxil Ol / Qonaq -->
-  <div class="auth-overlay" id="authOverlay">
-    <div class="auth-box">
-      <div class="auth-logo">DOMİNOXANA</div>
-      <div class="auth-sub">
-        Hesab yaradaraq reytinqini və statikanı başqa cihazlarda da saxla və ya dərhal qonaq kimi oyuna başla.
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" id="tabRegister" onclick="switchAuthTab('register')">Hesab Yarat</button>
-        <button class="tab-btn" id="tabLogin" onclick="switchAuthTab('login')">Daxil Ol</button>
-      </div>
-
-      <div id="authForm">
-        <div class="input-group" id="nameGroup">
-          <label>İstifadəçi adı</label>
-          <input type="text" id="authUsername" placeholder="məs: Murad_Baku" maxlength="18" />
+  <div class="app-shell">
+    <!-- ================= LOBBY VIEW ================= -->
+    <div id="lobbyView" class="main-view active">
+      <div class="lobby-header">
+        <div class="profile-pill" onclick="openProfileModal()">
+          <div class="profile-avatar" id="hdrAvatar">😎</div>
+          <div class="profile-meta">
+            <strong id="hdrName">Qonaq</strong>
+            <span id="hdrRank">Profili yarat / dəyiş</span>
+          </div>
         </div>
-        <div class="input-group">
-          <label>E-poçt və ya telefon</label>
-          <input type="text" id="authContact" placeholder="murad@mail.com" />
-        </div>
-        <div class="input-group">
-          <label>Şifrə</label>
-          <input type="password" id="authPassword" placeholder="Minimum 4 simvol" />
-        </div>
-        <button class="btn btn-gold" id="authSubmitBtn" onclick="handleAuthSubmit()">Hesab Yarat və Başla</button>
-        <div class="msg-note" id="authError"></div>
-      </div>
 
-      <button class="btn btn-ghost" onclick="loginAsGuest()">Hesabsız Davam Et (Qonaq)</button>
-    </div>
-  </div>
-
-  <!-- Üst Panel -->
-  <div class="topbar">
-    <div class="user-chip" onclick="openScreen('profileScreen')">
-      <div class="avatar" id="topAvatar">Q</div>
-      <div>
-        <div class="user-name" id="topName">Qonaq</div>
-        <div class="user-badge" id="topStatus">Qonaq rejimi</div>
-      </div>
-    </div>
-    <div class="stats-pills">
-      <div class="pill">★ <span id="topRating">1000</span></div>
-      <div class="pill">♥ <span id="topHearts">5</span></div>
-    </div>
-  </div>
-
-  <!-- Əsas Lobbi -->
-  <div class="screen active" id="homeScreen">
-    <div class="mode-card">
-      <div class="mode-header">
-        <strong>Oyun Rejimi Seç</strong>
-        <span style="font-size:12px; color:var(--gold);" id="selectedModeLabel">101 • 1×1</span>
-      </div>
-      <div class="mode-select">
-        <div class="mode-pill selected" data-mode="101" onclick="selectMode('101', this)">101 Klassik</div>
-        <div class="mode-pill" data-mode="Telefon" onclick="selectMode('Telefon', this)">Telefon (5-ə bölünən)</div>
-      </div>
-      <button class="btn btn-gold play-cta" onclick="startMatchmaking()">OYNA (Onlayn)</button>
-    </div>
-
-    <div class="grid-2">
-      <div class="mini-tile" onclick="openScreen('leaderboardScreen')">
-        <strong>Liderlər Cədvəli</strong>
-        <span>Reytinq üzrə TOP oyunçular</span>
-      </div>
-      <div class="mini-tile" onclick="openScreen('profileScreen')">
-        <strong>Hesab və Cihazlar</strong>
-        <span>Hesaba bağla / Çıxış et</span>
-      </div>
-    </div>
-
-    <div class="mode-card">
-      <strong style="display:block; margin-bottom:6px;">Onlayn və Hesab Arxitekturası</strong>
-      <p style="font-size:12px; color:var(--muted); line-height:1.5;">
-        Hazırkı mərhələdə lokal yaddaşla test işləyir. Növbəti addımda <strong>Firebase / Supabase</strong> qoşaraq bütün hesabları, reytinqləri və canlı otaqları serverdə saxlayacağıq ki, istənilən başqa telefondan daxil olmaq mümkün olsun.
-      </p>
-    </div>
-  </div>
-
-  <!-- Rəqib Axtarışı və VS Ekranı -->
-  <div class="screen" id="matchScreen">
-    <div class="center-modal" id="searchingBox">
-      <h3 style="color:var(--gold); margin-bottom:8px;">Rəqib axtarılır...</h3>
-      <p style="font-size:13px; color:var(--muted);">Rejim: <strong id="mmModeText">101</strong> • 1×1</p>
-      <div class="countdown" id="searchTimer">0s</div>
-      <button class="btn btn-ghost" onclick="cancelMatchmaking()">Ləğv et</button>
-    </div>
-
-    <div class="center-modal" id="vsBox" style="display:none;">
-      <div style="font-size:12px; color:var(--muted);">RƏQİB TAPILDI</div>
-      <div class="vs-row">
-        <div class="vs-player">
-          <div class="avatar" id="vsMyAvatar">M</div>
-          <strong id="vsMyName">Sən</strong>
-          <span style="font-size:12px; color:var(--gold);" id="vsMyRating">1000</span>
-        </div>
-        <div class="vs-tag">VS</div>
-        <div class="vs-player">
-          <div class="avatar" id="vsOppAvatar">R</div>
-          <strong id="vsOppName">Rəqib</strong>
-          <span style="font-size:12px; color:var(--gold);" id="vsOppRating">1040</span>
+        <div class="header-actions">
+          <div class="stat-chip" id="hdrWinsChip">🏆 0</div>
+          <button class="circle-btn" onclick="openLegalModal('rules')" title="Qaydalar">📖</button>
+          <button class="circle-btn" onclick="switchTab('settings')" title="Parametrlər">⚙️</button>
         </div>
       </div>
-      <div style="font-size:12px; color:var(--muted);">Oyun başlayır:</div>
-      <div class="countdown" id="vsCountdown">3</div>
+
+      <!-- TAB 1: HOME -->
+      <div id="tab-home" class="tab-content active">
+        <div class="hero-banner">
+          <div class="hero-title">DOMINO PRO</div>
+
+          <div class="active-setup-card">
+            <div class="setup-item"><span id="lblCurMode">Rejim:</span> <strong id="sumMode">Klassik 101</strong></div>
+            <div class="setup-item">•</div>
+            <div class="setup-item"><span id="lblCurTarget">Hədəf:</span> <strong id="sumTarget">101</strong></div>
+            <button class="change-link" onclick="switchTab('modes')" id="btnQuickChange">Dəyiş</button>
+          </div>
+
+          <div class="home-diff-box">
+            <div class="home-diff-label" id="lblHomeDiffTitle">Rəqib (Bot) Çətinlik Səviyyəsi</div>
+            <div class="home-diff-grid" id="homeDiffGrid">
+              <button class="diff-btn" data-val="easy" onclick="setPref('difficulty', 'easy')" id="hdEasy">1. Asan</button>
+              <button class="diff-btn selected" data-val="medium" onclick="setPref('difficulty', 'medium')" id="hdMed">2. Orta</button>
+              <button class="diff-btn" data-val="hard" onclick="setPref('difficulty', 'hard')" id="hdHard">3. Çətin</button>
+              <button class="diff-btn" data-val="insane" onclick="setPref('difficulty', 'insane')" id="hdInsane">4. Çox çətin</button>
+            </div>
+            <div class="diff-desc-text" id="homeDiffDesc">Standart klub səviyyəsi — böyük daşları vaxtında oynayır.</div>
+          </div>
+
+          <button class="play-hero-btn" onclick="startNewMatch()" id="btnPlayHero">▶ OYUNA BAŞLA</button>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <strong id="stPlayed">0</strong>
+            <span id="lblStPlayed">Oynanılan</span>
+          </div>
+          <div class="stat-box">
+            <strong id="stWins" style="color:#34d399;">0</strong>
+            <span id="lblStWins">Qələbə</span>
+          </div>
+          <div class="stat-box">
+            <strong id="stRate" style="color:#fbbf24;">0%</strong>
+            <span id="lblStRate">Uğur faizi</span>
+          </div>
+        </div>
+
+        <div class="legal-footer-links">
+          <span onclick="openProfileModal()" id="ftrProfile">Profil / Qeydiyyat</span>
+          <span onclick="openLegalModal('terms')" id="ftrTerms">İstifadə Şərtləri</span>
+          <span onclick="openLegalModal('privacy')" id="ftrPrivacy">Məxfilik Siyasəti</span>
+          <span onclick="openLegalModal('rules')" id="ftrRules">Oyun Qaydaları</span>
+        </div>
+      </div>
+
+      <!-- TAB 2: MODES -->
+      <div id="tab-modes" class="tab-content">
+        <div>
+          <div class="block-title" id="lblModeHead">1. Oyun Növü</div>
+          <div class="grid-3" id="modeCards">
+            <button class="choice-card selected" data-val="101" onclick="setPref('mode', '101')">
+              <h4><span id="m101T">Klassik 101</span> <span>🎯</span></h4>
+              <p id="m101D">Bazardan daş çəkməli klassik qayda.</p>
+            </button>
+            <button class="choice-card" data-val="five" onclick="setPref('mode', 'five')">
+              <h4><span id="mFiveT">Telefon (Beşlik)</span> <span>5️⃣</span></h4>
+              <p id="mFiveD">Açıq ucların cəmi 5-ə bölündükdə dərhal xal yazılır.</p>
+            </button>
+            <button class="choice-card" data-val="block" onclick="setPref('mode', 'block')">
+              <h4><span id="mBlockT">Blok (Bağlı)</span> <span>🔒</span></h4>
+              <p id="mBlockD">Bazar yoxdur. Oyun bağlananda az xalı olan qazanır.</p>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="block-title" id="lblTargetHead">2. Hədəf Xalı</div>
+          <div class="pill-row" id="targetPills">
+            <button class="select-pill selected" data-val="101" onclick="setPref('targetScore', 101)">101</button>
+            <button class="select-pill" data-val="150" onclick="setPref('targetScore', 150)">150</button>
+            <button class="select-pill" data-val="250" onclick="setPref('targetScore', 250)">250</button>
+            <button class="select-pill" data-val="365" onclick="setPref('targetScore', 365)">365</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: APPEARANCE -->
+      <div id="tab-style" class="tab-content">
+        <div>
+          <div class="block-title" id="lblPreviewHead">Canlı Önizləmə</div>
+          <div id="previewStage" class="preview-stage table-wood"></div>
+        </div>
+
+        <div>
+          <div class="block-title" id="lblTilesHead">Daşların Növü</div>
+          <div class="grid-4" id="tileCards">
+            <button class="choice-card selected" data-val="ivory" onclick="setPref('tileTheme', 'ivory')">
+              <h4><span><span class="swatch-dot" style="background:#fdfbf7;"></span><span id="tIvory">Fil Sümüyü</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="obsidian" onclick="setPref('tileTheme', 'obsidian')">
+              <h4><span><span class="swatch-dot" style="background:#18181b; border-color:#fbbf24;"></span><span id="tObsidian">Qara Obsidiyan</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="gold" onclick="setPref('tileTheme', 'gold')">
+              <h4><span><span class="swatch-dot" style="background:#fef08a;"></span><span id="tGold">Qızılı Turnir</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="emerald" onclick="setPref('tileTheme', 'emerald')">
+              <h4><span><span class="swatch-dot" style="background:#065f46;"></span><span id="tEmerald">Zümrüd Klub</span></span></h4>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="block-title" id="lblTablesHead">Masanın Növü</div>
+          <div class="grid-4" id="tableCards">
+            <button class="choice-card selected" data-val="wood" onclick="setPref('tableTheme', 'wood')">
+              <h4><span><span class="swatch-dot" style="background:#5c3a21;"></span><span id="tbWood">Çayxana</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="felt" onclick="setPref('tableTheme', 'felt')">
+              <h4><span><span class="swatch-dot" style="background:#15603e;"></span><span id="tbFelt">Yaşıl Mahud</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="marble" onclick="setPref('tableTheme', 'marble')">
+              <h4><span><span class="swatch-dot" style="background:#2d333b;"></span><span id="tbMarble">Qara Mərmər</span></span></h4>
+            </button>
+            <button class="choice-card" data-val="navy" onclick="setPref('tableTheme', 'navy')">
+              <h4><span><span class="swatch-dot" style="background:#1e3a5f;"></span><span id="tbNavy">Göy Turnir</span></span></h4>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SETTINGS -->
+      <div id="tab-settings" class="tab-content">
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setProfileTitle">Oyunçu Profili / Qeydiyyat</strong>
+            <span id="setProfileDesc">Adı, avatarı və əlaqə məlumatını daxil et</span>
+          </div>
+          <button class="toggle-btn on" style="background:#f59e0b; color:#111;" onclick="openProfileModal()" id="btnOpenProfile">Profil</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setLangTitle">Dil Seçimi</strong>
+            <span id="setLangDesc">İnterfeys və qaydaların dili</span>
+          </div>
+          <div class="lang-group">
+            <button class="lang-chip active" data-lang="az" onclick="setPref('lang', 'az')">AZ</button>
+            <button class="lang-chip" data-lang="tr" onclick="setPref('lang', 'tr')">TR</button>
+            <button class="lang-chip" data-lang="ru" onclick="setPref('lang', 'ru')">RU</button>
+            <button class="lang-chip" data-lang="en" onclick="setPref('lang', 'en')">EN</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setSoundTitle">Səs Effektləri</strong>
+            <span id="setSoundDesc">Daşların masaya dəymə və xal səsləri</span>
+          </div>
+          <button class="toggle-btn on" id="tglSound" onclick="togglePref('sound')">AÇIQ</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setHintsTitle">Gediş İpucları</strong>
+            <span id="setHintsDesc">Oynanıla bilən daşları sarı işıqla göstər</span>
+          </div>
+          <button class="toggle-btn on" id="tglHints" onclick="togglePref('hints')">AÇIQ</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setSpeedTitle">Sürətli Oyun Rejimi</strong>
+            <span id="setSpeedDesc">Rəqibin gediş gözləmə vaxtını qısalt</span>
+          </div>
+          <button class="toggle-btn" id="tglSpeed" onclick="togglePref('fastMode')">BAĞLI</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setLegalTitle">Şərtlər və Siyasət</strong>
+            <span id="setLegalDesc">İstifadə qaydaları və məxfilik sənədləri</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="toggle-btn on" style="background:#334155; color:#fff;" onclick="openLegalModal('terms')" id="btnSetTerms">Şərtlər</button>
+            <button class="toggle-btn on" style="background:#334155; color:#fff;" onclick="openLegalModal('privacy')" id="btnSetPrivacy">Siyasət</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <strong id="setResetTitle">Statistikanı Sıfırla</strong>
+            <span id="setResetDesc">Oyun və qələbə sayğacını sıfırla</span>
+          </div>
+          <button class="toggle-btn" style="background:#7f1d1d; color:#fecaca;" onclick="resetStatsOnly()" id="btnResetStats">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAV -->
+      <div class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+          <span class="nav-ico">🏠</span>
+          <span id="navHomeTxt">Əsas</span>
+        </button>
+        <button class="nav-item" id="nav-modes" onclick="switchTab('modes')">
+          <span class="nav-ico">🎯</span>
+          <span id="navModesTxt">Rejimlər</span>
+        </button>
+        <button class="nav-item" id="nav-style" onclick="switchTab('style')">
+          <span class="nav-ico">🎨</span>
+          <span id="navStyleTxt">Görünüş</span>
+        </button>
+        <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+          <span class="nav-ico">⚙️</span>
+          <span id="navSetTxt">Parametrlər</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= GAMEPLAY VIEW ================= -->
+    <div id="gameView" class="main-view">
+      <div class="hud-bar">
+        <div class="bot-info">
+          <div class="avatar-box">🤖</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+              <strong id="lblOpponent" style="font-size:13px;">Rəqib</strong>
+              <span class="badge-count" id="botCountBadge">7 daş</span>
+              <span class="diff-tag" id="inGameDiffTag">2. Orta</span>
+            </div>
+            <div id="turnIndicator" style="font-size:11px; color:#34d399; font-weight:700;">Sizin növbənizdir</div>
+          </div>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score-col">
+            <span id="lblYou">SİZ</span>
+            <strong id="playerScoreEl">0</strong>
+          </div>
+          <div class="target-pill" id="targetScoreEl">101</div>
+          <div class="score-col bot">
+            <span>BOT</span>
+            <strong id="botScoreEl">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button class="circle-btn" id="btnInGameSound" onclick="togglePref('sound')">🔊</button>
+          <button class="circle-btn" onclick="openLegalModal('rules')">📖</button>
+          <button class="circle-btn" onclick="exitToLobby()">🏠</button>
+        </div>
+      </div>
+
+      <div id="tableArea" class="table-area table-wood">
+        <div id="botHandRow" class="bot-hand-row"></div>
+        <div id="statusBanner" class="status-banner">Oyun başladı! İlk gediş sizindir.</div>
+
+        <div id="sideChoiceBar" class="side-choice-bar">
+          <button class="side-btn" id="btnPlaceLeft" onclick="confirmSide('left')">⬅ Sol tərəfə</button>
+          <button class="side-btn" id="btnPlaceRight" onclick="confirmSide('right')">Sağ tərəfə ➡</button>
+        </div>
+
+        <div id="boardViewport" class="board-viewport">
+          <div id="boardStage" class="board-stage"></div>
+        </div>
+      </div>
+
+      <div class="player-dock">
+        <div class="dock-header">
+          <button id="bazarBtn" class="bazar-btn" onclick="drawFromBazar()">
+            <span>🧱 <span id="lblBazar">Bazar</span></span>
+            <span class="bazar-count" id="bazarCountEl">14</span>
+          </button>
+          <div class="mode-tag" id="activeModeTag">Klassik 101</div>
+        </div>
+        <div id="playerHand" class="player-hand"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Oyun Masası -->
-  <div class="screen" id="gameScreen">
-    <div class="game-top">
-      <span>Sən: <strong id="myScore">0</strong></span>
-      <span id="gameModeBadge">101</span>
-      <span>Rəqib: <strong id="oppScore">0</strong></span>
-    </div>
+  <!-- PROFILE / REGISTRATION MODAL -->
+  <div id="profileModal" class="modal-overlay" onclick="closeBackdrop(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="profModalTitle">Oyunçu Profili</h2>
 
-    <div class="opp-box">
-      <div style="font-size:13px; font-weight:800;" id="tableOppName">Rəqib</div>
-      <div style="font-size:12px; color:var(--muted);">Rəqibin daşları: <strong id="oppTileCount">7</strong></div>
-    </div>
+      <div class="avatar-picker" id="profAvatarPicker">
+        <button class="av-opt selected" onclick="pickProfAvatar('😎', this)">😎</button>
+        <button class="av-opt" onclick="pickProfAvatar('🧔🏻', this)">🧔🏻</button>
+        <button class="av-opt" onclick="pickProfAvatar('👑', this)">👑</button>
+        <button class="av-opt" onclick="pickProfAvatar('🦁', this)">🦁</button>
+        <button class="av-opt" onclick="pickProfAvatar('⚡', this)">⚡</button>
+        <button class="av-opt" onclick="pickProfAvatar('🎯', this)">🎯</button>
+      </div>
 
-    <div class="board-area" id="boardArea">
-      <div id="emptyBoardHint" style="font-size:13px; color:var(--muted);">Daşlar qarışdırılır...</div>
-    </div>
+      <div class="form-group">
+        <label id="lblProfName">İstifadəçi adı *</label>
+        <input type="text" id="profNameInput" class="form-input" maxlength="16" placeholder="Məsələn: Bakılı_Usta" />
+      </div>
 
-    <div class="status-bar">
-      <span id="turnText">Növbə hazırlanır...</span>
-      <span class="timer-badge" id="turnTimer">25 san</span>
-    </div>
+      <div class="form-group">
+        <label id="lblProfContact">E-poçt və ya Telefon (istəyə bağlı)</label>
+        <input type="text" id="profContactInput" class="form-input" placeholder="mail@example.com / +994..." />
+      </div>
 
-    <div class="hand-area" id="playerHand"></div>
+      <div class="auth-err" id="profErrMsg"></div>
 
-    <div class="grid-2">
-      <button class="btn btn-ghost" style="margin-top:0; padding:10px; font-size:13px;" onclick="drawOrPass()">Daş götür / Pas</button>
-      <button class="btn btn-ghost" style="margin-top:0; padding:10px; font-size:13px;" onclick="leaveGame()">Masadan çıx</button>
-    </div>
-  </div>
-
-  <!-- Liderlər Cədvəli -->
-  <div class="screen" id="leaderboardScreen">
-    <h3 style="color:var(--gold);">Liderlər Cədvəli</h3>
-    <div id="lbList"></div>
-  </div>
-
-  <!-- Profil və Hesab -->
-  <div class="screen" id="profileScreen">
-    <div class="mode-card">
-      <h3 style="color:var(--gold); margin-bottom:10px;">Hesab Məlumatları</h3>
-      <p style="font-size:13px; margin-bottom:6px;">Ad: <strong id="profName">-</strong></p>
-      <p style="font-size:13px; margin-bottom:6px;">Status: <strong id="profType">-</strong></p>
-      <p style="font-size:13px; margin-bottom:6px;">Reytinq: <strong id="profRating">1000</strong></p>
-      <p style="font-size:13px; margin-bottom:14px;">Oyun / Qələbə: <strong id="profRecord">0 / 0</strong></p>
-      <button class="btn btn-gold" onclick="showAuthModal()">Hesab Yarat / Başqa Hesaba Gir</button>
+      <button class="modal-btn" onclick="saveProfileModal()" id="btnSaveProfile">Yadda Saxla</button>
+      <button class="modal-btn-secondary" onclick="closeAllModals()" id="btnCancelProfile">Bağla</button>
     </div>
   </div>
 
-  <!-- Alt Menyu -->
-  <div class="bottom-nav">
-    <button class="nav-btn active" id="navHome" onclick="openScreen('homeScreen')">OYNA</button>
-    <button class="nav-btn" id="navLb" onclick="openScreen('leaderboardScreen')">LİDERLƏR</button>
-    <button class="nav-btn" id="navProf" onclick="openScreen('profileScreen')">HESAB</button>
+  <!-- LEGAL / RULES MODAL -->
+  <div id="legalModal" class="modal-overlay" onclick="closeBackdrop(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="legalModalTitle">İstifadə Şərtləri</h2>
+      <div class="legal-body" id="legalModalBody"></div>
+      <button class="modal-btn" onclick="closeAllModals()" id="btnCloseLegal">Başa düşdüm</button>
+    </div>
   </div>
-</div>
 
-<script>
-  const PIP_LAYOUTS = {
-    0: [],
-    1: [4],
-    2: [0, 8],
-    3: [0, 4, 8],
-    4: [0, 2, 6, 8],
-    5: [0, 2, 4, 6, 8],
-    6: [0, 2, 3, 5, 6, 8]
-  };
+  <!-- RESULT MODAL -->
+  <div id="resultModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2 id="resTitle">Raund Bitdi!</h2>
+      <div class="legal-body" id="resDesc" style="text-align:center;"></div>
+      <button class="modal-btn" id="resNextBtn" onclick="nextRoundOrMenu()">Növbəti Raund</button>
+    </div>
+  </div>
 
-  let authMode = 'register';
-  let selectedMode = '101';
-  let currentUser = null;
-
-  // Game state
-  let board = [];
-  let leftEnd = null;
-  let rightEnd = null;
-  let playerHand = [];
-  let oppHand = [];
-  let boneyard = [];
-  let isPlayerTurn = true;
-  let turnSeconds = 25;
-  let turnInterval = null;
-  let mmInterval = null;
-  let vsInterval = null;
-
-  function loadAccounts() {
-    return JSON.parse(localStorage.getItem('dominoxana_accounts') || '[]');
-  }
-
-  function saveAccounts(list) {
-    localStorage.setItem('dominoxana_accounts', JSON.stringify(list));
-  }
-
-  function saveCurrentUser() {
-    if (!currentUser) return;
-    localStorage.setItem('dominoxana_session', JSON.stringify(currentUser));
-    if (!currentUser.isGuest) {
-      const accounts = loadAccounts();
-      const idx = accounts.findIndex(a => a.id === currentUser.id);
-      if (idx >= 0) accounts[idx] = currentUser;
-      else accounts.push(currentUser);
-      saveAccounts(accounts);
-    }
-    renderUserUI();
-    renderLeaderboard();
-  }
-
-  function switchAuthTab(mode) {
-    authMode = mode;
-    document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
-    document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-    document.getElementById('nameGroup').style.display = mode === 'register' ? 'block' : 'none';
-    document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'Hesab Yarat və Başla' : 'Daxil Ol';
-    document.getElementById('authError').textContent = '';
-  }
-
-  function handleAuthSubmit() {
-    const username = document.getElementById('authUsername').value.trim();
-    const contact = document.getElementById('authContact').value.trim().toLowerCase();
-    const password = document.getElementById('authPassword').value.trim();
-    const errEl = document.getElementById('authError');
-    const accounts = loadAccounts();
-
-    if (!contact || password.length < 4) {
-      errEl.textContent = 'E-poçt/telefon və ən azı 4 simvollu şifrə daxil edin.';
-      return;
-    }
-
-    if (authMode === 'register') {
-      if (!username) {
-        errEl.textContent = 'İstifadəçi adını daxil edin.';
-        return;
+  <script>
+    const I18N = {
+      az: {
+        profModalTitle: "Oyunçu Profili",
+        lblProfName: "İstifadəçi adı *",
+        lblProfContact: "E-poçt və ya Telefon (istəyə bağlı)",
+        errProfName: "Zəhmət olmasa istifadəçi adı daxil edin.",
+        btnSaveProfile: "Yadda Saxla",
+        btnCancelProfile: "Bağla",
+        guestName: "Qonaq",
+        guestRank: "Profili yarat / dəyiş",
+        regRank: "Klub Oyunçusu",
+        curMode: "Rejim:", curTarget: "Hədəf:", change: "Dəyiş",
+        homeDiffTitle: "Rəqib (Bot) Çətinlik Səviyyəsi",
+        dEasy: "1. Asan", dMed: "2. Orta", dHard: "3. Çətin", dInsane: "4. Çox çətin",
+        dEasyDesc: "Zəif rəqib — ağır daşları əlində saxlayır və xallı uclar açır.",
+        dMedDesc: "Standart klub səviyyəsi — böyük daşları vaxtında oynayır.",
+        dHardDesc: "Güclü oyunçu — sayları izləyir və üstün uclara nəzarət edir.",
+        dInsaneDesc: "Maksimum güc — bütün 28 daşı sayır, 3 gediş irəlini hesablayır və sizi bağlayır!",
+        playHero: "▶ OYUNA BAŞLA",
+        stPlayed: "Oynanılan", stWins: "Qələbə", stRate: "Uğur faizi",
+        ftrProfile: "Profil / Qeydiyyat", ftrTerms: "İstifadə Şərtləri", ftrPrivacy: "Məxfilik Siyasəti", ftrRules: "Oyun Qaydaları",
+        navHome: "Əsas", navModes: "Rejimlər", navStyle: "Görünüş", navSet: "Parametrlər",
+        modeHead: "1. Oyun Növü", targetHead: "2. Hədəf Xalı",
+        m101T: "Klassik 101", m101D: "Bazardan daş çəkməli klassik qayda.",
+        mFiveT: "Telefon (Beşlik)", mFiveD: "Açıq ucların cəmi 5-ə bölündükdə dərhal xal yazılır.",
+        mBlockT: "Blok (Bağlı)", mBlockD: "Bazar yoxdur. Oyun bağlananda az xalı olan qazanır.",
+        previewHead: "Canlı Önizləmə", tilesHead: "Daşların Növü", tablesHead: "Masanın Növü",
+        tIvory: "Fil Sümüyü", tObsidian: "Qara Obsidiyan", tGold: "Qızılı Turnir", tEmerald: "Zümrüd Klub",
+        tbWood: "Çayxana", tbFelt: "Yaşıl Mahud", tbMarble: "Qara Mərmər", tbNavy: "Göy Turnir",
+        setProfileTitle: "Oyunçu Profili / Qeydiyyat", setProfileDesc: "Adı, avatarı və əlaqə məlumatını daxil et",
+        btnOpenProfile: "Profil",
+        setLangTitle: "Dil Seçimi", setLangDesc: "İnterfeys və qaydaların dili",
+        setSoundTitle: "Səs Effektləri", setSoundDesc: "Daşların masaya dəymə və xal səsləri",
+        setHintsTitle: "Gediş İpucları", setHintsDesc: "Oynanıla bilən daşları sarı işıqla göstər",
+        setSpeedTitle: "Sürətli Oyun Rejimi", setSpeedDesc: "Rəqibin gediş gözləmə vaxtını qısalt",
+        setLegalTitle: "Şərtlər və Siyasət", setLegalDesc: "İstifadə qaydaları və məxfilik sənədləri",
+        btnSetTerms: "Şərtlər", btnSetPrivacy: "Siyasət",
+        setResetTitle: "Statistikanı Sıfırla", setResetDesc: "Oyun və qələbə sayğacını sıfırla",
+        btnReset: "Sıfırla", on: "AÇIQ", off: "BAĞLI",
+        opponent: "Rəqib", stones: "daş", you: "SİZ",
+        leftTag: "SOL", rightTag: "SAĞ",
+        yourTurn: "Sizin növbənizdir", botTurn: "Rəqib hesablayır...",
+        startMsg: "Oyun başladı! İlk gediş sizindir.",
+        placeLeft: "⬅ Sol tərəfə", placeRight: "Sağ tərəfə ➡",
+        bazar: "Bazar", pass: "Pas keç",
+        drewBazar: "Bazardan 1 daş götürdünüz.",
+        botDrew: "Rəqib Bazardan daş götürdü.",
+        botPassed: "Rəqibin gedişi yoxdur — Pas keçdi.",
+        youPassed: "Gedişiniz yoxdur — Pas keçdiniz.",
+        fiveBonus: "+{pts} Beşlik xalı qazanıldı!",
+        emptyBoard: "İlk daşı masaya qoyun",
+        close: "Başa düşdüm",
+        roundWin: "Raundu Siz Qazandınız!", roundLose: "Raundu Rəqib Qazandı!",
+        fishTie: "Balıq! Xallar bərabərdir.",
+        matchWin: "🏆 TƏBRİKLƏR! Matçın Qalibi Oldunuz!", matchLose: "Matçı Rəqib Qazandı!",
+        nextRound: "Növbəti Raund ▶", newMatch: "Yeni Oyun ↻",
+        ptsAdded: "Qazanılan xal: +{pts}",
+        termsTitle: "İstifadə Şərtləri (Terms of Service)",
+        termsBody: "1. Ümumi Müddəalar: DOMINO PRO platforması istifadəçilərə əyləncə və zəka idmanı məqsədilə pulsuz onlayn/lokal domino oyunu təqdim edir.\n\n2. Qumar və Pul Mərclərinin Qadağası: Bu tətbiqdə real pul ilə mərc, qumar və ya maddi uduş sistemi yoxdur. Bütün xallar (101, 150, 250, 365) yalnız virtual turnir göstəricisidir.\n\n3. Ədalətli Oyun: Daşların paylanması təsadüfi riyazi qarışdırma (Fisher-Yates) alqoritmi ilə tam şəffaf şəkildə həyata keçirilir.",
+        privacyTitle: "Məxfilik Siyasəti (Privacy Policy)",
+        privacyBody: "1. Məlumatların Toplanması: Daxil etdiyiniz profil adı, seçilmiş dizayn parametrləri və oyun statistikası yalnız sizin öz cihazınızın yaddaşında (LocalStorage) saxlanılır.\n\n2. Məlumatların Paylaşılmaması: Şəxsi məlumatlarınız üçüncü tərəflərə satılmır və kənar serverlərdə emal olunmur.",
+        rulesTitle: "Domino Oyun Qaydaları",
+        rulesBody: "• Standart Düzülüş: Eyni xallı tərəflər uc-uca birləşir, qoşa daşlar zəncirə eninə (perpendikulyar) qoyulur.\n• Klassik 101: Uyğun daş yoxdursa Bazardan daş çəkilir. Əlini ilk bitirən oyunçu rəqibin əlində qalan daşların xal cəmini qazanır.\n• Telefon (Beşlik): Masanın iki açıq ucundakı xalların cəmi 5-ə bölünərsə (5, 10, 15, 20), həmin xal dərhal hesabınıza yazılır.\n• Blok (Bağlı): Bazar yoxdur. Hər iki tərəf pas keçərsə (Balıq), əlində daha az xal qalan oyunçu fərqi qazanır."
+      },
+      tr: {
+        profModalTitle: "Oyuncu Profili",
+        lblProfName: "Kullanıcı adı *",
+        lblProfContact: "E-posta veya Telefon (isteğe bağlı)",
+        errProfName: "Lütfen bir kullanıcı adı girin.",
+        btnSaveProfile: "Kaydet",
+        btnCancelProfile: "Kapat",
+        guestName: "Misafir",
+        guestRank: "Profil oluştur / düzenle",
+        regRank: "Kulüp Oyuncusu",
+        curMode: "Mod:", curTarget: "Hedef:", change: "Değiştir",
+        homeDiffTitle: "Rakip (Bot) Zorluk Seviyesi",
+        dEasy: "1. Kolay", dMed: "2. Orta", dHard: "3. Zor", dInsane: "4. Çok Zor",
+        dEasyDesc: "Zayıf rakip — büyük taşları elinde tutar ve puanlı uçlar açar.",
+        dMedDesc: "Standart kulüp seviyesi — büyük taşları zamanında oynar.",
+        dHardDesc: "Güçlü oyuncu — sayıları takip eder ve açık uçları kontrol eder.",
+        dInsaneDesc: "Maksimum güç — 28 taşı sayar, 3 hamle ilerisini hesaplar ve oyunu kilitler!",
+        playHero: "▶ OYUNA BAŞLA",
+        stPlayed: "Oynanan", stWins: "Galibiyet", stRate: "Kazanma %",
+        ftrProfile: "Profil / Kayıt", ftrTerms: "Kullanım Şartları", ftrPrivacy: "Gizlilik Politikası", ftrRules: "Oyun Kuralları",
+        navHome: "Ana Sayfa", navModes: "Modlar", navStyle: "Görünüm", navSet: "Ayarlar",
+        modeHead: "1. Oyun Türü", targetHead: "2. Hedef Puan",
+        m101T: "Klasik 101", m101D: "Yerden taş çekmeli klasik kural.",
+        mFiveT: "Telefon (Beşli)", mFiveD: "Açık uçların toplamı 5'in katı olunca anında puan yazılır.",
+        mBlockT: "Blok (Kapalı)", mBlockD: "Yerden çekilmez. Oyun kilitlenince az puanı olan kazanır.",
+        previewHead: "Canlı Önizleme", tilesHead: "Taş Türü", tablesHead: "Masa Türü",
+        tIvory: "Fildişi", tObsidian: "Siyah Obsidyen", tGold: "Altın Turnuva", tEmerald: "Zümrüt Kulüp",
+        tbWood: "Kıraathane", tbFelt: "Yeşil Çuha", tbMarble: "Siyah Mermer", tbNavy: "Mavi Turnuva",
+        setProfileTitle: "Oyuncu Profili / Kayıt", setProfileDesc: "Adı, avatarı ve iletişim bilgisini girin",
+        btnOpenProfile: "Profil",
+        setLangTitle: "Dil Seçimi", setLangDesc: "Arayüz ve kuralların dili",
+        setSoundTitle: "Ses Efektleri", setSoundDesc: "Taş ve puan sesleri",
+        setHintsTitle: "Hamle İpuçları", setHintsDesc: "Oynanabilir taşları sarı ışıkla göster",
+        setSpeedTitle: "Hızlı Oyun Modu", setSpeedDesc: "Rakibin bekleme süresini kısalt",
+        setLegalTitle: "Şartlar ve Politika", setLegalDesc: "Kullanım koşulları ve gizlilik belgeleri",
+        btnSetTerms: "Şartlar", btnSetPrivacy: "Politika",
+        setResetTitle: "İstatistikleri Sıfırla", setResetDesc: "Oyun ve galibiyet sayacını sıfırla",
+        btnReset: "Sıfırla", on: "AÇIK", off: "KAPALI",
+        opponent: "Rakip", stones: "taş", you: "SİZ",
+        leftTag: "SOL", rightTag: "SAĞ",
+        yourTurn: "Sıra sizde", botTurn: "Rakip hesaplıyor...",
+        startMsg: "Oyun başladı! İlk hamle sizin.",
+        placeLeft: "⬅ Sol tarafa", placeRight: "Sağ tarafa ➡",
+        bazar: "Yerden Çek", pass: "Pas Geç",
+        drewBazar: "Yerden 1 taş çektiniz.",
+        botDrew: "Rakip yerden taş çekti.",
+        botPassed: "Rakibin hamlesi yok — Pas geçti.",
+        youPassed: "Hamleniz yok — Pas geçtiniz.",
+        fiveBonus: "+{pts} Beşli puanı kazanıldı!",
+        emptyBoard: "İlk taşı masaya koyun",
+        close: "Anladım",
+        roundWin: "Turu Siz Kazandınız!", roundLose: "Turu Rakip Kazandı!",
+        fishTie: "Oyun Kilitlendi! Puanlar eşit.",
+        matchWin: "🏆 TEBRİKLER! Maçı Kazandınız!", matchLose: "Maçı Rakip Kazandı!",
+        nextRound: "Sonraki Tur ▶", newMatch: "Yeni Oyun ↻",
+        ptsAdded: "Kazanılan puan: +{pts}",
+        termsTitle: "Kullanım Şartları",
+        termsBody: "1. Genel Hükümler: DOMINO PRO ücretsiz zeka oyunu sunar.\n2. Bahis Yoktur: Gerçek para ile bahis veya kumar yoktur. Tüm puanlar sanal turnuva puanıdır.",
+        privacyTitle: "Gizlilik Politikası",
+        privacyBody: "1. Veri Saklama: Profil bilgileriniz ve istatistikleriniz cihazınızda (LocalStorage) tutulur.\n2. Paylaşım Yoktur: Verileriniz üçüncü taraflarla paylaşılmaz.",
+        rulesTitle: "Domino Kuralları",
+        rulesBody: "• Standart Dizilim: Aynı sayılı uçlar birbirine dokunur, çift taşlar zincire dik yerleştirilir.\n• Klasik 101: Uygun taş yoksa yerden çekilir.\n• Telefon (Beşli): Uçların toplamı 5'e bölünürse anında puan yazılır.\n• Blok: Yerden çekilmez. İki taraf pas geçerse az puanı olan kazanır."
+      },
+      ru: {
+        profModalTitle: "Профиль игрока",
+        lblProfName: "Имя игрока *",
+        lblProfContact: "Email или Телефон (необязательно)",
+        errProfName: "Введите имя игрока.",
+        btnSaveProfile: "Сохранить",
+        btnCancelProfile: "Закрыть",
+        guestName: "Гость",
+        guestRank: "Создать / изменить профиль",
+        regRank: "Игрок клуба",
+        curMode: "Режим:", curTarget: "Цель:", change: "Изменить",
+        homeDiffTitle: "Уровень сложности соперника",
+        dEasy: "1. Лёгкий", dMed: "2. Средний", dHard: "3. Сложный", dInsane: "4. Очень сложный",
+        dEasyDesc: "Слабый соперник — держит тяжёлые костяшки и открывает удобные края.",
+        dMedDesc: "Стандартный клубный уровень.",
+        dHardDesc: "Сильный игрок — следит за выходом костяшек.",
+        dInsaneDesc: "Максимальная сила — считает все 28 костяшек и просчитывает на 3 хода вперёд!",
+        playHero: "▶ НАЧАТЬ ИГРУ",
+        stPlayed: "Игр", stWins: "Побед", stRate: "Процент",
+        ftrProfile: "Профиль", ftrTerms: "Условия использования", ftrPrivacy: "Политика конфиденциальности", ftrRules: "Правила игры",
+        navHome: "Главная", navModes: "Режимы", navStyle: "Вид", navSet: "Настройки",
+        modeHead: "1. Режим игры", targetHead: "2. Счёт победы",
+        m101T: "Классика 101", m101D: "Классическая игра с базаром.",
+        mFiveT: "Телефон (Пятёрки)", mFiveD: "Сумма краёв кратная 5 сразу приносит очки.",
+        mBlockT: "Блок (Козёл)", mBlockD: "Без базара. При «рыбе» побеждает меньший счёт.",
+        previewHead: "Предпросмотр", tilesHead: "Вид костяшек", tablesHead: "Вид стола",
+        tIvory: "Слоновая кость", tObsidian: "Чёрный обсидиан", tGold: "Золотой турнир", tEmerald: "Изумрудный клуб",
+        tbWood: "Чайхана", tbFelt: "Зелёное сукно", tbMarble: "Чёрный мрамор", tbNavy: "Синий турнир",
+        setProfileTitle: "Профиль игрока", setProfileDesc: "Укажите имя, аватар и контакт",
+        btnOpenProfile: "Профиль",
+        setLangTitle: "Язык", setLangDesc: "Язык интерфейса и правил",
+        setSoundTitle: "Звуковые эффекты", setSoundDesc: "Звуки костяшек и начисления очков",
+        setHintsTitle: "Подсказки ходов", setHintsDesc: "Подсвечивать доступные костяшки",
+        setSpeedTitle: "Быстрый режим", setSpeedDesc: "Ускорить ходы соперника",
+        setLegalTitle: "Условия и Политика", setLegalDesc: "Юридические документы платформы",
+        btnSetTerms: "Условия", btnSetPrivacy: "Политика",
+        setResetTitle: "Сбросить статистику", setResetDesc: "Обнулить счётчик игр и побед",
+        btnReset: "Сброс", on: "ВКЛ", off: "ВЫКЛ",
+        opponent: "Соперник", stones: "шт.", you: "ВЫ",
+        leftTag: "ЛЕВ", rightTag: "ПРАВ",
+        yourTurn: "Ваш ход", botTurn: "Соперник просчитывает...",
+        startMsg: "Игра началась! Ваш первый ход.",
+        placeLeft: "⬅ Налево", placeRight: "Направо ➡",
+        bazar: "Базар", pass: "Пас",
+        drewBazar: "Вы взяли 1 костяшку с базара.",
+        botDrew: "Соперник взял костяшку с базара.",
+        botPassed: "У соперника нет хода — Пас.",
+        youPassed: "Нет доступных ходов — Пас.",
+        fiveBonus: "+{pts} очков за пятёрку!",
+        emptyBoard: "Положите первую костяшку",
+        close: "Понятно",
+        roundWin: "Вы выиграли раунд!", roundLose: "Соперник выиграл раунд!",
+        fishTie: "Рыба! Ничья по очкам.",
+        matchWin: "🏆 ПОЗДРАВЛЯЕМ! Вы выиграли матч!", matchLose: "Соперник выиграл матч!",
+        nextRound: "Следующий раунд ▶", newMatch: "Новая игра ↻",
+        ptsAdded: "Начислено очков: +{pts}",
+        termsTitle: "Условия использования",
+        termsBody: "1. Общие положения: DOMINO PRO предоставляет бесплатную игру в домино.\n2. Без ставок: Реальных денежных ставок нет.",
+        privacyTitle: "Политика конфиденциальности",
+        privacyBody: "1. Данные хранятся локально на вашем устройстве (LocalStorage) и не передаются третьим лицам.",
+        rulesTitle: "Правила Домино",
+        rulesBody: "• Стандартная раскладка: костяшки стыкуются одинаковыми значениями, дубли ставятся поперёк.\n• Классика 101: при отсутствии хода берём с базара.\n• Телефон (Пятёрки): сумма краёв кратная 5 приносит очки сразу.\n• Блок: базара нет."
+      },
+      en: {
+        profModalTitle: "Player Profile",
+        lblProfName: "Username *",
+        lblProfContact: "Email or Phone (optional)",
+        errProfName: "Please enter a username.",
+        btnSaveProfile: "Save",
+        btnCancelProfile: "Close",
+        guestName: "Guest",
+        guestRank: "Create / edit profile",
+        regRank: "Club Player",
+        curMode: "Mode:", curTarget: "Target:", change: "Change",
+        homeDiffTitle: "Opponent (Bot) Difficulty",
+        dEasy: "1. Easy", dMed: "2. Medium", dHard: "3. Hard", dInsane: "4. Very Hard",
+        dEasyDesc: "Weak opponent — holds heavy tiles and leaves easy ends.",
+        dMedDesc: "Standard club player — sheds high pips steadily.",
+        dHardDesc: "Strong player — tracks suit counts and controls open ends.",
+        dInsaneDesc: "Grandmaster AI — counts all 28 tiles, looks 3 moves ahead, and locks the board!",
+        playHero: "▶ START MATCH",
+        stPlayed: "Played", stWins: "Wins", stRate: "Win Rate",
+        ftrProfile: "Profile", ftrTerms: "Terms of Service", ftrPrivacy: "Privacy Policy", ftrRules: "Game Rules",
+        navHome: "Home", navModes: "Modes", navStyle: "Style", navSet: "Settings",
+        modeHead: "1. Game Mode", targetHead: "2. Target Score",
+        m101T: "Classic 101", m101D: "Standard rules with boneyard draw.",
+        mFiveT: "All Fives", mFiveD: "Open ends summing to a multiple of 5 score instantly.",
+        mBlockT: "Block Game", mBlockD: "No boneyard. Lowest pip count wins when blocked.",
+        previewHead: "Live Preview", tilesHead: "Tile Style", tablesHead: "Table Style",
+        tIvory: "Classic Ivory", tObsidian: "Black Obsidian", tGold: "Gold Tournament", tEmerald: "Emerald Club",
+        tbWood: "Teahouse Wood", tbFelt: "Green Felt", tbMarble: "Black Marble", tbNavy: "Navy Arena",
+        setProfileTitle: "Player Profile", setProfileDesc: "Set your name, avatar, and contact",
+        btnOpenProfile: "Profile",
+        setLangTitle: "Language", setLangDesc: "Interface and rules language",
+        setSoundTitle: "Sound Effects", setSoundDesc: "Tile placement and scoring audio",
+        setHintsTitle: "Move Hints", setHintsDesc: "Highlight playable tiles in gold",
+        setSpeedTitle: "Fast Game Mode", setSpeedDesc: "Shorter opponent thinking delay",
+        setLegalTitle: "Terms & Policy", setLegalDesc: "Terms of service and privacy documents",
+        btnSetTerms: "Terms", btnSetPrivacy: "Privacy",
+        setResetTitle: "Reset Stats", setResetDesc: "Reset played and win counters",
+        btnReset: "Reset", on: "ON", off: "OFF",
+        opponent: "Opponent", stones: "tiles", you: "YOU",
+        leftTag: "LEFT", rightTag: "RIGHT",
+        yourTurn: "Your turn", botTurn: "Opponent calculating...",
+        startMsg: "Match started! Make your first move.",
+        placeLeft: "⬅ Place Left", placeRight: "Place Right ➡",
+        bazar: "Boneyard", pass: "Pass",
+        drewBazar: "You drew 1 tile from the boneyard.",
+        botDrew: "Opponent drew from the boneyard.",
+        botPassed: "Opponent has no moves — Passed.",
+        youPassed: "No playable tiles — You passed.",
+        fiveBonus: "+{pts} All-Fives bonus!",
+        emptyBoard: "Play your first tile",
+        close: "Got it",
+        roundWin: "You Won the Round!", roundLose: "Opponent Won the Round!",
+        fishTie: "Blocked Game! Tied pips.",
+        matchWin: "🏆 CONGRATULATIONS! You Won the Match!", matchLose: "Opponent Won the Match!",
+        nextRound: "Next Round ▶", newMatch: "New Match ↻",
+        ptsAdded: "Points scored: +{pts}",
+        termsTitle: "Terms of Service",
+        termsBody: "1. General: DOMINO PRO provides a free domino game for entertainment.\n2. No Gambling: No real-money wagers exist.",
+        privacyTitle: "Privacy Policy",
+        privacyBody: "1. Storage: Profile and stats are saved locally in LocalStorage.",
+        rulesTitle: "Domino Rules",
+        rulesBody: "• Standard Layout: Matching ends touch end-to-end; doubles sit crosswise.\n• Classic 101: Draw when stuck.\n• All Fives: Open ends summing to a multiple of 5 score immediately.\n• Block: No drawing."
       }
-      if (accounts.some(a => a.contact === contact)) {
-        errEl.textContent = 'Bu e-poçt/telefon ilə artıq hesab var. "Daxil Ol" bölməsindən girin.';
-        return;
-      }
-      currentUser = {
-        id: 'acc_' + Date.now(),
-        username,
-        contact,
-        password,
-        isGuest: false,
-        rating: 1000,
-        hearts: 5,
-        games: 0,
-        wins: 0
-      };
-      saveCurrentUser();
-      document.getElementById('authOverlay').style.display = 'none';
-    } else {
-      const found = accounts.find(a => a.contact === contact && a.password === password);
-      if (!found) {
-        errEl.textContent = 'Məlumatlar yanlışdır və ya hesab tapılmadı.';
-        return;
-      }
-      currentUser = { ...found, isGuest: false };
-      saveCurrentUser();
-      document.getElementById('authOverlay').style.display = 'none';
-    }
-  }
+    };
 
-  function loginAsGuest() {
-    const guestNum = Math.floor(1000 + Math.random() * 9000);
-    currentUser = {
-      id: 'guest_' + Date.now(),
-      username: 'Qonaq_' + guestNum,
-      isGuest: true,
-      rating: 1000,
-      hearts: 5,
-      games: 0,
+    const PIP_PATTERNS = {
+      0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8],
+      4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
+    };
+
+    let prefs = {
+      lang: 'az',
+      playerName: '',
+      playerContact: '',
+      playerAvatar: '😎',
+      mode: '101',
+      targetScore: 101,
+      difficulty: 'medium',
+      tileTheme: 'ivory',
+      tableTheme: 'wood',
+      sound: true,
+      hints: true,
+      fastMode: false,
+      played: 0,
       wins: 0
     };
-    saveCurrentUser();
-    document.getElementById('authOverlay').style.display = 'none';
-  }
 
-  function showAuthModal() {
-    document.getElementById('authOverlay').style.display = 'flex';
-  }
+    try {
+      const saved = JSON.parse(localStorage.getItem('domino_pro_v10'));
+      if (saved) prefs = { ...prefs, ...saved };
+    } catch (e) {}
 
-  function renderUserUI() {
-    if (!currentUser) return;
-    const initial = currentUser.username.charAt(0).toUpperCase();
-    document.getElementById('topAvatar').textContent = initial;
-    document.getElementById('topName').textContent = currentUser.username;
-    document.getElementById('topStatus').textContent = currentUser.isGuest ? 'Qonaq (saxlanılmır)' : 'Hesab aktivdir';
-    document.getElementById('topRating').textContent = currentUser.rating;
-    document.getElementById('topHearts').textContent = currentUser.hearts;
-
-    document.getElementById('profName').textContent = currentUser.username;
-    document.getElementById('profType').textContent = currentUser.isGuest ? 'Qonaq girişi' : 'Qeydiyyatlı hesab';
-    document.getElementById('profRating').textContent = currentUser.rating;
-    document.getElementById('profRecord').textContent = `${currentUser.games} / ${currentUser.wins}`;
-  }
-
-  function selectMode(mode, el) {
-    selectedMode = mode;
-    document.querySelectorAll('.mode-pill').forEach(p => p.classList.remove('selected'));
-    el.classList.add('selected');
-    document.getElementById('selectedModeLabel').textContent = `${mode} • 1×1`;
-  }
-
-  function openScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    if (id === 'homeScreen') document.getElementById('navHome').classList.add('active');
-    if (id === 'leaderboardScreen') {
-      document.getElementById('navLb').classList.add('active');
-      renderLeaderboard();
+    function savePrefs() {
+      try {
+        localStorage.setItem('domino_pro_v10', JSON.stringify(prefs));
+      } catch (e) {}
     }
-    if (id === 'profileScreen') document.getElementById('navProf').classList.add('active');
-  }
 
-  function renderLeaderboard() {
-    const accounts = loadAccounts();
-    const list = [...accounts];
-    if (currentUser && currentUser.isGuest) list.push(currentUser);
-    if (list.length === 0) {
-      list.push(
-        { username: 'RÜFƏT_474', rating: 1420 },
-        { username: 'Bakı_Master', rating: 1290 },
-        { username: 'Nizami_01', rating: 1150 }
-      );
-    }
-    list.sort((a, b) => b.rating - a.rating);
-    const container = document.getElementById('lbList');
-    container.innerHTML = list.slice(0, 15).map((u, idx) => `
-      <div class="lb-row">
-        <div><span class="lb-rank">#${idx + 1}</span> <strong>${u.username}</strong></div>
-        <strong style="color:var(--gold);">★ ${u.rating}</strong>
-      </div>
-    `).join('');
-  }
-
-  function startMatchmaking() {
-    if (!currentUser) return showAuthModal();
-    openScreen('matchScreen');
-    document.getElementById('searchingBox').style.display = 'block';
-    document.getElementById('vsBox').style.display = 'none';
-    document.getElementById('mmModeText').textContent = selectedMode;
-
-    let sec = 0;
-    document.getElementById('searchTimer').textContent = '0s';
-    clearInterval(mmInterval);
-    mmInterval = setInterval(() => {
-      sec++;
-      document.getElementById('searchTimer').textContent = `${sec}s`;
-      if (sec >= 2) {
-        clearInterval(mmInterval);
-        showVsScreen();
-      }
-    }, 1000);
-  }
-
-  function cancelMatchmaking() {
-    clearInterval(mmInterval);
-    openScreen('homeScreen');
-  }
-
-  function showVsScreen() {
-    const bots = ['Amil26', 'Elvin_Baku', 'Tural77', 'Kamran_101', 'Zaur_Az'];
-    const oppName = bots[Math.floor(Math.random() * bots.length)];
-    const oppRating = currentUser.rating + Math.floor(Math.random() * 120 - 40);
-
-    document.getElementById('searchingBox').style.display = 'none';
-    document.getElementById('vsBox').style.display = 'block';
-
-    document.getElementById('vsMyAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
-    document.getElementById('vsMyName').textContent = currentUser.username;
-    document.getElementById('vsMyRating').textContent = currentUser.rating;
-
-    document.getElementById('vsOppAvatar').textContent = oppName.charAt(0).toUpperCase();
-    document.getElementById('vsOppName').textContent = oppName;
-    document.getElementById('vsOppRating').textContent = oppRating;
-    document.getElementById('tableOppName').textContent = `${oppName} (★ ${oppRating})`;
-
-    let c = 3;
-    document.getElementById('vsCountdown').textContent = c;
-    clearInterval(vsInterval);
-    vsInterval = setInterval(() => {
-      c--;
-      if (c > 0) {
-        document.getElementById('vsCountdown').textContent = c;
-      } else {
-        clearInterval(vsInterval);
-        initDominoGame();
-      }
-    }, 1000);
-  }
-
-  function createTileElement(a, b, horizontal = false, playable = false) {
-    const tile = document.createElement('div');
-    tile.className = `domino${horizontal ? ' horizontal' : ''}${playable ? ' playable' : ''}`;
-
-    const makeHalf = (num) => {
-      const half = document.createElement('div');
-      half.className = 'half';
-      const activeIdx = PIP_LAYOUTS[num] || [];
-      for (let i = 0; i < 9; i++) {
-        const cell = document.createElement('div');
-        if (activeIdx.includes(i)) {
-          const pip = document.createElement('span');
-          pip.className = 'pip';
-          cell.appendChild(pip);
-        }
-        half.appendChild(cell);
-      }
-      return half;
+    let game = {
+      playerScore: 0,
+      botScore: 0,
+      playerHand: [],
+      botHand: [],
+      bazar: [],
+      chain: [],
+      leftEnd: null,
+      rightEnd: null,
+      turn: 'player',
+      selectedIndex: null,
+      consecutivePasses: 0,
+      matchOver: false,
+      nextStarter: 'player',
+      playerKnownMissing: new Set()
     };
 
-    tile.appendChild(makeHalf(a));
-    tile.appendChild(makeHalf(b));
-    return tile;
-  }
+    /* ================= PROFILE MODAL ================= */
+    let tempAvatar = prefs.playerAvatar || '😎';
 
-  function initDominoGame() {
-    openScreen('gameScreen');
-    document.getElementById('gameModeBadge').textContent = selectedMode;
-    document.getElementById('myScore').textContent = '0';
-    document.getElementById('oppScore').textContent = '0';
+    function openProfileModal() {
+      const t = I18N[prefs.lang];
+      tempAvatar = prefs.playerAvatar || '😎';
+      document.getElementById('profModalTitle').textContent = t.profModalTitle;
+      document.getElementById('lblProfName').textContent = t.lblProfName;
+      document.getElementById('lblProfContact').textContent = t.lblProfContact;
+      document.getElementById('btnSaveProfile').textContent = t.btnSaveProfile;
+      document.getElementById('btnCancelProfile').textContent = t.btnCancelProfile;
+      document.getElementById('profNameInput').value = prefs.playerName || '';
+      document.getElementById('profContactInput').value = prefs.playerContact || '';
+      document.getElementById('profErrMsg').style.display = 'none';
 
-    const set = [];
-    for (let i = 0; i <= 6; i++) {
-      for (let j = i; j <= 6; j++) {
-        set.push([i, j]);
+      document.querySelectorAll('#profAvatarPicker .av-opt').forEach(btn => {
+        btn.classList.toggle('selected', btn.textContent.trim() === tempAvatar);
+      });
+
+      document.getElementById('profileModal').classList.add('active');
+    }
+
+    function pickProfAvatar(av, el) {
+      tempAvatar = av;
+      document.querySelectorAll('#profAvatarPicker .av-opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function saveProfileModal() {
+      const t = I18N[prefs.lang];
+      const nameVal = document.getElementById('profNameInput').value.trim();
+      const contactVal = document.getElementById('profContactInput').value.trim();
+      const errEl = document.getElementById('profErrMsg');
+
+      if (!nameVal) {
+        errEl.textContent = t.errProfName;
+        errEl.style.display = 'block';
+        return;
+      }
+
+      prefs.playerName = nameVal;
+      prefs.playerContact = contactVal;
+      prefs.playerAvatar = tempAvatar;
+      savePrefs();
+      syncAllUI();
+      closeAllModals();
+    }
+
+    function resetStatsOnly() {
+      prefs.played = 0;
+      prefs.wins = 0;
+      savePrefs();
+      syncAllUI();
+    }
+
+    /* ================= AUDIO ================= */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!prefs.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'place') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(75, now + 0.08);
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'draw') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.07);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'score') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        }
+      } catch (e) {}
+    }
+
+    /* ================= NAVIGATION & UI SYNC ================= */
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+      if (tab === 'style') renderPreview();
+    }
+
+    function setPref(key, val) {
+      prefs[key] = val;
+      savePrefs();
+      syncAllUI();
+      if (document.getElementById('gameView').classList.contains('active')) {
+        renderAll();
       }
     }
-    set.sort(() => Math.random() - 0.5);
 
-    playerHand = set.splice(0, 7);
-    oppHand = set.splice(0, 7);
-    boneyard = set;
-    board = [];
-    leftEnd = null;
-    rightEnd = null;
-    isPlayerTurn = true;
-
-    document.getElementById('emptyBoardHint').style.display = 'block';
-    document.getElementById('emptyBoardHint').textContent = 'Daşlar qarışdırıldı... İlk gediş səndədir!';
-
-    renderTable();
-    startTurnTimer();
-  }
-
-  function canPlayTile(tile) {
-    if (leftEnd === null && rightEnd === null) return true;
-    return tile[0] === leftEnd || tile[1] === leftEnd || tile[0] === rightEnd || tile[1] === rightEnd;
-  }
-
-  function playPlayerTile(index) {
-    if (!isPlayerTurn) return;
-    const tile = playerHand[index];
-    if (!canPlayTile(tile)) return;
-
-    playerHand.splice(index, 1);
-    placeTileOnBoard(tile);
-
-    if (playerHand.length === 0) return finishMatch(true);
-
-    isPlayerTurn = false;
-    renderTable();
-    setTimeout(opponentMove, 900);
-  }
-
-  function placeTileOnBoard(tile) {
-    document.getElementById('emptyBoardHint').style.display = 'none';
-    if (board.length === 0) {
-      board.push(tile);
-      leftEnd = tile[0];
-      rightEnd = tile[1];
-    } else if (tile[1] === leftEnd) {
-      board.unshift(tile);
-      leftEnd = tile[0];
-    } else if (tile[0] === leftEnd) {
-      board.unshift([tile[1], tile[0]]);
-      leftEnd = tile[1];
-    } else if (tile[0] === rightEnd) {
-      board.push(tile);
-      rightEnd = tile[1];
-    } else if (tile[1] === rightEnd) {
-      board.push([tile[1], tile[0]]);
-      rightEnd = tile[0];
-    }
-  }
-
-  function drawOrPass() {
-    if (!isPlayerTurn) return;
-    if (boneyard.length > 0) {
-      playerHand.push(boneyard.pop());
-      renderTable();
-    } else {
-      isPlayerTurn = false;
-      renderTable();
-      setTimeout(opponentMove, 800);
-    }
-  }
-
-  function opponentMove() {
-    const idx = oppHand.findIndex(t => canPlayTile(t));
-    if (idx >= 0) {
-      const tile = oppHand.splice(idx, 1)[0];
-      placeTileOnBoard(tile);
-      if (oppHand.length === 0) return finishMatch(false);
-    } else if (boneyard.length > 0) {
-      oppHand.push(boneyard.pop());
-    }
-    isPlayerTurn = true;
-    turnSeconds = 25;
-    renderTable();
-  }
-
-  function startTurnTimer() {
-    clearInterval(turnInterval);
-    turnSeconds = 25;
-    document.getElementById('turnTimer').textContent = `${turnSeconds} san`;
-    turnInterval = setInterval(() => {
-      turnSeconds--;
-      document.getElementById('turnTimer').textContent = `${turnSeconds} san`;
-      if (turnSeconds <= 0) {
-        if (isPlayerTurn) drawOrPass();
-        else opponentMove();
+    function togglePref(key) {
+      prefs[key] = !prefs[key];
+      savePrefs();
+      syncAllUI();
+      if (document.getElementById('gameView').classList.contains('active')) {
+        renderAll();
       }
-    }, 1000);
-  }
-
-  function finishMatch(won) {
-    clearInterval(turnInterval);
-    currentUser.games += 1;
-    if (won) {
-      currentUser.wins += 1;
-      currentUser.rating += 18;
-    } else {
-      currentUser.rating = Math.max(0, currentUser.rating - 12);
     }
-    saveCurrentUser();
-    alert(won ? 'Təbriklər! Sən qazandın (+18 reytinq).' : 'Məğlub oldun (-12 reytinq). Yenidən sına!');
-    openScreen('homeScreen');
-  }
 
-  function leaveGame() {
-    clearInterval(turnInterval);
-    currentUser.games += 1;
-    currentUser.rating = Math.max(0, currentUser.rating - 10);
-    saveCurrentUser();
-    openScreen('homeScreen');
-  }
+    function syncAllUI() {
+      const t = I18N[prefs.lang];
+      const hasCustomName = Boolean(prefs.playerName && prefs.playerName.trim());
 
-  function renderTable() {
-    document.getElementById('oppTileCount').textContent = oppHand.length;
-    document.getElementById('turnText').textContent = isPlayerTurn ? 'Sənin növbəndir' : 'Rəqib fikirləşir...';
+      document.getElementById('hdrAvatar').textContent = prefs.playerAvatar || '😎';
+      document.getElementById('hdrName').textContent = hasCustomName ? prefs.playerName : t.guestName;
+      document.getElementById('hdrRank').textContent = hasCustomName ? t.regRank : t.guestRank;
+      document.getElementById('hdrWinsChip').textContent = `🏆 ${prefs.wins}`;
 
-    const boardEl = document.getElementById('boardArea');
-    const hint = document.getElementById('emptyBoardHint');
-    boardEl.innerHTML = '';
-    boardEl.appendChild(hint);
+      document.getElementById('stPlayed').textContent = prefs.played;
+      document.getElementById('stWins').textContent = prefs.wins;
+      const rate = prefs.played > 0 ? Math.round((prefs.wins / prefs.played) * 100) : 0;
+      document.getElementById('stRate').textContent = `${rate}%`;
 
-    board.forEach(([a, b]) => {
-      boardEl.appendChild(createTileElement(a, b, true, false));
+      document.getElementById('lblCurMode').textContent = t.curMode;
+      document.getElementById('lblCurTarget').textContent = t.curTarget;
+      document.getElementById('btnQuickChange').textContent = t.change;
+      document.getElementById('lblHomeDiffTitle').textContent = t.homeDiffTitle;
+      document.getElementById('hdEasy').textContent = t.dEasy;
+      document.getElementById('hdMed').textContent = t.dMed;
+      document.getElementById('hdHard').textContent = t.dHard;
+      document.getElementById('hdInsane').textContent = t.dInsane;
+
+      const diffDescMap = { easy: t.dEasyDesc, medium: t.dMedDesc, hard: t.dHardDesc, insane: t.dInsaneDesc };
+      document.getElementById('homeDiffDesc').textContent = diffDescMap[prefs.difficulty] || t.dMedDesc;
+
+      document.getElementById('btnPlayHero').textContent = t.playHero;
+      document.getElementById('lblStPlayed').textContent = t.stPlayed;
+      document.getElementById('lblStWins').textContent = t.stWins;
+      document.getElementById('lblStRate').textContent = t.stRate;
+      document.getElementById('ftrProfile').textContent = t.ftrProfile;
+      document.getElementById('ftrTerms').textContent = t.ftrTerms;
+      document.getElementById('ftrPrivacy').textContent = t.ftrPrivacy;
+      document.getElementById('ftrRules').textContent = t.ftrRules;
+
+      document.getElementById('navHomeTxt').textContent = t.navHome;
+      document.getElementById('navModesTxt').textContent = t.navModes;
+      document.getElementById('navStyleTxt').textContent = t.navStyle;
+      document.getElementById('navSetTxt').textContent = t.navSet;
+
+      document.getElementById('lblModeHead').textContent = t.modeHead;
+      document.getElementById('lblTargetHead').textContent = t.targetHead;
+      document.getElementById('m101T').textContent = t.m101T;
+      document.getElementById('m101D').textContent = t.m101D;
+      document.getElementById('mFiveT').textContent = t.mFiveT;
+      document.getElementById('mFiveD').textContent = t.mFiveD;
+      document.getElementById('mBlockT').textContent = t.mBlockT;
+      document.getElementById('mBlockD').textContent = t.mBlockD;
+
+      document.getElementById('lblPreviewHead').textContent = t.previewHead;
+      document.getElementById('lblTilesHead').textContent = t.tilesHead;
+      document.getElementById('lblTablesHead').textContent = t.tablesHead;
+      document.getElementById('tIvory').textContent = t.tIvory;
+      document.getElementById('tObsidian').textContent = t.tObsidian;
+      document.getElementById('tGold').textContent = t.tGold;
+      document.getElementById('tEmerald').textContent = t.tEmerald;
+      document.getElementById('tbWood').textContent = t.tbWood;
+      document.getElementById('tbFelt').textContent = t.tbFelt;
+      document.getElementById('tbMarble').textContent = t.tbMarble;
+      document.getElementById('tbNavy').textContent = t.tbNavy;
+
+      document.getElementById('setProfileTitle').textContent = t.setProfileTitle;
+      document.getElementById('setProfileDesc').textContent = t.setProfileDesc;
+      document.getElementById('btnOpenProfile').textContent = t.btnOpenProfile;
+      document.getElementById('setLangTitle').textContent = t.setLangTitle;
+      document.getElementById('setLangDesc').textContent = t.setLangDesc;
+      document.getElementById('setSoundTitle').textContent = t.setSoundTitle;
+      document.getElementById('setSoundDesc').textContent = t.setSoundDesc;
+      document.getElementById('setHintsTitle').textContent = t.setHintsTitle;
+      document.getElementById('setHintsDesc').textContent = t.setHintsDesc;
+      document.getElementById('setSpeedTitle').textContent = t.setSpeedTitle;
+      document.getElementById('setSpeedDesc').textContent = t.setSpeedDesc;
+      document.getElementById('setLegalTitle').textContent = t.setLegalTitle;
+      document.getElementById('setLegalDesc').textContent = t.setLegalDesc;
+      document.getElementById('btnSetTerms').textContent = t.btnSetTerms;
+      document.getElementById('btnSetPrivacy').textContent = t.btnSetPrivacy;
+      document.getElementById('setResetTitle').textContent = t.setResetTitle;
+      document.getElementById('setResetDesc').textContent = t.setResetDesc;
+      document.getElementById('btnResetStats').textContent = t.btnReset;
+
+      document.getElementById('btnCloseLegal').textContent = t.close;
+      document.getElementById('lblOpponent').textContent = t.opponent;
+      document.getElementById('lblYou').textContent = t.you;
+      document.getElementById('btnPlaceLeft').textContent = t.placeLeft;
+      document.getElementById('btnPlaceRight').textContent = t.placeRight;
+
+      const modeMap = { '101': t.m101T, 'five': t.mFiveT, 'block': t.mBlockT };
+      const diffMap = { easy: t.dEasy, medium: t.dMed, hard: t.dHard, insane: t.dInsane };
+      document.getElementById('sumMode').textContent = modeMap[prefs.mode];
+      document.getElementById('sumTarget').textContent = prefs.targetScore;
+
+      const diffTagEl = document.getElementById('inGameDiffTag');
+      diffTagEl.textContent = diffMap[prefs.difficulty] || t.dMed;
+      diffTagEl.classList.toggle('insane', prefs.difficulty === 'insane');
+
+      document.querySelectorAll('#homeDiffGrid .diff-btn').forEach(b => b.classList.toggle('selected', b.dataset.val === prefs.difficulty));
+      document.querySelectorAll('#modeCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.mode));
+      document.querySelectorAll('#targetPills .select-pill').forEach(p => p.classList.toggle('selected', Number(p.dataset.val) === prefs.targetScore));
+      document.querySelectorAll('#tileCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.tileTheme));
+      document.querySelectorAll('#tableCards .choice-card').forEach(c => c.classList.toggle('selected', c.dataset.val === prefs.tableTheme));
+      document.querySelectorAll('.lang-chip').forEach(c => c.classList.toggle('active', c.dataset.lang === prefs.lang));
+
+      const sBtn = document.getElementById('tglSound');
+      sBtn.textContent = prefs.sound ? t.on : t.off;
+      sBtn.classList.toggle('on', prefs.sound);
+      document.getElementById('btnInGameSound').textContent = prefs.sound ? '🔊' : '🔇';
+
+      const hBtn = document.getElementById('tglHints');
+      hBtn.textContent = prefs.hints ? t.on : t.off;
+      hBtn.classList.toggle('on', prefs.hints);
+
+      const spBtn = document.getElementById('tglSpeed');
+      spBtn.textContent = prefs.fastMode ? t.on : t.off;
+      spBtn.classList.toggle('on', prefs.fastMode);
+
+      document.getElementById('tableArea').className = 'table-area table-' + prefs.tableTheme;
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const stage = document.getElementById('previewStage');
+      if (!stage) return;
+      stage.className = 'preview-stage table-' + prefs.tableTheme;
+      stage.innerHTML = '';
+      stage.appendChild(createTileElement(6, 6, 'vertical'));
+      stage.appendChild(createTileElement(6, 4, 'horizontal'));
+      stage.appendChild(createTileElement(4, 1, 'horizontal'));
+    }
+
+    function openLegalModal(type) {
+      const t = I18N[prefs.lang];
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+      if (type === 'terms') {
+        titleEl.textContent = t.termsTitle;
+        bodyEl.textContent = t.termsBody;
+      } else if (type === 'privacy') {
+        titleEl.textContent = t.privacyTitle;
+        bodyEl.textContent = t.privacyBody;
+      } else {
+        titleEl.textContent = t.rulesTitle;
+        bodyEl.textContent = t.rulesBody;
+      }
+      document.getElementById('legalModal').classList.add('active');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+    }
+
+    function closeBackdrop(e) {
+      if (e.target.classList.contains('modal-overlay')) closeAllModals();
+    }
+
+    /* ================= GAMEPLAY LOGIC ================= */
+    function createDeck() {
+      const deck = [];
+      for (let i = 0; i <= 6; i++) {
+        for (let j = i; j <= 6; j++) {
+          deck.push({ a: i, b: j });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        const k = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[k]] = [deck[k], deck[i]];
+      }
+      return deck;
+    }
+
+    function startNewMatch() {
+      game.playerScore = 0;
+      game.botScore = 0;
+      game.matchOver = false;
+      game.nextStarter = 'player';
+      document.getElementById('lobbyView').classList.remove('active');
+      document.getElementById('gameView').classList.add('active');
+      startRound();
+    }
+
+    function exitToLobby() {
+      document.getElementById('gameView').classList.remove('active');
+      document.getElementById('lobbyView').classList.add('active');
+      syncAllUI();
+    }
+
+    function startRound() {
+      const deck = createDeck();
+      game.playerHand = deck.slice(0, 7);
+      game.botHand = deck.slice(7, 14);
+      game.bazar = prefs.mode === 'block' ? [] : deck.slice(14);
+      game.chain = [];
+      game.leftEnd = null;
+      game.rightEnd = null;
+      game.selectedIndex = null;
+      game.consecutivePasses = 0;
+      game.playerKnownMissing = new Set();
+      game.turn = game.nextStarter;
+
+      document.getElementById('sideChoiceBar').classList.remove('active');
+      setStatus(I18N[prefs.lang].startMsg);
+      renderAll();
+
+      if (game.turn === 'bot') {
+        setTimeout(botTurn, prefs.fastMode ? 300 : 650);
+      }
+    }
+
+    function canPlayTileOnEnds(tile, leftEnd, rightEnd, isEmpty) {
+      if (isEmpty) return { left: true, right: true };
+      return {
+        left: (tile.a === leftEnd || tile.b === leftEnd),
+        right: (tile.a === rightEnd || tile.b === rightEnd)
+      };
+    }
+
+    function canPlayTile(tile) {
+      return canPlayTileOnEnds(tile, game.leftEnd, game.rightEnd, game.chain.length === 0);
+    }
+
+    function hasAnyMove(hand) {
+      return hand.some(t => {
+        const c = canPlayTile(t);
+        return c.left || c.right;
+      });
+    }
+
+    function handlePlayerTileClick(idx) {
+      if (game.turn !== 'player') return;
+      const tile = game.playerHand[idx];
+      const fit = canPlayTile(tile);
+      if (!fit.left && !fit.right) return;
+
+      if (game.chain.length === 0) {
+        playTile('player', idx, 'left');
+        return;
+      }
+
+      if (fit.left && fit.right && game.leftEnd !== game.rightEnd) {
+        game.selectedIndex = idx;
+        document.getElementById('sideChoiceBar').classList.add('active');
+        renderAll();
+      } else if (fit.left) {
+        playTile('player', idx, 'left');
+      } else {
+        playTile('player', idx, 'right');
+      }
+    }
+
+    function confirmSide(side) {
+      if (game.selectedIndex === null) return;
+      document.getElementById('sideChoiceBar').classList.remove('active');
+      playTile('player', game.selectedIndex, side);
+    }
+
+    function playTile(who, idx, side) {
+      const hand = who === 'player' ? game.playerHand : game.botHand;
+      const tile = hand.splice(idx, 1)[0];
+      game.selectedIndex = null;
+      game.consecutivePasses = 0;
+
+      if (who === 'player') {
+        game.playerKnownMissing.delete(tile.a);
+        game.playerKnownMissing.delete(tile.b);
+      }
+
+      if (game.chain.length === 0) {
+        game.chain.push({ a: tile.a, b: tile.b, isDouble: tile.a === tile.b });
+        game.leftEnd = tile.a;
+        game.rightEnd = tile.b;
+      } else if (side === 'left') {
+        if (tile.b === game.leftEnd) {
+          game.chain.unshift({ a: tile.a, b: tile.b, isDouble: tile.a === tile.b });
+          game.leftEnd = tile.a;
+        } else {
+          game.chain.unshift({ a: tile.b, b: tile.a, isDouble: tile.a === tile.b });
+          game.leftEnd = tile.b;
+        }
+      } else {
+        if (tile.a === game.rightEnd) {
+          game.chain.push({ a: tile.a, b: tile.b, isDouble: tile.a === tile.b });
+          game.rightEnd = tile.b;
+        } else {
+          game.chain.push({ a: tile.b, b: tile.a, isDouble: tile.a === tile.b });
+          game.rightEnd = tile.a;
+        }
+      }
+
+      playTone('place');
+
+      if (prefs.mode === 'five') {
+        const pts = calcFivePoints();
+        if (pts > 0) {
+          if (who === 'player') game.playerScore += pts;
+          else game.botScore += pts;
+          playTone('score');
+          setStatus(I18N[prefs.lang].fiveBonus.replace('{pts}', pts));
+        }
+      }
+
+      renderAll();
+
+      if (hand.length === 0) {
+        finishRound(who, false);
+        return;
+      }
+      if (prefs.mode === 'five' && (game.playerScore >= prefs.targetScore || game.botScore >= prefs.targetScore)) {
+        finishRound(game.playerScore >= prefs.targetScore ? 'player' : 'bot', false);
+        return;
+      }
+
+      game.turn = who === 'player' ? 'bot' : 'player';
+      renderAll();
+      if (game.turn === 'bot') {
+        setTimeout(botTurn, prefs.fastMode ? 300 : 650);
+      }
+    }
+
+    function calcFiveFromState(chainLen, leftVal, leftDouble, rightVal, rightDouble) {
+      if (chainLen === 0) return 0;
+      if (chainLen === 1) {
+        const s = leftVal + rightVal;
+        return (s > 0 && s % 5 === 0) ? s : 0;
+      }
+      const l = leftDouble ? leftVal * 2 : leftVal;
+      const r = rightDouble ? rightVal * 2 : rightVal;
+      const total = l + r;
+      return (total > 0 && total % 5 === 0) ? total : 0;
+    }
+
+    function calcFivePoints() {
+      if (game.chain.length === 0) return 0;
+      const first = game.chain[0];
+      const last = game.chain[game.chain.length - 1];
+      return calcFiveFromState(game.chain.length, first.a, first.isDouble, last.b, last.isDouble);
+    }
+
+    function drawFromBazar() {
+      if (game.turn !== 'player' || hasAnyMove(game.playerHand)) return;
+      const t = I18N[prefs.lang];
+
+      if (game.chain.length > 0) {
+        game.playerKnownMissing.add(game.leftEnd);
+        game.playerKnownMissing.add(game.rightEnd);
+      }
+
+      if (game.bazar.length > 0) {
+        game.playerHand.push(game.bazar.pop());
+        playTone('draw');
+        setStatus(t.drewBazar);
+        renderAll();
+      } else {
+        game.consecutivePasses++;
+        setStatus(t.youPassed);
+        if (game.consecutivePasses >= 2) {
+          finishRound(null, true);
+          return;
+        }
+        game.turn = 'bot';
+        renderAll();
+        setTimeout(botTurn, prefs.fastMode ? 300 : 650);
+      }
+    }
+
+    /* ================= GRANDMASTER 4-TIER AI ENGINE ================= */
+    function getUnseenTiles(botHand) {
+      const seen = new Set();
+      game.chain.forEach(t => {
+        const key = t.a <= t.b ? `${t.a}-${t.b}` : `${t.b}-${t.a}`;
+        seen.add(key);
+      });
+      botHand.forEach(t => {
+        const key = t.a <= t.b ? `${t.a}-${t.b}` : `${t.b}-${t.a}`;
+        seen.add(key);
+      });
+      const unseen = [];
+      for (let i = 0; i <= 6; i++) {
+        for (let j = i; j <= 6; j++) {
+          if (!seen.has(`${i}-${j}`)) unseen.push({ a: i, b: j });
+        }
+      }
+      return unseen;
+    }
+
+    function applySimMove(simState, handKey, idx, side) {
+      const hand = simState[handKey].slice();
+      const tile = hand.splice(idx, 1)[0];
+      const isDouble = tile.a === tile.b;
+      let { chainLen, leftEnd, leftDouble, rightEnd, rightDouble } = simState;
+
+      if (chainLen === 0) {
+        chainLen = 1;
+        leftEnd = tile.a;
+        rightEnd = tile.b;
+        leftDouble = isDouble;
+        rightDouble = isDouble;
+      } else if (side === 'left') {
+        leftEnd = (tile.b === leftEnd) ? tile.a : tile.b;
+        leftDouble = isDouble;
+        chainLen++;
+      } else {
+        rightEnd = (tile.a === rightEnd) ? tile.b : tile.a;
+        rightDouble = isDouble;
+        chainLen++;
+      }
+
+      const fivePts = prefs.mode === 'five'
+        ? calcFiveFromState(chainLen, leftEnd, leftDouble, rightEnd, rightDouble)
+        : 0;
+
+      return {
+        ...simState,
+        [handKey]: hand,
+        chainLen,
+        leftEnd,
+        leftDouble,
+        rightEnd,
+        rightDouble,
+        botScore: handKey === 'botHand' ? simState.botScore + fivePts : simState.botScore,
+        playerScore: handKey === 'playerHand' ? simState.playerScore + fivePts : simState.playerScore
+      };
+    }
+
+    function getLegalSimMoves(hand, simState) {
+      const moves = [];
+      hand.forEach((tile, idx) => {
+        const fit = canPlayTileOnEnds(tile, simState.leftEnd, simState.rightEnd, simState.chainLen === 0);
+        if (fit.left) moves.push({ idx, side: 'left', tile });
+        if (fit.right && (!fit.left || simState.leftEnd !== simState.rightEnd)) {
+          moves.push({ idx, side: 'right', tile });
+        }
+      });
+      return moves;
+    }
+
+    function evaluateLeafState(simState) {
+      const botPips = sumPips(simState.botHand);
+      const oppPips = sumPips(simState.playerHand);
+
+      if (simState.botHand.length === 0) return 1000 + oppPips * 5;
+      if (simState.playerHand.length === 0) return -1000 - botPips * 5;
+
+      let score = (oppPips - botPips) * 3.2;
+      score += (simState.playerHand.length - simState.botHand.length) * 18;
+      score += (simState.botScore - simState.playerScore) * 6;
+
+      const botCoversLeft = simState.botHand.filter(t => t.a === simState.leftEnd || t.b === simState.leftEnd).length;
+      const botCoversRight = simState.botHand.filter(t => t.a === simState.rightEnd || t.b === simState.rightEnd).length;
+      score += (botCoversLeft + botCoversRight) * 14;
+      if (botCoversLeft > 0 && botCoversRight > 0) score += 16;
+
+      if (game.playerKnownMissing.has(simState.leftEnd)) score += 35;
+      if (game.playerKnownMissing.has(simState.rightEnd)) score += 35;
+
+      simState.botHand.forEach(t => {
+        if (t.a === t.b) {
+          const support = simState.botHand.filter(x => x !== t && (x.a === t.a || x.b === t.a)).length;
+          if (support === 0 && simState.leftEnd !== t.a && simState.rightEnd !== t.a) {
+            score -= 38;
+          }
+        }
+      });
+
+      return score;
+    }
+
+    function minimax(simState, depth, isBotTurn, alpha, beta) {
+      if (depth === 0 || simState.botHand.length === 0 || simState.playerHand.length === 0) {
+        return evaluateLeafState(simState);
+      }
+
+      if (isBotTurn) {
+        const moves = getLegalSimMoves(simState.botHand, simState);
+        if (moves.length === 0) {
+          const oppMoves = getLegalSimMoves(simState.playerHand, simState);
+          if (oppMoves.length === 0 && simState.bazarLen === 0) {
+            const botPips = sumPips(simState.botHand);
+            const oppPips = sumPips(simState.playerHand);
+            return botPips < oppPips ? (850 + (oppPips - botPips) * 5) : (-850 - (botPips - oppPips) * 5);
+          }
+          return evaluateLeafState(simState) - 45;
+        }
+        let maxEval = -Infinity;
+        for (const m of moves) {
+          const nextState = applySimMove(simState, 'botHand', m.idx, m.side);
+          const ev = minimax(nextState, depth - 1, false, alpha, beta);
+          if (ev > maxEval) maxEval = ev;
+          if (ev > alpha) alpha = ev;
+          if (beta <= alpha) break;
+        }
+        return maxEval;
+      } else {
+        const moves = getLegalSimMoves(simState.playerHand, simState);
+        if (moves.length === 0) {
+          const botMoves = getLegalSimMoves(simState.botHand, simState);
+          if (botMoves.length === 0 && simState.bazarLen === 0) {
+            const botPips = sumPips(simState.botHand);
+            const oppPips = sumPips(simState.playerHand);
+            return botPips < oppPips ? (850 + (oppPips - botPips) * 5) : (-850 - (botPips - oppPips) * 5);
+          }
+          return evaluateLeafState(simState) + 65;
+        }
+        let minEval = Infinity;
+        for (const m of moves) {
+          const nextState = applySimMove(simState, 'playerHand', m.idx, m.side);
+          const ev = minimax(nextState, depth - 1, true, alpha, beta);
+          if (ev < minEval) minEval = ev;
+          if (ev < beta) beta = ev;
+          if (beta <= alpha) break;
+        }
+        return minEval;
+      }
+    }
+
+    function sampleOpponentHand(unseen, count) {
+      const likely = unseen.filter(t => !game.playerKnownMissing.has(t.a) && !game.playerKnownMissing.has(t.b));
+      const fallback = unseen.filter(t => game.playerKnownMissing.has(t.a) || game.playerKnownMissing.has(t.b));
+      const pool = [...likely];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const k = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[k]] = [pool[k], pool[i]];
+      }
+      if (pool.length < count) {
+        const fbCopy = [...fallback];
+        for (let i = fbCopy.length - 1; i > 0; i--) {
+          const k = Math.floor(Math.random() * (i + 1));
+          [fbCopy[i], fbCopy[k]] = [fbCopy[k], fbCopy[i]];
+        }
+        pool.push(...fbCopy);
+      }
+      return pool.slice(0, count);
+    }
+
+    function chooseBestBotMove(moves) {
+      const diff = prefs.difficulty;
+
+      if (diff === 'easy') {
+        moves.sort((a, b) => {
+          const pa = (a.tile.a + a.tile.b) + (a.tile.a === a.tile.b ? 15 : 0);
+          const pb = (b.tile.a + b.tile.b) + (b.tile.a === b.tile.b ? 15 : 0);
+          return pa - pb;
+        });
+        return moves[0];
+      }
+
+      if (diff === 'medium') {
+        moves.sort((a, b) => {
+          const sa = (a.tile.a + a.tile.b) + (a.tile.a === a.tile.b ? 6 : 0);
+          const sb = (b.tile.a + b.tile.b) + (b.tile.a === b.tile.b ? 6 : 0);
+          return sb - sa;
+        });
+        return moves[0];
+      }
+
+      const unseen = getUnseenTiles(game.botHand);
+      const first = game.chain[0];
+      const last = game.chain[game.chain.length - 1];
+      const baseState = {
+        botHand: game.botHand,
+        playerHand: [],
+        chainLen: game.chain.length,
+        leftEnd: game.leftEnd,
+        leftDouble: first ? first.isDouble : false,
+        rightEnd: game.rightEnd,
+        rightDouble: last ? last.isDouble : false,
+        botScore: game.botScore,
+        playerScore: game.playerScore,
+        bazarLen: game.bazar.length
+      };
+
+      const worlds = diff === 'insane' ? 14 : 6;
+      const searchDepth = diff === 'insane' ? 3 : 2;
+      const totals = new Array(moves.length).fill(0);
+
+      for (let w = 0; w < worlds; w++) {
+        const sampledOpp = sampleOpponentHand(unseen, game.playerHand.length);
+        for (let mIdx = 0; mIdx < moves.length; mIdx++) {
+          const simStart = { ...baseState, playerHand: sampledOpp };
+          const afterBot = applySimMove(simStart, 'botHand', moves[mIdx].idx, moves[mIdx].side);
+          const val = minimax(afterBot, searchDepth - 1, false, -Infinity, Infinity);
+          totals[mIdx] += val;
+        }
+      }
+
+      let bestIdx = 0;
+      for (let i = 1; i < moves.length; i++) {
+        if (totals[i] > totals[bestIdx]) bestIdx = i;
+      }
+      return moves[bestIdx];
+    }
+
+    function botTurn() {
+      if (game.turn !== 'bot') return;
+      const t = I18N[prefs.lang];
+
+      const moves = [];
+      game.botHand.forEach((tile, idx) => {
+        const fit = canPlayTile(tile);
+        if (fit.left) moves.push({ idx, side: 'left', tile });
+        if (fit.right && (!fit.left || game.leftEnd !== game.rightEnd)) {
+          moves.push({ idx, side: 'right', tile });
+        }
+      });
+
+      if (moves.length > 0) {
+        const chosen = chooseBestBotMove(moves);
+        playTile('bot', chosen.idx, chosen.side);
+      } else if (game.bazar.length > 0) {
+        game.botHand.push(game.bazar.pop());
+        playTone('draw');
+        setStatus(t.botDrew);
+        renderAll();
+        setTimeout(botTurn, prefs.fastMode ? 280 : 600);
+      } else {
+        game.consecutivePasses++;
+        setStatus(t.botPassed);
+        if (game.consecutivePasses >= 2) {
+          finishRound(null, true);
+          return;
+        }
+        game.turn = 'player';
+        renderAll();
+      }
+    }
+
+    function sumPips(hand) {
+      return hand.reduce((acc, t) => acc + t.a + t.b, 0);
+    }
+
+    function finishRound(winner, isBlocked) {
+      const t = I18N[prefs.lang];
+      const pPips = sumPips(game.playerHand);
+      const bPips = sumPips(game.botHand);
+      let gained = 0;
+      let title = '';
+
+      if (!isBlocked) {
+        if (winner === 'player') {
+          gained = prefs.mode === 'five' ? Math.round(bPips / 5) * 5 : bPips;
+          game.playerScore += gained;
+          game.nextStarter = 'player';
+          title = t.roundWin;
+        } else {
+          gained = prefs.mode === 'five' ? Math.round(pPips / 5) * 5 : pPips;
+          game.botScore += gained;
+          game.nextStarter = 'bot';
+          title = t.roundLose;
+        }
+      } else {
+        if (pPips < bPips) {
+          gained = bPips - pPips;
+          if (prefs.mode === 'five') gained = Math.round(gained / 5) * 5;
+          game.playerScore += gained;
+          game.nextStarter = 'player';
+          title = t.roundWin;
+        } else if (bPips < pPips) {
+          gained = pPips - bPips;
+          if (prefs.mode === 'five') gained = Math.round(gained / 5) * 5;
+          game.botScore += gained;
+          game.nextStarter = 'bot';
+          title = t.roundLose;
+        } else {
+          title = t.fishTie;
+        }
+      }
+
+      renderAll();
+      playTone('score');
+
+      const btn = document.getElementById('resNextBtn');
+      if (game.playerScore >= prefs.targetScore || game.botScore >= prefs.targetScore) {
+        game.matchOver = true;
+        prefs.played++;
+        if (game.playerScore >= prefs.targetScore) {
+          prefs.wins++;
+          title = t.matchWin;
+        } else {
+          title = t.matchLose;
+        }
+        savePrefs();
+        btn.textContent = t.newMatch;
+      } else {
+        btn.textContent = t.nextRound;
+      }
+
+      document.getElementById('resTitle').textContent = title;
+      document.getElementById('resDesc').textContent =
+        `${t.ptsAdded.replace('{pts}', gained)}  |  ${t.you}: ${game.playerScore} — BOT: ${game.botScore}`;
+      document.getElementById('resultModal').classList.add('active');
+    }
+
+    function nextRoundOrMenu() {
+      document.getElementById('resultModal').classList.remove('active');
+      if (game.matchOver) {
+        exitToLobby();
+      } else {
+        startRound();
+      }
+    }
+
+    function setStatus(msg) {
+      document.getElementById('statusBanner').textContent = msg;
+    }
+
+    /* ================= RENDER TILES & FLUSH CONNECTED SNAKE BOARD ================= */
+    function buildHalfHTML(val) {
+      const activeCells = PIP_PATTERNS[val] || [];
+      let cells = '';
+      for (let i = 0; i < 9; i++) {
+        cells += activeCells.includes(i) ? '<span class="pip"></span>' : '<span></span>';
+      }
+      return `<div class="half">${cells}</div>`;
+    }
+
+    function createTileElement(a, b, orientation, extraClasses = '') {
+      const div = document.createElement('div');
+      div.className = `tile ${orientation} tile-${prefs.tileTheme} ${extraClasses}`;
+      div.innerHTML = `${buildHalfHTML(a)}<div class="divider"></div>${buildHalfHTML(b)}`;
+      return div;
+    }
+
+    function renderConnectedBoard() {
+      const viewport = document.getElementById('boardViewport');
+      const stage = document.getElementById('boardStage');
+      const t = I18N[prefs.lang];
+      stage.innerHTML = '';
+
+      if (game.chain.length === 0) {
+        stage.style.width = 'auto';
+        stage.style.height = 'auto';
+        stage.style.transform = 'none';
+        stage.innerHTML = `<div class="empty-hint">${t.emptyBoard}</div>`;
+        return;
+      }
+
+      const L = 52;
+      const S = 26;
+      const ROW_PITCH = S + L;
+
+      const vpWidth = viewport.clientWidth || 340;
+      const vpHeight = viewport.clientHeight || 360;
+      const maxRowWidth = Math.max(250, Math.min(vpWidth - 20, 620));
+
+      let dir = 1;
+      let cursorX = 0;
+      let rowY = 0;
+      let pendingTurn = false;
+      const placed = [];
+
+      game.chain.forEach((item, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === game.chain.length - 1;
+        const endClass = (isFirst || isLast) ? 'end-glow' : '';
+
+        if (dir === 1) {
+          const tileW = item.isDouble ? S : L;
+          const reachedEdge = !isFirst && (cursorX + tileW > maxRowWidth);
+
+          if ((reachedEdge || pendingTurn) && !item.isDouble) {
+            const x = cursorX - S;
+            const y = rowY + S;
+            const el = createTileElement(item.a, item.b, 'vertical', endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w: S, h: L });
+
+            rowY += ROW_PITCH;
+            dir = -1;
+            pendingTurn = false;
+          } else {
+            if (reachedEdge && item.isDouble) pendingTurn = true;
+            const orient = item.isDouble ? 'vertical' : 'horizontal';
+            const w = item.isDouble ? S : L;
+            const h = item.isDouble ? L : S;
+            const x = cursorX;
+            const y = item.isDouble ? (rowY - (L - S) / 2) : rowY;
+
+            const el = createTileElement(item.a, item.b, orient, endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w, h });
+
+            cursorX += w;
+          }
+        } else {
+          const tileW = item.isDouble ? S : L;
+          const reachedEdge = (cursorX - tileW < 0);
+
+          if ((reachedEdge || pendingTurn) && !item.isDouble) {
+            const x = cursorX;
+            const y = rowY + S;
+            const el = createTileElement(item.a, item.b, 'vertical', endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w: S, h: L });
+
+            rowY += ROW_PITCH;
+            dir = 1;
+            pendingTurn = false;
+          } else {
+            if (reachedEdge && item.isDouble) pendingTurn = true;
+            const orient = item.isDouble ? 'vertical' : 'horizontal';
+            const w = item.isDouble ? S : L;
+            const h = item.isDouble ? L : S;
+            const x = cursorX - w;
+            const y = item.isDouble ? (rowY - (L - S) / 2) : rowY;
+
+            const showA = item.isDouble ? item.a : item.b;
+            const showB = item.isDouble ? item.b : item.a;
+
+            const el = createTileElement(showA, showB, orient, endClass);
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            stage.appendChild(el);
+            placed.push({ x, y, w, h });
+
+            cursorX -= w;
+          }
+        }
+      });
+
+      if (placed.length >= 2) {
+        const firstBox = placed[0];
+        const leftBadge = document.createElement('div');
+        leftBadge.className = 'end-badge';
+        leftBadge.textContent = t.leftTag;
+        leftBadge.style.left = firstBox.x + 'px';
+        leftBadge.style.top = (firstBox.y - 15) + 'px';
+        stage.appendChild(leftBadge);
+
+        const lastBox = placed[placed.length - 1];
+        const rightBadge = document.createElement('div');
+        rightBadge.className = 'end-badge';
+        rightBadge.textContent = t.rightTag;
+        rightBadge.style.left = Math.max(0, lastBox.x + lastBox.w - 26) + 'px';
+        rightBadge.style.top = (lastBox.y + lastBox.h + 2) + 'px';
+        stage.appendChild(rightBadge);
+      }
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      placed.forEach(b => {
+        if (b.x < minX) minX = b.x;
+        if (b.y - 16 < minY) minY = b.y - 16;
+        if (b.x + b.w > maxX) maxX = b.x + b.w;
+        if (b.y + b.h + 16 > maxY) maxY = b.y + b.h + 16;
+      });
+
+      const totalW = Math.max(60, maxX - minX);
+      const totalH = Math.max(60, maxY - minY);
+
+      Array.from(stage.children).forEach(child => {
+        child.style.left = (parseFloat(child.style.left) - minX) + 'px';
+        child.style.top = (parseFloat(child.style.top) - minY) + 'px';
+      });
+
+      stage.style.width = totalW + 'px';
+      stage.style.height = totalH + 'px';
+
+      const scaleX = (vpWidth - 16) / totalW;
+      const scaleY = (vpHeight - 12) / totalH;
+      const scale = Math.min(1.08, scaleX, scaleY);
+      stage.style.transform = `scale(${scale.toFixed(3)})`;
+    }
+
+    function renderAll() {
+      const t = I18N[prefs.lang];
+
+      document.getElementById('playerScoreEl').textContent = game.playerScore;
+      document.getElementById('botScoreEl').textContent = game.botScore;
+      document.getElementById('targetScoreEl').textContent = prefs.targetScore;
+      document.getElementById('botCountBadge').textContent = `${game.botHand.length} ${t.stones}`;
+
+      const turnEl = document.getElementById('turnIndicator');
+      if (game.turn === 'player') {
+        turnEl.textContent = t.yourTurn;
+        turnEl.style.color = '#34d399';
+      } else {
+        turnEl.textContent = t.botTurn;
+        turnEl.style.color = '#fbbf24';
+      }
+
+      const modeNames = { '101': t.m101T, 'five': t.mFiveT, 'block': t.mBlockT };
+      document.getElementById('activeModeTag').textContent = `${modeNames[prefs.mode]} (${prefs.targetScore})`;
+
+      const botRow = document.getElementById('botHandRow');
+      botRow.innerHTML = '';
+      game.botHand.forEach(() => {
+        const back = document.createElement('div');
+        back.className = 'bot-back-tile';
+        botRow.appendChild(back);
+      });
+
+      renderConnectedBoard();
+
+      const handEl = document.getElementById('playerHand');
+      handEl.innerHTML = '';
+      const canMove = game.turn === 'player' && hasAnyMove(game.playerHand);
+
+      game.playerHand.forEach((tile, idx) => {
+        const fit = canPlayTile(tile);
+        const usable = game.turn === 'player' && (fit.left || fit.right);
+        let cls = '';
+        if (prefs.hints) {
+          cls = usable ? 'playable' : 'dimmed';
+        }
+        if (game.selectedIndex === idx) cls += ' selected-tile';
+        const el = createTileElement(tile.a, tile.b, 'vertical', cls);
+        el.onclick = () => handlePlayerTileClick(idx);
+        handEl.appendChild(el);
+      });
+
+      const bazarBtn = document.getElementById('bazarBtn');
+      const lblBazar = document.getElementById('lblBazar');
+      const bazarCount = document.getElementById('bazarCountEl');
+
+      bazarCount.textContent = game.bazar.length;
+      lblBazar.textContent = game.bazar.length === 0 ? t.pass : t.bazar;
+
+      if (game.turn === 'player' && !canMove) {
+        bazarBtn.disabled = false;
+        bazarBtn.classList.add('highlight');
+      } else {
+        bazarBtn.disabled = true;
+        bazarBtn.classList.remove('highlight');
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (document.getElementById('gameView').classList.contains('active')) {
+        renderConnectedBoard();
+      }
     });
 
-    const handEl = document.getElementById('playerHand');
-    handEl.innerHTML = '';
-    playerHand.forEach(([a, b], idx) => {
-      const playable = isPlayerTurn && canPlayTile([a, b]);
-      const el = createTileElement(a, b, false, playable);
-      el.onclick = () => playPlayerTile(idx);
-      handEl.appendChild(el);
-    });
-  }
-
-  // Init session
-  const savedSession = JSON.parse(localStorage.getItem('dominoxana_session') || 'null');
-  if (savedSession) {
-    currentUser = savedSession;
-    document.getElementById('authOverlay').style.display = 'none';
-    renderUserUI();
-  }
-  renderLeaderboard();
-</script>
+    syncAllUI();
+  </script>
 </body>
 </html>
